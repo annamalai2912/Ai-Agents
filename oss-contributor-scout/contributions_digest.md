@@ -1,65 +1,59 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-11-28)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-11-29)
 
----
-
-### ### [aws/jsii-compiler #3012](https://github.com/aws/jsii-compiler/issues/3012) • 49 stars
-- **Profile Value:** Contributing to official AWS infrastructure toolchains demonstrates mastery over complex TypeScript Abstract Syntax Tree (AST) manipulations and compiler internals.
-- **The Challenge:** When running `--strip-deprecated`, the compiler throws an unhandled assertion error ("Expected a ClassDeclaration") when it encounters a TypeScript class that has been merged with an interface of the same name.
+- ### [Pyrite Wiki: `orient` marks a field required exactly when create refuses it empty](https://github.com/pyrite-wiki/pyrite/issues/1962) (19 stars)
+- **Profile Value:** Demonstrates advanced backend data-modeling skills by synchronizing Pydantic schema introspection with runtime YAML/database creation rules.
+- **The Challenge:** The schema inspection command (`orient`) marks fields as required even when the creation pipeline treats them as optional (or vice versa), causing client integration errors.
 - **Technical Plan:**
-  1. Inspect `src/transforms/deprecated-remover.ts` and locate base class helper utilities (`replaceBaseClass`, `removeBaseClass`).
-  2. Access declaration arrays safely via `node.symbol.declarations` rather than assuming index `0` is a class.
-  3. Introduce robust type guards using `ts.isClassDeclaration` to filter out non-class members in merged declarations.
-  4. Add a regression test case featuring a class-interface merge and verify compilation succeeds.
+  1. Locate the schema introspection handler in `pyrite/cli/orient.py` or equivalent command modules.
+  2. Audit Pydantic model field extractors to check for default values and optional wrappers.
+  3. Align the metadata inspector so `required` evaluates to `True` only if omission fails during `kb create`.
+  4. Ensure any custom `kb.yaml` runtime overrides are correctly factored into the introspection layer.
+  5. Add regression tests in `tests/test_orient.py` verifying schema requirements against creation outcomes.
 - **Ready-to-Post Claim Comment:**
 ```markdown
-Hi maintainers! I'd love to tackle this issue. 
+Hi maintainers! I'd love to take on this issue. 
 
-The bug is caused by blindly assuming `node.symbol.declarations[0]` is a `ts.ClassDeclaration` during AST traversal in `src/transforms/deprecated-remover.ts` when a class-interface merge occurs. 
-
-**Proposed Plan:**
-1. Update declaration lookup to safely check the array of symbol declarations.
-2. Implement proper type guards (`ts.isClassDeclaration`) to ensure we only target the actual class node.
-3. Add a unit test covering class-interface merging with `--strip-deprecated`.
+My planned approach is to audit the schema introspection logic in `orient` to ensure it correctly evaluates field defaults and optional flags rather than relying on static class metadata alone. I will synchronize the `orient` metadata extractor with the runtime Pydantic/`kb.yaml` creation validation rules and add a unit test in `tests/test_orient.py` to prevent future regressions. 
 
 Could you please assign this issue to me? Thanks!
 ```
 
 ---
 
-### ### [aws/jsii-compiler #3025](https://github.com/aws/jsii-compiler/issues/3025) • 49 stars
-- **Profile Value:** Fixing CLI option parsing and build orchestration bugs in AWS tools proves your ability to navigate build systems and the TypeScript Compiler API deeply.
-- **The Challenge:** User-supplied `tsconfig.json` files featuring `"incremental": true` without an explicit `"tsBuildInfoFile"` fail with error `TS5074` because `jsii` fails to pass configuration path context down to `ts.createIncrementalProgram`.
+- ### [Qikly: Grow the bad-input catalog: add families for a kind of data you know](https://github.com/gal-a/qikly/issues/28) (25 stars)
+- **Profile Value:** Showcases an eye for robust quality assurance and fuzzing engineering by expanding automated test suites with structured bad-input datasets.
+- **The Challenge:** The testing engine needs an extended declarative bad-input catalog (e.g., path traversal payloads or injection sequences) to fuzz target applications more thoroughly.
 - **Technical Plan:**
-  1. Open `src/compiler.ts` and inspect how options are compiled and passed inside `buildOnce`.
-  2. Ensure `configFilePath` from the parsed config is preserved and passed into the compiler program creation options.
-  3. Alternatively, implement a safe default fallback for `tsBuildInfoFile` if incremental compilation is enabled.
-  4. Write an integration test using a temporary custom `tsconfig.json` to verify the build runs cleanly without throwing TS5074.
+  1. Select a robust category of bad inputs (e.g., directory traversal strings: `../../etc/passwd`, `..\..\windows\win.ini`).
+  2. Open the declarative YAML catalog (`bad_inputs.yaml`) and add a new family block containing payload arrays and regex matchers.
+  3. Verify the YAML parser ingests the new entries successfully without raising schema errors.
+  4. Register any necessary behavior tags or regex matchers in the fuzzing engine.
+  5. Add a unit test in `tests/test_catalog.py` to confirm the new bad-input family loads and generates inputs correctly.
 - **Ready-to-Post Claim Comment:**
 ```markdown
-Hello! I would like to pick up this issue. 
+Hi team! I would love to help expand the bad-input catalog. 
 
-**Proposed Approach:**
-I will inspect `src/compiler.ts` (`buildOnce`) to ensure that `configFilePath` from the parsed user config is correctly retained when invoking `ts.createIncrementalProgram`, allowing TypeScript to properly resolve paths and write the build info file. I'll also add an integration test to prevent future regressions.
+My plan is to add a new `path_traversal` family block to `bad_inputs.yaml` complete with representative directory traversal payloads and regex patterns, then add corresponding unit tests in `tests/test_catalog.py` to verify proper loading and pattern matching. 
 
 Please assign this to me when you have a moment. Thank you!
 ```
 
 ---
 
-### ### [CrossGL/crosstl #4639](https://github.com/CrossGL/crosstl/issues/4639) • 2,602 stars
-- **Profile Value:** Contributing to a multi-language shading translation layer with over 2.6k stars showcases advanced competency in compiler backends, IR generation, and modern memory ownership models like Mojo.
-- **The Challenge:** `mojo_codegen.py` incorrectly translates `out` and `inout` shader parameters as `owned` instead of mutable references (`mut`), preventing function writes from propagating back to callers.
+- ### [Aghaz Claude Mods: `protectedPaths`: also check shell commands](https://github.com/arsalankhan786777/aghaz-claude-mods/issues/5) (0 stars)
+- **Profile Value:** Highlights security-conscious engineering and systems-level TypeScript design by building guardrails against AI agent file-system bypasses.
+- **The Challenge:** High-level `protectedPaths` file checks can be circumvented if the AI agent uses shell redirects (`>`, `>>`) or file-modifying commands (`cp`, `mv`, `rm`, `tee`) targeting protected directories.
 - **Technical Plan:**
-  1. Navigate to `crosstl/codegen/mojo_codegen.py` and locate function signature and parameter formatting logic.
-  2. Review parameter qualifier mappings and update `out`/`inout` translation to emit `mut` references instead of `owned`.
-  3. Verify that call sites and argument passing rules align with Mojo's borrowing and reference specifications.
-  4. Add a test case with an `inout` parameter compute shader and run pytest to confirm correct Mojo code output and prevent regressions.
+  1. Locate the tool execution hooks where shell/bash commands are intercepted.
+  2. Implement a lightweight shell argument and redirection parser in TypeScript to extract target destination paths from commands (`>`, `>>`, `cp`, `mv`, `rm`, `tee`).
+  3. Pass each extracted target path through the existing `isProtectedPath()` security validation function.
+  4. Block tool execution and throw a clear security violation error if any path matches a protected rule.
+  5. Write comprehensive test cases in `tests/protectedPaths.test.ts` covering both blocked malicious shell commands and allowed safe commands.
 - **Ready-to-Post Claim Comment:**
 ```markdown
-Hi team! I'd love to contribute a fix for this Mojo codegen bug.
+Hi maintainers! I would love to contribute a fix for this security bypass. 
 
-**Proposed Solution:**
-I will update `crosstl/codegen/mojo_codegen.py` to map `out` and `inout` shader qualifiers to Mojo's mutable reference keyword (`mut`) rather than `owned`, ensuring writes correctly propagate to callers. I'll also add a test case to validate the generated Mojo output.
+I plan to implement a shell argument and redirection parser in TypeScript that inspects bash tool calls for file-modifying commands and output redirects (`>`, `>>`, `cp`, `mv`, `rm`, `tee`), validating any target paths against `protectedPaths` before execution. I will also add unit tests in `tests/protectedPaths.test.ts` to ensure robust coverage. 
 
 Could you please assign this issue to me? Thanks!
 ```
