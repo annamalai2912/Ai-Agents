@@ -1,59 +1,56 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-11-29)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-11-30)
 
-- ### [Pyrite Wiki: `orient` marks a field required exactly when create refuses it empty](https://github.com/pyrite-wiki/pyrite/issues/1962) (19 stars)
-- **Profile Value:** Demonstrates advanced backend data-modeling skills by synchronizing Pydantic schema introspection with runtime YAML/database creation rules.
-- **The Challenge:** The schema inspection command (`orient`) marks fields as required even when the creation pipeline treats them as optional (or vice versa), causing client integration errors.
+- ### [desplega-ai/agent-fs — Issue #271: tail returns one line too few when the file ends with a newline](https://github.com/desplega-ai/agent-fs/issues/271) (★ 27)
+- **Profile Value:** Demonstrates core algorithmic attention to detail, string manipulation hygiene, and a strong understanding of standard Unix command behaviors.
+- **The Challenge:** When reading files ending with a standard trailing newline, splitting by `\n` introduces an empty trailing string element that causes the `tail` utility to return one fewer actual content line than expected.
 - **Technical Plan:**
-  1. Locate the schema introspection handler in `pyrite/cli/orient.py` or equivalent command modules.
-  2. Audit Pydantic model field extractors to check for default values and optional wrappers.
-  3. Align the metadata inspector so `required` evaluates to `True` only if omission fails during `kb create`.
-  4. Ensure any custom `kb.yaml` runtime overrides are correctly factored into the introspection layer.
-  5. Add regression tests in `tests/test_orient.py` verifying schema requirements against creation outcomes.
+  1. Inspect `src/utils/tail.ts` to locate line-splitting logic (`content.split('\n')`).
+  2. Adjust the line-slicing or filtering logic so that trailing empty lines resulting from EOF newlines are handled correctly without affecting intentional blank lines inside the file.
+  3. Verify edge cases (empty files, single-line files, files without trailing newlines) against standard Unix `tail -n`.
+  4. Add a robust test case using `bun test` to lock in the fix.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hi maintainers! I'd love to take on this issue. 
+  ```markdown
+  Hi maintainers! I'd love to take a crack at fixing this. 
 
-My planned approach is to audit the schema introspection logic in `orient` to ensure it correctly evaluates field defaults and optional flags rather than relying on static class metadata alone. I will synchronize the `orient` metadata extractor with the runtime Pydantic/`kb.yaml` creation validation rules and add a unit test in `tests/test_orient.py` to prevent future regressions. 
+  My plan is to update the line-handling logic in `src/utils/tail.ts` so that trailing empty elements caused by EOF newlines are correctly accounted for when slicing the last $N$ lines, while preserving internal blank lines. I'll also add a unit test using `bun` to prevent regressions. 
 
-Could you please assign this issue to me? Thanks!
-```
+  Could you please assign this issue to me? Thanks!
+  ```
 
 ---
 
-- ### [Qikly: Grow the bad-input catalog: add families for a kind of data you know](https://github.com/gal-a/qikly/issues/28) (25 stars)
-- **Profile Value:** Showcases an eye for robust quality assurance and fuzzing engineering by expanding automated test suites with structured bad-input datasets.
-- **The Challenge:** The testing engine needs an extended declarative bad-input catalog (e.g., path traversal payloads or injection sequences) to fuzz target applications more thoroughly.
+- ### [desplega-ai/agent-fs — Issue #272: grep with an invalid regex answers 500 Internal server error instead of a 400 validation error](https://github.com/desplega-ai/agent-fs/issues/272) (★ 27)
+- **Profile Value:** Highlights full-stack backend reliability thinking by ensuring consumers receive actionable API error codes instead of unhandled 500 crashes.
+- **The Challenge:** Malformed regular expressions (e.g., `[unclosed`) passed to `new RegExp()` throw an unhandled `SyntaxError`, bubbling up as an opaque HTTP 500 Internal Server Error instead of a clean 400 Bad Request.
 - **Technical Plan:**
-  1. Select a robust category of bad inputs (e.g., directory traversal strings: `../../etc/passwd`, `..\..\windows\win.ini`).
-  2. Open the declarative YAML catalog (`bad_inputs.yaml`) and add a new family block containing payload arrays and regex matchers.
-  3. Verify the YAML parser ingests the new entries successfully without raising schema errors.
-  4. Register any necessary behavior tags or regex matchers in the fuzzing engine.
-  5. Add a unit test in `tests/test_catalog.py` to confirm the new bad-input family loads and generates inputs correctly.
+  1. Locate the regex instantiation point within the `grep` route/service layer (`src/routes/grep.ts` or related files).
+  2. Wrap the `new RegExp()` call in a `try...catch` block targeting `SyntaxError`.
+  3. Format and return a structured 400 Bad Request validation error response containing an actionable error message.
+  4. Add an integration/API test using `bun test` to verify that invalid regex patterns correctly yield status `400`.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hi team! I would love to help expand the bad-input catalog. 
+  ```markdown
+  Hi maintainers! I'd like to pick up this issue. 
 
-My plan is to add a new `path_traversal` family block to `bad_inputs.yaml` complete with representative directory traversal payloads and regex patterns, then add corresponding unit tests in `tests/test_catalog.py` to verify proper loading and pattern matching. 
+  I plan to wrap the `new RegExp()` constructor in a `try...catch` block within the grep execution path, catching any regex `SyntaxError` and returning a proper 400 Bad Request response with a clear validation message. I'll also add a corresponding integration test.
 
-Please assign this to me when you have a moment. Thank you!
-```
+  Could you please assign this to me? Thanks!
+  ```
 
 ---
 
-- ### [Aghaz Claude Mods: `protectedPaths`: also check shell commands](https://github.com/arsalankhan786777/aghaz-claude-mods/issues/5) (0 stars)
-- **Profile Value:** Highlights security-conscious engineering and systems-level TypeScript design by building guardrails against AI agent file-system bypasses.
-- **The Challenge:** High-level `protectedPaths` file checks can be circumvented if the AI agent uses shell redirects (`>`, `>>`) or file-modifying commands (`cp`, `mv`, `rm`, `tee`) targeting protected directories.
+- ### [heygen-com/hyperframes — Issue #7279: lint-registry-items.mjs reports missing assets that the item manifest declares](https://github.com/heygen-com/hyperframes/issues/7279) (★ 92,976)
+- **Profile Value:** Contributing to a massive ~93k star repository owned by an industry-leading company (`heygen-com`) provides phenomenal portfolio credibility and proves you can navigate large-scale developer tooling pipelines.
+- **The Challenge:** The registry lint script (`scripts/lint-registry-items.mjs`) executes validation checks before copying or staging dependencies declared in item manifests, resulting in false-positive `missing_local_asset` errors.
 - **Technical Plan:**
-  1. Locate the tool execution hooks where shell/bash commands are intercepted.
-  2. Implement a lightweight shell argument and redirection parser in TypeScript to extract target destination paths from commands (`>`, `>>`, `cp`, `mv`, `rm`, `tee`).
-  3. Pass each extracted target path through the existing `isProtectedPath()` security validation function.
-  4. Block tool execution and throw a clear security violation error if any path matches a protected rule.
-  5. Write comprehensive test cases in `tests/protectedPaths.test.ts` covering both blocked malicious shell commands and allowed safe commands.
+  1. Trace the execution flow in `scripts/lint-registry-items.mjs` to pinpoint where registry items are loaded and validated.
+  2. Reference other build scripts (like `build-registry.mjs`) to identify how dependencies and assets are prepared and staged.
+  3. Ensure asset preparation logic is invoked prior to running asset existence checks in the linter script.
+  4. Verify locally by running the linter and confirming it successfully passes valid registry manifests without false positives.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hi maintainers! I would love to contribute a fix for this security bypass. 
+  ```markdown
+  Hi team! I would love to tackle this linter bug. 
 
-I plan to implement a shell argument and redirection parser in TypeScript that inspects bash tool calls for file-modifying commands and output redirects (`>`, `>>`, `cp`, `mv`, `rm`, `tee`), validating any target paths against `protectedPaths` before execution. I will also add unit tests in `tests/protectedPaths.test.ts` to ensure robust coverage. 
+  My plan is to inspect `scripts/lint-registry-items.mjs`, align its setup phase with the asset staging logic used in build scripts (like `build-registry.mjs`), and ensure declared manifest assets are properly resolved before existence checks run. 
 
-Could you please assign this issue to me? Thanks!
-```
+  Could you please assign this issue to me? Thanks!
+  ```
