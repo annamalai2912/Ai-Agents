@@ -1,34 +1,45 @@
-# 🎯 Remote Tech Opportunity Radar (2026-11-23)
+# 🎯 Remote Tech Opportunity Radar (2026-11-30)
 
-### [Toptal](https://weworkremotely.com/remote-jobs/toptal-ml-inference-engineer-terminal-bench-task-designer) ML Inference Engineer – Terminal-Bench Task Designer
-- **Match Score:** 92%
+- ### [Vertican — Senior Applied AI Engineer, Document Intelligence](https://weworkremotely.com/remote-jobs/vertican-senior-applied-ai-engineer-document-intelligence)
+- **Match Score:** 94%
 - **Key Overlap:** 
-  - Direct alignment with AI agent frameworks and automated task execution in real command-line environments.
-  - Leverages systems-level Python and AsyncIO expertise for secure, sandboxed execution (Docker) and validation tooling.
-- **Missing / Growth Skills:** Specific familiarity with the *Terminal-Bench* suite and low-level Linux shell optimization nuances.
-- **Tailored 3-Sentence Pitch:** I saw you're building out Terminal-Bench task designs to rigorously evaluate LLM capabilities in real command-line environments. In my recent work, I've engineered autonomous agent frameworks using Python and AsyncIO that securely execute and validate complex CLI workflows inside isolated Docker sandboxes. I’d love to help you build bulletproof evaluation tasks that accurately expose agent limits and strengths.
+  - Advanced Python and end-to-end data pipeline orchestration.
+  - Hands-on individual contributor (IC) experience building real-world AI and OCR extraction tooling.
+  - Proven track record in architectural experimentation and automated benchmarking loops.
+- **Missing / Growth Skills:** Specific proprietary OCR or legacy document ingestion SDKs used internally by Vertican.
+- **Tailored 3-Sentence Pitch:** I saw you’re scaling document intelligence pipelines at Vertican and need someone who can own end-to-end extraction and automated benchmarking without the fluff. In my recent work, I’ve built high-throughput Python data pipelines and unstructured extraction architectures that cut manual review loops down significantly. I'd love to chat about how I can help optimize your document processing throughput from day one.
 
----
-
-### [A.Team](https://weworkremotely.com/remote-jobs/a-team-senior-independent-ai-engineer-architect) Senior Independent AI Engineer / Architect
-- **Match Score:** 95%
+- ### [OpenTrain AI — Full-Stack Engineer](https://weworkremotely.com/remote-jobs/opentrain-ai-full-stack-engineer)
+- **Match Score:** 86%
 - **Key Overlap:** 
-  - Focuses on production-grade LLM systems infrastructure rather than basic wrapper demos.
-  - Directly utilizes core stack: advanced Python, agentic orchestration (CrewAI, LangChain, AutoGen), and vector RAG pipelines.
-- **Missing / Growth Skills:** Enterprise multi-tenant security frameworks and advanced MLOps telemetry tools depending on specific client assignments.
-- **Tailored 3-Sentence Pitch:** I build production-grade LLM systems and autonomous multi-agent architectures using Python, LangChain, and CrewAI, bypassing superficial wrappers to focus on scalable infrastructure. Given your focus on matching elite AI engineers with high-impact teams, I can immediately step in to architect and ship robust vector-search and agentic pipelines. Let's connect to discuss how my systems background can accelerate your clients' AI roadmaps.
+  - Robust Python backend foundation combined with full-stack TypeScript/React competency.
+  - Extensive experience evaluating, debugging, and validating AI-generated code and multi-agent workflows.
+  - Autonomous, async-first work style suited for designing realistic evaluation tasks.
+- **Missing / Growth Skills:** Deep production frontend state-management frameworks (easily bridged by core full-stack fluency).
+- **Tailored 3-Sentence Pitch:** OpenTrain AI's mission to rigorously evaluate AI-generated code hits right at the intersection of my Python backend expertise and full-stack capabilities. I frequently build and stress-test automated reference solutions and multi-agent workflows that demand both rigorous code validation and clean UI interfaces. Let's connect to discuss how I can help scale your task-design and code-review pipelines.
 
----
-
-### [A.Team](https://weworkremotely.com/remote-jobs/a-team-senior-independent-software-developer-90-170-hr) Senior Independent Software Developer ($90-$170/hr)
-- **Match Score:** 88%
+- ### [Toptal — CAD scripting Expert](https://weworkremotely.com/remote-jobs/toptal-cad-scripting-expert)
+- **Match Score:** 82%
 - **Key Overlap:** 
-  - Caters to high-agency, autonomous backend missions that bypass enterprise bureaucracy to ship rapid production code.
-  - Accommodates multi-disciplinary backend strengths across Python, Go, and Rust alongside full-stack capabilities.
-- **Missing / Growth Skills:** Client-specific cloud infrastructure variations (AWS/GCP) and frontend state management frameworks depending on mission scope.
-- **Tailored 3-Sentence Pitch:** I’m a high-agency backend engineer specializing in Python, Go, and Rust, with a track record of cutting through bureaucracy to ship production-ready systems autonomously. Because I thrive in fast-moving, decentralized environments, I can drop into your client projects on day one to handle complex backend architecture and API integrations. I'd love to discuss upcoming missions where my systems background can deliver immediate ROI.
+  - Designing automated verification checks and reference solutions for AI agent workflows.
+  - Scripted Python automation and high-agency problem solving in non-standard domains.
+  - Expertise in building robust evaluation harnesses for autonomous systems.
+- **Missing / Growth Skills:** Domain-specific geometric modeling APIs (e.g., CadQuery or FreeCAD internals).
+- **Tailored 3-Sentence Pitch:** Building evaluation benchmarks to test whether AI agents can conquer complex programmatic workflows like CAD scripting is an exciting technical challenge that matches my agent-eval background. I specialize in writing clean, automated Python validation harnesses and reference solutions for non-standard problem domains. I'd love to show you how my agent-testing framework experience can translate directly into your CAD benchmarking initiatives.
+
+- ### [Terac — Offensive Cybersecurity Engineers: Build RL Environments for AI Evaluation](https://weworkremotely.com/remote-jobs/terac-offensive-cybersecurity-engineers-build-rl-environments-for-ai-evaluation)
+- **Match Score:** 89%
+- **Key Overlap:** 
+  - Systems engineering, concurrency, and sandbox architecture for complex simulation environments.
+  - Bleeding-edge LLM infrastructure and AI evaluation loop design.
+  - High-agency research and development capabilities tailored for frontier model testing.
+- **Missing / Growth Skills:** Formal offensive security tooling and specific RL training frameworks (e.g., Gymnasium, Ray/RLlib).
+- **Tailored 3-Sentence Pitch:** Terac’s push to build robust reinforcement learning and simulation environments for frontier AI evaluation is the exact type of systems-heavy engineering challenge I look for. I bring a strong background in concurrency, sandbox architecture, and LLM evaluation infrastructure designed to push models to their limits safely. Let's talk about how I can help architect high-performance RL evaluation loops for your team.
 
 ---
 
 ### 💡 Portfolio Recommendation
-To make yourself completely irresistible for these specific roles, build and open-source a **"CLI-Agent-Sandbox"**: a lightweight, containerized harness in Python and Docker that spins up an isolated Linux terminal, deploys a CrewAI or LangChain agent with specific file-system tools, and automatically scores the agent's ability to debug a broken codebase from a raw prompt. Having this repository pinned on your GitHub provides concrete, undeniable proof that you understand both secure LLM inference evaluation and autonomous systems design.
+To make yourself completely irresistible for these specific AI evaluation, document intelligence, and systems roles, build and publish a **"Multi-Agent Sandbox & Benchmark Runner"** mini-framework on GitHub. 
+
+* **What it does:** A lightweight Python CLI tool that spins up isolated Docker/subprocess sandboxes, executes an AI-generated script (e.g., a data parsing script or a programmatic geometry script), runs automated assertions against the output, and logs telemetry/benchmarking metrics to a dashboard.
+* **Why it works:** It instantly proves you understand the exact mechanics underlying Vertican (data pipelines + benchmarking), Terac (isolated evaluation environments), and Toptal/OpenTrain (validating AI-generated code outputs).
