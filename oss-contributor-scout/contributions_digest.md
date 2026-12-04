@@ -1,58 +1,77 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-02)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-04)
 
 ---
 
-### ### 1. bug(api): concurrent planned-attendance sign-ups fail with duplicate-key error ([F3-Nation/f3-nation #1719](https://github.com/F3-Nation/f3-nation/issues/1719)) — 212 stars
-* **Profile Value:** Demonstrates advanced backend engineering capability by resolving a complex database concurrency race condition (`PostgresError 23505`) in an active production monorepo.
-* **The Challenge:** Parallel sign-up requests trigger a "check-then-insert" race condition where multiple requests simultaneously attempt to insert a record, resulting in an unhandled 500 error due to unique constraint violations.
+### 1. [Replace native browser error alerts with in-app notifications](https://github.com/Renanuya/buymeatokens-oss/issues/159) • ⭐ 13 stars
+
+* **Profile Value:** Contributing to a production-grade web app with real-world payment and auth utility demonstrates your frontend craftsmanship, UI/UX polish, and commitment to accessible user design.
+* **The Challenge:** The application currently relies on jarring, blocking `window.alert()` browser popups for error handling and user feedback. These native dialogs lack styling consistency, block the main thread, and fail mobile accessibility standards.
 * **Technical Plan:**
-  1. Inspect `apps/api/src/modules/attendance/` and database schema definitions to locate the attendance table unique index on `(user_id, workout_id)`.
-  2. Refactor the sign-up transaction to use an atomic database upsert (`ON CONFLICT DO NOTHING`) or wrap the insert inside an idempotent try/catch handler for PostgreSQL error code `23505`.
-  3. Ensure surrounding multi-step business logic executes within appropriate transaction isolation boundaries.
-  4. Write an integration test using `Promise.allSettled` to simulate concurrent double-clicks and verify zero 500 errors and single-record integrity.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers! I’d love to tackle this concurrency bug. 
+  1. Audit the codebase via `git grep -n "alert("` to map all native alert occurrences.
+  2. Integrate or establish a lightweight toast notification context/provider with Tailwind CSS styling and auto-dismissal.
+  3. Refactor catch blocks and event handlers to dispatch `toast.error()` with safe error message extraction.
+  4. Ensure ARIA attributes (`role="alert"`, `aria-live="polite"`) and responsive layout scaling are correctly applied.
+  5. Add unit tests for notification rendering and auto-dismissal using Vitest and React Testing Library.
 
-  My planned approach is to inspect the attendance module transaction logic and refactor the sign-up mechanism to be fully idempotent—either via native upsert/`ON CONFLICT DO NOTHING` handling or by gracefully intercepting PostgreSQL unique constraint errors (`23505`) so concurrent requests resolve successfully without 500 crashes. I'll also add a concurrent integration test to prevent regressions.
+```markdown
+Hi maintainers! I’d love to tackle this issue and clean up the error handling UX. 
 
-  Could you please assign this issue to me? Thanks!
-  ```
+My planned approach:
+1. Audit all instances of `window.alert()` across the codebase.
+2. Leverage/implement an accessible toast notification provider using Tailwind CSS (with proper ARIA live regions and auto-dismissal).
+3. Refactor existing error handlers and async flows to replace native popups with smooth in-app toasts.
+4. Add unit test coverage for the notification triggers.
+
+Please assign this issue to me so I can get started on a PR!
+```
 
 ---
 
-### ### 2. [New Skill]: defi/gas_estimator — EIP-1559 fee preview for agent transactions ([ARPAHLS/skillware #474](https://github.com/ARPAHLS/skillware/issues/474)) — 196 stars
-* **Profile Value:** Showcases modern Web3 integration skills, JSON-RPC handling, and clean modular architecture design within an agentic execution framework.
-* **The Challenge:** Autonomous LLM agents require a reliable, self-contained Python skill (`defi/gas_estimator`) to query EVM providers, compute EIP-1559 fee tiers (`low`, `medium`, `high`), and return structured JSON for execution.
+### 2. [Command session C ABI and Rust engine foundation](https://github.com/ContributionRich/Narwhal3D/issues/203) • ⭐ 41 stars
+
+* **Profile Value:** Working on a project bridging Python and high-performance Rust via a C ABI demonstrates advanced systems programming, cross-language interop, and robust architectural design.
+* **The Challenge:** Establish the core foundational architecture for porting command session logic from Python to Rust, including typed command IDs, opaque session handles, and a versioned, memory-safe C ABI.
 * **Technical Plan:**
-  1. Create `skillware/skills/defi/gas_estimator/manifest.json` following Manifest v2 taxonomy to define inputs (`rpc_url`) and structured outputs.
-  2. Implement `estimator.py` to query the latest block base fee and historical fee percentiles (`eth_feeHistory`) using `web3.py` or HTTP requests.
-  3. Calculate EIP-1559 parameters (`MaxFeePerGas` and `MaxPriorityFeePerGas`) across low, medium, and high percentiles.
-  4. Write comprehensive pytest unit tests with mocked RPC responses to validate deterministic JSON outputs.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hello! I'd like to contribute by building the `defi/gas_estimator` skill.
+  1. Define the core Rust `CommandSession` struct and design opaque pointer types (`*mut CommandSession`) for FFI boundaries.
+  2. Implement exported C ABI functions (`#[no_mangle]` and `extern "C"`) for session lifecycle management (`narwhal_session_new`, `narwhal_session_free`, etc.).
+  3. Create a safe status/result representation (`FfiStatus`) to prevent Rust panics from unwinding across the FFI boundary.
+  4. Set up Python `ctypes` loader bindings to verify interoperability with the compiled shared library.
+  5. Write rigorous Rust unit tests and Python pytest validation suites checking for clean memory allocation and zero leaks.
 
-  My implementation plan is to structure the skill following Manifest v2 taxonomy, implement the EIP-1559 fee tier calculation logic utilizing recent block base fees and historical fee percentiles, and add robust unit tests with mocked RPC responses to ensure reliability.
+```markdown
+Hello! I would love to contribute to Narwhal3D by building this foundational C ABI and Rust session architecture.
 
-  Please assign this issue to me when you have a moment. Excited to help expand skillware's DeFi capabilities!
-  ```
+My planned approach:
+1. Implement the opaque `CommandSession` struct in Rust with safe memory allocation/free handlers.
+2. Expose versioned C ABI endpoints (`extern "C"`) with guarded error enums to prevent FFI panic unwinding.
+3. Wire up Python `ctypes` declarations to load and interact with the dynamic library safely.
+4. Add robust Rust unit tests and a pytest integration suite to verify memory safety and lifecycle correctness.
+
+I'd be thrilled to take this on—please assign it to me!
+```
 
 ---
 
-### ### 3. [Feature Request]: Migrate acceptance tests for logged-out-user from Puppeteer to Playwright ([oppia/oppia #26833](https://github.com/oppia/oppia/issues/26833)) — 7,019 stars
-* **Profile Value:** Highlights deep familiarity with large-scale TypeScript/Python testing ecosystems and modern end-to-end testing frameworks in a world-class open-source codebase.
-* **The Challenge:** Migrating legacy Puppeteer end-to-end acceptance tests covering logged-out user workflows (browsing exploration galleries, reading static pages) to clean, stable Playwright specs.
+### 3. [Rust base command protocol with one activated pilot](https://github.com/ContributionRich/Narwhal3D/issues/205) • ⭐ 41 stars
+
+* **Profile Value:** Combining heavy CAD domain logic with a hybrid Python-Rust architecture showcases top-tier algorithmic problem-solving and rigorous engineering competence.
+* **The Challenge:** Port the command feed progression logic (input parsing, step progression, cancel/error flows) from Python into Rust and activate a bounded concrete pilot command via minimal host glue.
 * **Technical Plan:**
-  1. Identify the target legacy Puppeteer spec file within `core/tests/puppeteer/` for logged-out user interactions.
-  2. Inspect existing page object models or create clean, async/await Page Objects in the Playwright test directory (`core/tests/playwright/page-objects/`).
-  3. Rewrite the test spec using Playwright's native test hooks (`test`, `expect`, `page`) and auto-waiting assertions.
-  4. Remove the legacy Puppeteer file and verify execution using local Playwright test runners across browsers.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi team! I would love to contribute to Oppia's ongoing test migration initiative by tackling the logged-out-user acceptance tests.
+  1. Design a state machine in Rust representing command lifecycles (`Idle`, `WaitingForInput`, `Executing`, `Completed`, `Cancelled`).
+  2. Implement progressive input parsing logic for a selected concrete pilot command (e.g., `CreateLine`).
+  3. Expose feed interaction functions (`narwhal_feed_input`, `narwhal_get_prompt`) across the C ABI layer.
+  4. Update the Python host command loop to pass user inputs directly into the Rust session feed and render prompts.
+  5. Write Red-Green Rust unit tests and Python end-to-end integration tests simulating full user interaction sequences.
 
-  My plan is to map out the legacy Puppeteer specs for logged-out workflows, rewrite them using Playwright's native idioms and auto-waiting assertions, verify that proper page object models are utilized, and test locally to ensure clean execution before opening a PR.
+```markdown
+Hi maintainers! Following up on the C ABI groundwork, I'd love to implement the Rust base command protocol and activate the first pilot command here.
 
-  Could you please assign this issue to me? Thank you!
-  ```
+My planned approach:
+1. Design the command state machine and feed protocol logic in Rust.
+2. Implement step-by-step input handling and prompt generation for a pilot command (e.g., `CreateLine`).
+3. Expose feed progression methods through the C ABI layer.
+4. Hook up the Python host glue to route terminal inputs directly into the Rust engine.
+5. Add comprehensive unit and integration tests covering successful execution and error/cancel flows.
+
+Please assign this issue to me, and I'll get started!
+```
