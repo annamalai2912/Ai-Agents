@@ -1,144 +1,114 @@
-# 🧠 Daily AI Research Digest (2026-12-02)
+# 🧠 Daily AI Research Digest (2026-12-05)
 
-- ### [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442v1)
-- **Authors:** Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang
-- **The 30-Second Summary:** 
-  For frontier models, heavily engineered harnesses—complex prompt scripts, rigid state machines, and hardcoded workflows—act as a straitjacket rather than a support system. By stripping away prescriptive workflows and giving the model only a raw shell, persistent memory, and a meter, *Freehand* proves that leaning into model autonomy yields better, faster, and cheaper agent execution.
-- **The Breakthrough Explained:**
-  Agent builders have spent years writing intricate scaffolding to force LLMs down specific paths. *Freehand* applies the "Bitter Lesson" to agent design: general methods that leverage model intelligence always win over human-engineered heuristics. By removing all prescriptive wrappers and giving the model autonomy over a raw environment, the system allows the model to dynamically invent its own workflows, tool sequences, and state management on the fly.
-- **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Stop writing rigid LangGraph or state-machine pipelines that dictate every tool step. Instead, deploy a **"Naked Shell" Agent Architecture** that exposes a raw terminal/filesystem wrapper and lets the model manage its own execution loop:
+---
+
+### [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319v1)
+* **Authors:** Research Team (NoteTaker Framework)
+* **The 30-Second Summary:** Production AI agents often suffer from amnesia or context bloat by relying on raw logs or naive vector retrieval. This paper introduces NoteTaker, a dedicated notebook model trained via reinforcement learning to maintain a persistent, self-updating external memory that optimizes for future task performance.
+* **The Breakthrough Explained:** 
+  Most production AI agents suffer from a painful trade-off: **amnesia vs. context bloat**. When an agent finishes a task, it either forgets everything or crams raw chat histories into its context window, polluting the prompt and spiking token costs. **NoteTaker** solves this by introducing a dedicated "notebook model" trained via supervised fine-tuning and reinforcement learning. Instead of saving raw transcripts, it continuously updates a clean external notebook by extracting high-value rules, shortcuts, and domain insights that *actually* pay off across future task streams, effectively acting as a learnable state machine.
+* **🛠️ How You Can Apply This (Developer Takeaway):** 
+  Stop dumping raw chat histories into your agent's context. Implement a dedicated memory-update loop using a lightweight auxiliary model (like a 9B parameter model) to distill execution trajectories into a concise, structured markdown file before handing control to the primary reasoning engine.
+  
   ```python
-  from dataclasses import dataclass
-  import subprocess
+  import openai
 
-
-  @dataclass
-  class NakedAgentConfig:
-      allowed_shell: bool = True
-      max_turns: int = 30
-      enforce_step_by_step: bool = False  # Explicitly disabled!
-
-
-  class FreehandShellEnvironment:
-      """Provides a raw shell, persistent memory, and a cost/progress meter
-
-      instead of a prescriptive multi-step workflow.
+  def update_agent_notebook(current_notebook: str, execution_log: str) -> str:
       """
-
-      def __init__(self, workspace_dir: str):
-          self.workspace_dir = workspace_dir
-          self.history = []
-
-      def execute_command(self, command: str) -> dict:
-          # Raw execution without hand-coded guardrails dictating 'how'
-          result = subprocess.run(
-              command,
-              shell=True,
-              cwd=self.workspace_dir,
-              capture_output=True,
-              text=True,
-              timeout=60,
-          )
-          output = {
-              "stdout": result.stdout,
-              "stderr": result.stderr,
-              "code": result.returncode,
-          }
-          self.history.append((command, output))
-          return output
-```
-- **PDF Link:** [PDF Link](https://arxiv.org/pdf/2612.02442v1)
-
----
-
-- ### [SpatialPaw: Delegating Spatial Reasoning for Fast, Lightweight Training-Free Agents](https://arxiv.org/abs/2612.02447v1)
-- **Authors:** Minkyeong Jeon, Seokju Cho, Eunju Yang, Donghwan Shin
-- **The 30-Second Summary:** 
-  Multi-turn code generation for 3D/4D spatial reasoning is slow and fragile, especially on lightweight models. *SpatialPaw* solves this by delegating spatial computations to external modules in a single pass, summarizing the data into a compact text graph, and caching the KV cache to evaluate parallel reasoning paths via majority voting.
-- **The Breakthrough Explained:**
-  Instead of letting small vision-language models fumble through multi-turn code-execution loops prone to unrecovered errors, *SpatialPaw* abstracts spatial math into specialized external engines. It condenses these outputs into a lightweight text graph *once*. By prefilling the video, question, and text graph into the KV cache, the system can spin up fast, parallel majority-voting chains without expensive multi-turn roundtrips or fine-tuning.
-- **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Implement a **Single-Pass KV-Cached Delegation Pattern** for multimodal pipelines to bypass slow iterative tool loops:
-  ```python
-  class SpatialPawDelegationPipeline:
-
-      def __init__(self, vlm_client, spatial_engine):
-          self.vlm = vlm_client
-          self.spatial_engine = spatial_engine
-
-      def run_inference(self, video_path: str, prompt: str) -> str:
-          # 1. Single-pass external spatial delegation
-          spatial_data = self.spatial_engine.compute_coordinates(video_path)
-          text_graph = self.spatial_engine.to_text_graph(spatial_data)
-
-          # 2. Prefill context once (Simulated KV Caching)
-          context = f"Video Graph:\n{text_graph}\nQuestion: {prompt}"
-          kv_cache = self.vlm.prefill(context)
-
-          # 3. Evaluate parallel reasoning paths instantly using cached state
-          paths = [
-              self.vlm.generate_from_cache(kv_cache, temperature=t)
-              for t in [0.2, 0.5, 0.8]
-          ]
-          return self.majority_vote(paths)
-
-      def majority_vote(self, paths: list[str]) -> str:
-          # Simple consensus mechanism
-          return max(set(paths), key=paths.count)
-```
-- **PDF Link:** [PDF Link](https://arxiv.org/pdf/2612.02447v1)
+      Acts as the NoteTaker module: ingests raw execution traces and updates 
+      a persistent, compressed state notebook for future task iterations.
+      """
+      prompt = f"""
+      You are the NoteTaker memory module. Given the existing notebook and the latest execution log,
+      update the notebook to retain only reusable rules, shortcuts, and failure modes that will help 
+      future tasks. Drop transient noise.
+      
+      CURRENT NOTEBOOK:
+      {current_notebook}
+      
+      LATEST EXECUTION LOG:
+      {execution_log}
+      
+      UPDATED NOTEBOOK (Markdown):
+      """
+      
+      response = openai.chat.completions.create(
+          model="gpt-4o-mini",
+          messages=[{"role": "user", "content": prompt}],
+          temperature=0.1
+      )
+      return response.choices.message.content
+  ```
+* **PDF Link:** [https://arxiv.org/pdf/2612.06319v1](https://arxiv.org/pdf/2612.06319v1)
 
 ---
 
-- ### [Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors](https://arxiv.org/abs/2612.024439v1) -> [2612.02439v1](https://arxiv.org/abs/2612.02439v1)
-- **Authors:** Guian Fang, Mengsha Liu, Mike Zheng Shou
-- **The 30-Second Summary:** 
-  LLMs fail at layout generation because raw pixel coordinates are unsuited for autoregressive token prediction. *Agent2Figure* decouples semantics from geometry, restricting the LLM to producing a clean, typed semantic spec (`FigureSpec`) while a traditional deterministic geometry compiler solves all coordinates and layout paths by construction.
-- **The Breakthrough Explained:**
-  When asking LLMs to generate complex diagrams, forcing them to output direct layout coordinates inevitably causes overlapping text, broken connectors, and misalignment. *Agent2Figure* introduces a strict software engineering separation of concerns: the LLM handles high-level semantic grouping and relational data, while a deterministic layout compiler handles the math. If visual QA fails, the system patches the semantic specification rather than wrestling with low-level coordinates.
-- **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Enforce a **Semantic-to-Geometric Compiler Pattern** in your diagramming or reporting agents using Pydantic and a layout engine:
+### [MINDI: The Missing Instance Dimension in Visual Foundation Models](https://arxiv.org/abs/2612.06304v1)
+* **Authors:** Research Team (MINDI Vision Framework)
+* **The 30-Second Summary:** Standard visual foundation models excel at high-level semantics but fail at instance-level discrimination of overlapping objects. MINDI bakes category-agnostic instance discrimination directly into the backbone during training to fix this limitation.
+* **The Breakthrough Explained:** 
+  Standard visual foundation models (like DINO) recognize high-level semantics (e.g., "there is a dog") but notoriously fail at **instance-level discrimination**, struggling to cleanly separate overlapping or identical objects without heavy, task-specific decoders. **MINDI** solves this by baking category-agnostic instance discrimination directly into the backbone during training. The resulting frozen features natively understand boundaries and distinct identities without requiring downstream fine-tuning or specialized architectural decoders.
+* **🛠️ How You Can Apply This (Developer Takeaway):** 
+  Leverage frozen backbone features that support **non-parametric instance segmentation** out of the box. In your computer vision pipelines, you can bypass training custom segmentation heads (like Mask2Former) and instead run lightweight clustering directly on the backbone's feature space to segment distinct objects in robotics or retail automation.
+  
   ```python
-  from pydantic import BaseModel, Field
+  import torch
+  from sklearn.cluster import DBSCAN
 
+  def non_parametric_instance_segmentation(feature_map: torch.Tensor, eps: float = 0.5, min_samples: int = 5):
+      """
+      Performs non-parametric instance segmentation directly on foundation model features
+      using spatial clustering, eliminating the need for downstream decoders.
+      feature_map shape: [C, H, W]
+      """
+      C, H, W = feature_map.shape
+      # Reshape to [H * W, C]
+      pixels = feature_map.permute(1, 2, 0).reshape(-1, C).detach().cpu().numpy()
+      
+      # Cluster pixels based on feature similarity and spatial proximity
+      clustering = DBSCAN(eps=eps, min_samples=min_samples).fit(pixels)
+      labels = clustering.labels_.reshape(H, W)
+      
+      return labels  # 2D grid containing discrete object instance IDs
+  ```
+* **PDF Link:** [https://arxiv.org/pdf/2612.06304v1](https://arxiv.org/pdf/2612.06304v1)
 
-  class NodeSpec(BaseModel):
-      id: str
-      label: str
-      group: str
+---
 
-
-  class EdgeSpec(BaseModel):
-      source: str
-      target: str
-      relation_type: str
-
-
-  class FigureSpec(BaseModel):
-      # LLM ONLY outputs semantic relationships, NO coordinates!
-      nodes: list[NodeSpec]
-      edges: list[EdgeSpec]
-
-
-  class DeterministicGeometryCompiler:
-
-      def compile_to_svg(self, spec: FigureSpec) -> str:
-          # Traditional layout algorithm (e.g., Graphviz / Elk / custom math)
-          # mathematically solves positions, padding, and anchor paths by construction.
-          svg_output = (
-              "<svg>...<!-- Layout solved deterministically -->...</svg>"
-          )
-          return svg_output
-
-
-  # Usage in Agent Loop:
-  # 1. LLM generates FigureSpec (pure semantics)
-  # 2. Compiler turns it into a flawless, editable vector graphic.
-```
-- **PDF Link:** [PDF Link](https://arxiv.org/pdf/2612.02439v1)
+### [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)
+* **Authors:** Research Team (Agentic Spatial Intelligence)
+* **The 30-Second Summary:** Traditional 3D computer vision relies on rigid, feed-front pipelines that break down on out-of-distribution data. This paper reframes geometric perception via an agentic loop where a coding agent dynamically writes and executes custom Python programs for each unique visual sample.
+* **The Breakthrough Explained:** 
+  Traditional 3D computer vision tasks (camera pose estimation, point tracking) rely on rigid feed-forward models that fail catastrophically on out-of-distribution inputs or occlusions. This paper reframes geometric perception through an **agentic lens**: an off-the-shelf coding agent dynamically composes tools, writes custom Python programs on the fly for *each specific sample*, executes them, and inspects intermediate visual results. This "code-as-policy" paradigm achieves up to **5.8x accuracy improvements** by leveraging test-time computation and adaptive problem-solving over monolithic fixed models.
+* **🛠️ How You Can Apply This (Developer Takeaway):** 
+  Instead of building monolithic pipelines for complex spatial or data-processing tasks, wrap your core algorithms as modular tools and expose them to an LLM runtime loop (using frameworks like LangGraph or AutoGen) configured to write and execute glue code dynamically per request.
+  
+  ```python
+  # Architecture Pattern: Code-as-Policy Loop for Spatial Tasks
+  class SpatialAgentRuntime:
+      def __init__(self, vision_tools: dict):
+          self.tools = vision_tools  # e.g., {"estimate_depth": func, "match_points": func}
+          
+      def solve_spatial_task(self, image_path: str, objective: str) -> str:
+          """
+          Dynamically writes, executes, and self-corrects Python code utilizing 
+          primitive spatial tools to solve a custom geometric perception query.
+          """
+          plan = self.generate_code_plan(image_path, objective)
+          
+          for attempt in range(3):
+              try:
+                  # Safely execute generated python script containing tool calls
+                  result = self.safe_sandbox_execution(plan.code, context={"image": image_path, **self.tools})
+                  return result
+              except Exception as e:
+                  plan = self.refine_code_plan(plan.code, str(e))
+                  
+          raise RuntimeError("Agent failed to converge on a valid spatial program.")
+  ```
+* **PDF Link:** [https://arxiv.org/pdf/2612.06322v1](https://arxiv.org/pdf/2612.06322v1)
 
 ---
 
 ### 💡 Builder Trend of the Day
-Across all three papers, a profound architectural shift is emerging: **stop forcing LLMs to act like state machines or graphic engines, and start treating them as autonomous reasoning cores wrapped around deterministic infrastructure.** Whether it's stripping away rigid prompt harnesses to let models raw-dog shell environments (*Freehand*), delegating spatial matrix math to single-pass text graphs (*SpatialPaw*), or shifting layout math from tokens to traditional geometry compilers (*Agent2Figure*), the winning pattern for 2026 is clear: **Let the model think about semantics and autonomy, but let code and compilers handle deterministic execution.**
+Today’s research highlights a decisive architectural shift across the AI stack: **moving away from static, monolithic models and brittle prompt hacks toward dynamic, self-updating, and code-driven runtimes.** Whether it's an agent learning to curate its own memory state (*NoteTaker*), a foundational backbone baking in structural awareness natively (*MINDI*), or an agent writing custom execution programs to solve geometric perception (*Agentic Geometric Perception*), the frontier belongs to systems that leverage **test-time compute, modular tool composition, and persistent state machines** rather than relying purely on static, feed-forward inference.
