@@ -1,114 +1,106 @@
-# 🧠 Daily AI Research Digest (2026-12-05)
+# 🧠 Daily AI Research Digest (2026-12-06)
 
 ---
 
-### [Learning to Learn Experiential Knowledge](https://arxiv.org/abs/2612.06319v1)
-* **Authors:** Research Team (NoteTaker Framework)
-* **The 30-Second Summary:** Production AI agents often suffer from amnesia or context bloat by relying on raw logs or naive vector retrieval. This paper introduces NoteTaker, a dedicated notebook model trained via reinforcement learning to maintain a persistent, self-updating external memory that optimizes for future task performance.
+### [1. Learning to Learn Experiential Knowledge (NoteTaker)](https://arxiv.org/abs/2612.06319v1)
+* **Authors:** Tong Chen, Teng Xiao, Mohan Cao, Chuanyang Jin
+* **The 30-Second Summary:** 
+  Most agent memory systems fail because they store raw, task-specific trivia instead of abstract procedural rules, and they optimize updates using immediate, short-term rewards. NoteTaker introduces a dedicated "notebook model" trained via reinforcement learning with causal accumulated reward, crediting memory updates based on long-term downstream success across multi-task streams.
 * **The Breakthrough Explained:** 
-  Most production AI agents suffer from a painful trade-off: **amnesia vs. context bloat**. When an agent finishes a task, it either forgets everything or crams raw chat histories into its context window, polluting the prompt and spiking token costs. **NoteTaker** solves this by introducing a dedicated "notebook model" trained via supervised fine-tuning and reinforcement learning. Instead of saving raw transcripts, it continuously updates a clean external notebook by extracting high-value rules, shortcuts, and domain insights that *actually* pay off across future task streams, effectively acting as a learnable state machine.
+  Traditional vector memory or episodic logs act like digital junk drawers, bloating with context that doesn't help future performance. NoteTaker addresses this by evaluating memory updates based on whether a recorded note actually helps the agent succeed across entirely different, future tasks. By using *causal accumulated reward*, it forces the agent to distill raw experiences into portable, high-level procedural rules. This architectural shift leaped average zero-shot success rates from 33.6 to 53.8 on Qwen3.5-9B across complex environments like AppWorld and ALFWorld.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Stop dumping raw chat histories into your agent's context. Implement a dedicated memory-update loop using a lightweight auxiliary model (like a 9B parameter model) to distill execution trajectories into a concise, structured markdown file before handing control to the primary reasoning engine.
+  Stop storing raw execution traces blindly in your vector DB. Implement a dual-loop memory architecture where a background "Reflector" agent periodically reviews episodic logs, distills them into atomic procedural "rules of thumb," and stores them in a curated memory tier. Score these rules by tracking how often retrieving them correlates with successful execution in subsequent tasks over a sliding window.
   
   ```python
-  import openai
+  class ExperientialMemoryManager:
+      def __init__(self, llm_client, vector_store):
+          self.llm = llm_client
+          self.store = vector_store
 
-  def update_agent_notebook(current_notebook: str, execution_log: str) -> str:
-      """
-      Acts as the NoteTaker module: ingests raw execution traces and updates 
-      a persistent, compressed state notebook for future task iterations.
-      """
-      prompt = f"""
-      You are the NoteTaker memory module. Given the existing notebook and the latest execution log,
-      update the notebook to retain only reusable rules, shortcuts, and failure modes that will help 
-      future tasks. Drop transient noise.
-      
-      CURRENT NOTEBOOK:
-      {current_notebook}
-      
-      LATEST EXECUTION LOG:
-      {execution_log}
-      
-      UPDATED NOTEBOOK (Markdown):
-      """
-      
-      response = openai.chat.completions.create(
-          model="gpt-4o-mini",
-          messages=[{"role": "user", "content": prompt}],
-          temperature=0.1
-      )
-      return response.choices.message.content
+      async def distill_and_store(self, task_trajectory: list[dict], success: bool):
+          """Distills raw trajectory into an abstract procedural rule if successful."""
+          if not success:
+              return  # Ignore failures to prevent poisoning the memory with anti-patterns
+          
+          prompt = f"Extract a reusable, abstract procedural rule from this success trajectory: {task_trajectory}"
+          rule = await self.llm.generate(prompt)
+          
+          # Store with metadata for downstream utility tracking
+          self.store.add(
+              document=rule,
+              metadata={"utility_score": 1.0, "times_applied": 0, "successful_applications": 0}
+          )
   ```
-* **PDF Link:** [https://arxiv.org/pdf/2612.06319v1](https://arxiv.org/pdf/2612.06319v1)
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.06319v1)
 
 ---
 
-### [MINDI: The Missing Instance Dimension in Visual Foundation Models](https://arxiv.org/abs/2612.06304v1)
-* **Authors:** Research Team (MINDI Vision Framework)
-* **The 30-Second Summary:** Standard visual foundation models excel at high-level semantics but fail at instance-level discrimination of overlapping objects. MINDI bakes category-agnostic instance discrimination directly into the backbone during training to fix this limitation.
+### [2. Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)
+* **Authors:** Seokju Cho, Chan Hee Song, Abhishek Badki, Hang Su
+* **The 30-Second Summary:** 
+  Rigid, hard-coded computer vision pipelines break down when facing motion blur, unusual lighting, or edge cases in robotics and spatial computing. This paper frames 3D vision as an agentic task-time search problem, where a coding agent dynamically writes and executes custom Python programs tailored to each specific visual frame.
 * **The Breakthrough Explained:** 
-  Standard visual foundation models (like DINO) recognize high-level semantics (e.g., "there is a dog") but notoriously fail at **instance-level discrimination**, struggling to cleanly separate overlapping or identical objects without heavy, task-specific decoders. **MINDI** solves this by baking category-agnostic instance discrimination directly into the backbone during training. The resulting frozen features natively understand boundaries and distinct identities without requiring downstream fine-tuning or specialized architectural decoders.
+  Instead of running a static, feed-forward sequence of math and feature extraction, the system provides an off-the-shelf coding agent with raw visual inputs, natural language tasks, and fundamental math/vision tools. The agent analyzes the quirks of the specific frame and generates custom code on the fly to handle camera tracking, object pose estimation, or view synthesis. This dynamic orchestration outperforms traditional hard-coded baselines across 15 of 16 benchmarks, delivering up to a 5.8x accuracy improvement.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Leverage frozen backbone features that support **non-parametric instance segmentation** out of the box. In your computer vision pipelines, you can bypass training custom segmentation heads (like Mask2Former) and instead run lightweight clustering directly on the backbone's feature space to segment distinct objects in robotics or retail automation.
+  If your multimodal pipelines fail on edge cases, stop writing monolithic fixed-function scripts. Build a dynamic Python-REPL execution loop for your vision agents, allowing them to write, test, and correct custom OpenCV/PyTorch code blocks per frame.
+  
+  ```python
+  class AgenticVisionPipeline:
+      def __init__(self, coding_agent, execution_sandbox):
+          self.agent = coding_agent
+          self.sandbox = execution_sandbox
+
+      def solve_spatial_task(self, image_path: str, objective: str) -> dict:
+          prompt = f"""
+          Task: {objective}
+          Input Image: {image_path}
+          You have access to a Python sandbox with OpenCV, NumPy, and Open3D.
+          Write a script to solve this specific spatial perception challenge, 
+          print the resulting JSON metrics, and execute it.
+          """
+          code = self.agent.generate_code(prompt)
+          result = self.sandbox.run(code)
+          return result
+  ```
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.06322v1)
+
+---
+
+### [3. MINDI: The Missing Instance Dimension in Visual Foundation Models](https://arxiv.org/abs/2612.06304v1)
+* **Authors:** Florent Chiaroni, Ola Ahmad
+* **The 30-Second Summary:** 
+  While vision foundation models excel at broad semantic understanding, they fundamentally fail at dense instance-level discrimination (e.g., separating overlapping objects of the same class). MINDI bakes category-agnostic instance awareness directly into the visual backbone's representation-learning framework, enabling direct, non-parametric instance segmentation out of the box.
+* **The Breakthrough Explained:** 
+  Traditionally, separating identical overlapping objects required bolting on heavy, complex downstream decoders and training them via gradient descent. MINDI injects instance discrimination natively into the backbone features during pre-training without degrading semantic performance. Because individual object separation is built directly into the feature space, engineering teams can use the frozen backbone for precise instance segmentation without any learned decoders, achieving a 20.7-point improvement on LVIS novel categories.
+* **🛠️ How You Can Apply This (Developer Takeaway):** 
+  Simplify your production computer vision stack. Drop legacy fine-tuned segmentation heads and replace your backbone with a MINDI-style representation model. You can perform instance segmentation via direct non-parametric clustering (like DBSCAN or nearest-neighbor affinity) directly on the frozen feature maps.
   
   ```python
   import torch
   from sklearn.cluster import DBSCAN
 
-  def non_parametric_instance_segmentation(feature_map: torch.Tensor, eps: float = 0.5, min_samples: int = 5):
+  def non_parametric_instance_segmentation(feature_map: torch.Tensor, eps: float = 0.5) -> torch.Tensor:
       """
-      Performs non-parametric instance segmentation directly on foundation model features
-      using spatial clustering, eliminating the need for downstream decoders.
-      feature_map shape: [C, H, W]
+      feature_map shape: [C, H, W] from a frozen MINDI backbone.
+      Performs non-parametric instance separation without a trained decoder head.
       """
       C, H, W = feature_map.shape
-      # Reshape to [H * W, C]
-      pixels = feature_map.permute(1, 2, 0).reshape(-1, C).detach().cpu().numpy()
+      pixels = feature_map.view(C, -1).T.cpu().numpy() # [H*W, C]
       
-      # Cluster pixels based on feature similarity and spatial proximity
-      clustering = DBSCAN(eps=eps, min_samples=min_samples).fit(pixels)
+      # Cluster pixels based on instance representation space
+      clustering = DBSCAN(eps=eps, min_min_samples=5).fit(pixels)
       labels = clustering.labels_.reshape(H, W)
       
-      return labels  # 2D grid containing discrete object instance IDs
+      return torch.tensor(labels)
   ```
-* **PDF Link:** [https://arxiv.org/pdf/2612.06304v1](https://arxiv.org/pdf/2612.06304v1)
-
----
-
-### [Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)
-* **Authors:** Research Team (Agentic Spatial Intelligence)
-* **The 30-Second Summary:** Traditional 3D computer vision relies on rigid, feed-front pipelines that break down on out-of-distribution data. This paper reframes geometric perception via an agentic loop where a coding agent dynamically writes and executes custom Python programs for each unique visual sample.
-* **The Breakthrough Explained:** 
-  Traditional 3D computer vision tasks (camera pose estimation, point tracking) rely on rigid feed-forward models that fail catastrophically on out-of-distribution inputs or occlusions. This paper reframes geometric perception through an **agentic lens**: an off-the-shelf coding agent dynamically composes tools, writes custom Python programs on the fly for *each specific sample*, executes them, and inspects intermediate visual results. This "code-as-policy" paradigm achieves up to **5.8x accuracy improvements** by leveraging test-time computation and adaptive problem-solving over monolithic fixed models.
-* **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Instead of building monolithic pipelines for complex spatial or data-processing tasks, wrap your core algorithms as modular tools and expose them to an LLM runtime loop (using frameworks like LangGraph or AutoGen) configured to write and execute glue code dynamically per request.
-  
-  ```python
-  # Architecture Pattern: Code-as-Policy Loop for Spatial Tasks
-  class SpatialAgentRuntime:
-      def __init__(self, vision_tools: dict):
-          self.tools = vision_tools  # e.g., {"estimate_depth": func, "match_points": func}
-          
-      def solve_spatial_task(self, image_path: str, objective: str) -> str:
-          """
-          Dynamically writes, executes, and self-corrects Python code utilizing 
-          primitive spatial tools to solve a custom geometric perception query.
-          """
-          plan = self.generate_code_plan(image_path, objective)
-          
-          for attempt in range(3):
-              try:
-                  # Safely execute generated python script containing tool calls
-                  result = self.safe_sandbox_execution(plan.code, context={"image": image_path, **self.tools})
-                  return result
-              except Exception as e:
-                  plan = self.refine_code_plan(plan.code, str(e))
-                  
-          raise RuntimeError("Agent failed to converge on a valid spatial program.")
-  ```
-* **PDF Link:** [https://arxiv.org/pdf/2612.06322v1](https://arxiv.org/pdf/2612.06322v1)
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.06304v1)
 
 ---
 
 ### 💡 Builder Trend of the Day
-Today’s research highlights a decisive architectural shift across the AI stack: **moving away from static, monolithic models and brittle prompt hacks toward dynamic, self-updating, and code-driven runtimes.** Whether it's an agent learning to curate its own memory state (*NoteTaker*), a foundational backbone baking in structural awareness natively (*MINDI*), or an agent writing custom execution programs to solve geometric perception (*Agentic Geometric Perception*), the frontier belongs to systems that leverage **test-time compute, modular tool composition, and persistent state machines** rather than relying purely on static, feed-forward inference.
+The trajectory across today's research points to a single undeniable shift: **Static pipelines are dead, replaced by dynamic, self-optimizing code and state machines.** 
+* In agent memory (NoteTaker), we are moving away from passive static storage toward reinforcement-learned procedural abstraction. 
+* In computer vision (Agentic Geometric Perception), rigid hard-coded math pipelines are being replaced by code-generating agents that write custom routines per execution frame. 
+* In foundation models (MINDI), we are eliminating complex downstream decoders by embedding structural awareness natively into representation spaces. 
+
+The modern software architect's job is no longer writing the hard-coded logic paths, but designing the *environments and meta-frameworks* where models can dynamically compose code, memory, and perception to solve problems on the fly.
