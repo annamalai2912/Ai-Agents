@@ -1,64 +1,71 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-05)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-06)
 
 ---
 
-### 1. [Show model output speed in the footer](https://github.com/prapaa-ai/agav/issues/1188) (205 ⭐ TypeScript)
-
-* **Profile Value:** Demonstrates advanced full-stack terminal UI development (React/Ink) and real-time performance metrics tracking for LLM streams.
-* **The Challenge:** Users need visibility into inference performance. The feature requires tracking time from the first token to stream completion, calculating tokens per second (t/s), rendering it in the terminal footer, and adding a user toggle in `/customize`.
-* **Technical Plan:**
-  1. Extend stream lifecycle tracking to capture `startTime` (upon first token) and `endTime` (upon completion).
-  2. Implement a `calculateTokensPerSecond` utility function with guards against division by zero.
-  3. Update `source/config/status-bar-layout.ts` to add a `model-speed` segment and corresponding user toggle in the settings schema.
-  4. Render the formatted metric (e.g., `42.5 t/s`) conditionally inside `source/components/status-bar.tsx`.
-  5. Verify via unit tests (`jest`/`vitest` + `ink-testing-library`) and manual CLI testing.
-
+### ### [perf(robotwin): send RoboTwin Policy requests over MessagePack](https://github.com/MINT-SJTU/RoboScope-Kit/issues/146) • ⭐ 105
+- **Profile Value:** Showcases high-performance systems engineering and latency reduction on cutting-edge robotics benchmark tools.
+- **The Challenge:** The RoboTwin benchmark launcher communicates policy requests using JSON over sockets, causing ~10 ms latency due to high-dimensional observation images. The rest of the codebase already supports fast binary framing (`RSKM` MessagePack).
+- **Technical Plan:**
+  1. Import MessagePack framing and stream utilities from `roboscope_kit.protocol` into `benchmarks/robotwin/roboscope_robotwin_launcher.py`.
+  2. Refactor `PolicySocketClient` to remove manual `json.dumps`/`json.loads`.
+  3. Wrap request payloads in the binary `RSKM` frame header and unpack responses efficiently.
+  4. Ensure observation NumPy arrays maintain correct dtypes across the wire.
+  5. Test performance improvements with a local `PolicyServer` instance.
+- **Ready-to-Post Claim Comment:**
 ```markdown
-Hi maintainers! I’d love to tackle this issue. 
+Hi maintainers! I'd love to tackle this issue and migrate the RoboTwin policy launcher to use MessagePack framing. 
 
-Calculating and displaying real-time token generation speed is a fantastic addition for LLM power users. My planned approach is to track stream timestamps from the first token arrival to completion, introduce a clean `calculateTokensPerSecond` helper, register a new `model-speed` segment in `status-bar-layout.ts` with a toggle in `/customize`, and update `status-bar.tsx` to render it seamlessly using Ink. 
+My planned approach:
+1. Import binary protocol helpers from `roboscope_kit.protocol` into `benchmarks/robotwin/roboscope_robotwin_launcher.py`.
+2. Refactor `PolicySocketClient` to replace JSON serialization with `RSKM` binary framing and MessagePack packing/unpacking.
+3. Verify type integrity for observation tensors and validate that round-trip latency drops to sub-millisecond levels (~0.19 ms).
 
-Please assign this to me so I can get started on a PR!
+Could you please assign this issue to me? Thanks!
 ```
 
 ---
 
-### 2. [Attach an image when its file path is dropped into the composer](https://github.com/prapaa-ai/agav/issues/1186) (205 ⭐ TypeScript)
-
-* **Profile Value:** Showcases practical developer experience (DX) engineering by fixing frustrating terminal emulator input quirks and wiring up existing internal helpers.
-* **The Challenge:** Dropping image paths into the chat composer pastes raw strings (often containing quotes, escaped spaces, or `file://` prefixes) instead of attaching the image. The pre-existing `createImageAttachment(filePath)` helper needs to be connected to path-drop events.
-* **Technical Plan:**
-  1. Locate and review the existing `createImageAttachment(filePath)` helper and input handling in `source/components/composer.tsx`.
-  2. Implement path normalization utilities to strip leading/trailing quotes, remove `file://` URI prefixes, and unescape backslashes/spaces.
-  3. Validate normalized paths against supported image MIME types.
-  4. Intercept drop/paste events: if valid, invoke `createImageAttachment` and push to attachment state; otherwise, fall back to plain text insertion.
-  5. Add unit tests covering path edge cases and verify via manual drag-and-drop testing.
-
+### ### [Plan in bf16 autocast](https://github.com/HappyFox001/CleanJepa/issues/39) • ⭐ 430
+- **Profile Value:** Demonstrates deep learning optimization proficiency, PyTorch autocast mechanics, and GPU performance tuning.
+- **The Challenge:** Planning rollouts currently default to `FP32`, limiting throughput and memory efficiency. We need to integrate `torch.autocast` (`bf16`) while ensuring loss computations, costs, and elite weighting remain in stable `FP32`.
+- **Technical Plan:**
+  1. Update planner configurations to accept autocast options (`use_autocast`, `dtype`).
+  2. Wrap world model rollout forward passes in `with torch.autocast(device_type="cuda", dtype=config.dtype):`.
+  3. Explicitly isolate distance calculations, reductions, and elite sorting operations in `FP32`.
+  4. Create a benchmarking script to measure planning iteration throughput.
+  5. Write unit tests checking CPU/GPU numerical equivalence against baseline `FP32`.
+- **Ready-to-Post Claim Comment:**
 ```markdown
-Hi maintainers! I would like to pick up this issue to streamline the image attachment workflow.
+Hello! I would love to work on implementing `bf16` autocast for planning rollouts.
 
-My plan is to intercept drop and paste events in the composer, normalize paths by stripping quotes, `file://` schemas, and escaped spaces, validate the file type, and wire up the existing `createImageAttachment` utility so dropped images immediately render as UI attachments rather than raw text paths.
+My planned approach:
+1. Extend planner configuration classes to accept autocast flags and dtypes.
+2. Wrap rollout forward passes with `torch.autocast` while ensuring loss calculations, cost aggregations, and elite weighting are explicitly kept in `FP32`.
+3. Add a speed-benchmark recipe and write unit tests to verify numerical equivalence against baseline `FP32` within acceptable tolerances.
 
-Could you please assign this issue to me?
+Please assign this to me when you have a moment. Thank you!
 ```
 
 ---
 
-### 3. [CI on Windows: run the unit tests and list what breaks](https://github.com/finwitz/topo/issues/8) (3 ⭐ Python)
-
-* **Profile Value:** Proves strong systems-level debugging skills and proficiency in cross-platform Python development and GitHub Actions CI matrix configuration.
-* **The Challenge:** The repository lacks Windows CI coverage, risking platform-specific regressions related to path separators (`/` vs `\`), line endings (`CRLF` vs `LF`), and file handle locking.
-* **Technical Plan:**
-  1. Update GitHub Actions workflow configuration to add a test matrix spanning `ubuntu-latest` and `windows-latest`.
-  2. Push the workflow change and analyze initial Windows test failures in GitHub Actions.
-  3. Fix path-handling issues across the codebase and test suite by enforcing Python's `pathlib.Path` or `os.path` methods.
-  4. Ensure proper file cleanup using context managers (`with` blocks) to prevent file locking issues on Windows.
-  5. Validate that all unit tests pass cleanly across both Linux and Windows runners.
-
+### ### [sql-node: test commit, the queue after a failure, and a database on disk](https://github.com/DojoCodingLabs/hermit/issues/270) • ⭐ 21
+- **Profile Value:** Highlights meticulous testing discipline, boundary testing, and async queue verification for local-first TypeScript agent runtimes.
+- **The Challenge:** The `packages/sql-node` SQLite-over-Node implementation needs expanded test coverage for transaction commits, queue recovery after failures, and disk persistence without modifying core production code.
+- **Technical Plan:**
+  1. Inspect `packages/sql-node/test/index.test.ts`.
+  2. Implement test case for atomic transaction commits.
+  3. Implement test case ensuring the async queue recovers gracefully after a query failure.
+  4. Implement test case for temporary file-backed disk persistence (`fs.mkdtempSync`).
+  5. Implement test cases for multi-statement execution, empty queries, and closed-state error handling.
+  6. Run `npm test` and ensure proper cleanup of temporary files.
+- **Ready-to-Post Claim Comment:**
 ```markdown
-Hi maintainers! I'd love to help improve cross-platform support by tackling this `good first issue`.
+Hi maintainers! I'd love to help expand the test suite for `sql-node`.
 
-I plan to add a Windows job to the GitHub Actions workflow matrix, run the test suite, and resolve any platform-specific failures (such as path separator mismatches or file handle locking) by standardizing on `pathlib` and robust context managers. 
+My planned approach (leaving `index.ts` strictly untouched):
+1. Add the 6 requested integration tests inside `packages/sql-node/test/index.test.ts`.
+2. Cover transaction commits, async queue resilience after execution failures, persistent disk databases using temporary directories, multi-statement execution, empty queries, and closed-state error handling.
+3. Run the test suite and verify resource cleanup.
 
-Please assign this issue to me so I can get a PR opened!
+Could you please assign this issue to me? Thanks!
 ```
