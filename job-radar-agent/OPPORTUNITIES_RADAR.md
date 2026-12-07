@@ -1,45 +1,46 @@
-# 🎯 Remote Tech Opportunity Radar (2026-11-30)
+# 🎯 Remote Tech Opportunity Radar (2026-12-07)
 
-- ### [Vertican — Senior Applied AI Engineer, Document Intelligence](https://weworkremotely.com/remote-jobs/vertican-senior-applied-ai-engineer-document-intelligence)
-- **Match Score:** 94%
+### [Elvoro](https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs) AI Creative Engineer (Social Media)
+- **Match Score:** 92%
 - **Key Overlap:** 
-  - Advanced Python and end-to-end data pipeline orchestration.
-  - Hands-on individual contributor (IC) experience building real-world AI and OCR extraction tooling.
-  - Proven track record in architectural experimentation and automated benchmarking loops.
-- **Missing / Growth Skills:** Specific proprietary OCR or legacy document ingestion SDKs used internally by Vertican.
-- **Tailored 3-Sentence Pitch:** I saw you’re scaling document intelligence pipelines at Vertican and need someone who can own end-to-end extraction and automated benchmarking without the fluff. In my recent work, I’ve built high-throughput Python data pipelines and unstructured extraction architectures that cut manual review loops down significantly. I'd love to chat about how I can help optimize your document processing throughput from day one.
+  - Massive API orchestration requiring multi-agent systems and complex Python pipelines.
+  - Advanced LLM tool calling and automated content generation workflows.
+- **Missing / Growth Skills:** Social media platform rate-limit edge cases and video processing/FFmpeg integration pipelines.
+- **Tailored 3-Sentence Pitch:** I saw you're scaling a proprietary system orchestrated across 100+ APIs, which immediately caught my eye given my background building autonomous multi-agent pipelines in Python. I recently engineered an agentic workflow framework that handles dynamic tool execution and high-throughput API payloads with zero manual intervention. I’d love to plug into your infrastructure and help scale your automated creative engine from day one.
 
-- ### [OpenTrain AI — Full-Stack Engineer](https://weworkremotely.com/remote-jobs/opentrain-ai-full-stack-engineer)
-- **Match Score:** 86%
-- **Key Overlap:** 
-  - Robust Python backend foundation combined with full-stack TypeScript/React competency.
-  - Extensive experience evaluating, debugging, and validating AI-generated code and multi-agent workflows.
-  - Autonomous, async-first work style suited for designing realistic evaluation tasks.
-- **Missing / Growth Skills:** Deep production frontend state-management frameworks (easily bridged by core full-stack fluency).
-- **Tailored 3-Sentence Pitch:** OpenTrain AI's mission to rigorously evaluate AI-generated code hits right at the intersection of my Python backend expertise and full-stack capabilities. I frequently build and stress-test automated reference solutions and multi-agent workflows that demand both rigorous code validation and clean UI interfaces. Let's connect to discuss how I can help scale your task-design and code-review pipelines.
+---
 
-- ### [Toptal — CAD scripting Expert](https://weworkremotely.com/remote-jobs/toptal-cad-scripting-expert)
-- **Match Score:** 82%
+### [Sanctuary Computer](https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Head of Technology
+- **Match Score:** 85%
 - **Key Overlap:** 
-  - Designing automated verification checks and reference solutions for AI agent workflows.
-  - Scripted Python automation and high-agency problem solving in non-standard domains.
-  - Expertise in building robust evaluation harnesses for autonomous systems.
-- **Missing / Growth Skills:** Domain-specific geometric modeling APIs (e.g., CadQuery or FreeCAD internals).
-- **Tailored 3-Sentence Pitch:** Building evaluation benchmarks to test whether AI agents can conquer complex programmatic workflows like CAD scripting is an exciting technical challenge that matches my agent-eval background. I specialize in writing clean, automated Python validation harnesses and reference solutions for non-standard problem domains. I'd love to show you how my agent-testing framework experience can translate directly into your CAD benchmarking initiatives.
+  - Direct alignment with engineering leadership in the era of agentic computer code.
+  - Comprehensive systems thinking spanning Python, TypeScript, and modern IoT/backend architectures.
+- **Missing / Growth Skills:** Formal creative agency management and client relationship frameworks.
+- **Tailored 3-Sentence Pitch:** Your focus on leading technical teams through the paradigm shift of agentic code perfectly matches my own engineering thesis and hands-on work with autonomous frameworks. I bring deep cross-stack expertise spanning Python, TypeScript, and systems architecture, combined with a strong open-source delivery mindset. I’d welcome the chance to discuss how I can help steer Sanctuary’s technical vision into its next chapter.
 
-- ### [Terac — Offensive Cybersecurity Engineers: Build RL Environments for AI Evaluation](https://weworkremotely.com/remote-jobs/terac-offensive-cybersecurity-engineers-build-rl-environments-for-ai-evaluation)
-- **Match Score:** 89%
+---
+
+### [Life360](https://weworkremotely.com/remote-jobs/life360-senior-software-engineer-verticals-ai-native?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Senior Software Engineer, Verticals (AI Native)
+- **Match Score:** 90%
 - **Key Overlap:** 
-  - Systems engineering, concurrency, and sandbox architecture for complex simulation environments.
-  - Bleeding-edge LLM infrastructure and AI evaluation loop design.
-  - High-agency research and development capabilities tailored for frontier model testing.
-- **Missing / Growth Skills:** Formal offensive security tooling and specific RL training frameworks (e.g., Gymnasium, Ray/RLlib).
-- **Tailored 3-Sentence Pitch:** Terac’s push to build robust reinforcement learning and simulation environments for frontier AI evaluation is the exact type of systems-heavy engineering challenge I look for. I bring a strong background in concurrency, sandbox architecture, and LLM evaluation infrastructure designed to push models to their limits safely. Let's talk about how I can help architect high-performance RL evaluation loops for your team.
+  - Applied AI and LLM systems built for massive, high-throughput consumer scales.
+  - Robust backend infrastructure engineering designed for low-latency performance.
+- **Missing / Growth Skills:** Life360’s internal microservices mesh and specialized geo-spatial data layers.
+- **Tailored 3-Sentence Pitch:** Building AI-native features for 100M+ monthly active users is the exact scale of systems challenge I love tackling with my backend and applied-AI stack. I specialize in bridging heavy backend infrastructure with dynamic LLM integrations to ensure high availability and low latency. I'm excited about the prospect of helping Life360 build out its next generation of intelligent product verticals.
+
+---
+
+### [Careerflow.ai](https://weworkremotely.com/remote-jobs/careerflow-ai-code-reviewer-golang?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Code Reviewer - Golang
+- **Match Score:** 88%
+- **Key Overlap:** 
+  - Production-grade Go (Golang) backend systems and complex codebase navigation.
+  - Evaluating and benchmarking automated code generation to optimize LLM performance.
+- **Missing / Growth Skills:** Careerflow's specific internal evaluation rubrics and automated benchmarking harnesses.
+- **Tailored 3-Sentence Pitch:** Your need for a rigorous Go engineer to evaluate codebases and test LLM performance fits my dual expertise in systems programming and AI evaluation workflows. I’ve spent years navigating complex production Go repositories, Dockerized pipelines, and automated CI/CD testing frameworks. I’d love to bring my systems lens to your code review loop and help sharpen your AI output quality.
 
 ---
 
 ### 💡 Portfolio Recommendation
-To make yourself completely irresistible for these specific AI evaluation, document intelligence, and systems roles, build and publish a **"Multi-Agent Sandbox & Benchmark Runner"** mini-framework on GitHub. 
-
-* **What it does:** A lightweight Python CLI tool that spins up isolated Docker/subprocess sandboxes, executes an AI-generated script (e.g., a data parsing script or a programmatic geometry script), runs automated assertions against the output, and logs telemetry/benchmarking metrics to a dashboard.
-* **Why it works:** It instantly proves you understand the exact mechanics underlying Vertican (data pipelines + benchmarking), Terac (isolated evaluation environments), and Toptal/OpenTrain (validating AI-generated code outputs).
+To become an absolute irresistible magnet for these specific roles, build and publish a **"Multi-Agent Code Review & API Automation Gateway"** demo project in Go and Python. 
+- **The Setup:** A lightweight gateway built in Go that handles high-throughput webhook ingestion, paired with a Python-based multi-agent worker pool that uses LLM tool-calling to process, validate, and refactor incoming code or social payloads across mock third-party APIs.
+- **Why it wins:** It instantly proves your mastery of high-performance backend routing (Go), complex agentic orchestration and tool-use (Python), and the exact evaluation/automation mechanics that Elvoro, Life360, and Careerflow are looking for.
