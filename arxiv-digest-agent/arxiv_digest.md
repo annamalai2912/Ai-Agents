@@ -1,85 +1,125 @@
-# 🧠 Daily AI Research Digest (2026-12-07)
+# 🧠 Daily AI Research Digest (2026-12-08)
 
 ---
 
-### [A Simple World Action Model](https://arxiv.org/abs/2612.07966v1)
-* **Authors:** Haodong Li, Shaoteng Liu, Wei Huang, Tianyu Wang
-* **The 30-Second Summary:** 
-  Current robotic action models are weighed down by slow, complex pipelines that generate future video frames or use heavy iterative action-denoising diffusion loops. The authors introduce FAR (Feature-to-Action Regression), which strips away this overhead by using a frozen pretrained visual encoder to directly regress actions in a single feed-forward step via $L_1$ loss.
-* **The Breakthrough Explained:**
-  * **The Problem:** Heavy vision-language-action (VLA) architectures and World Action Models suffer from massive computational overhead and high inference latency, making real-time physical control extremely difficult.
-  * **The Mechanism:** FAR treats action generation as a straightforward mapping problem rather than a generative media task. By freezing the visual backbone and feeding features directly into a lightweight regression head with an $L_1$ loss function, it bypasses costly fine-tuning and generative loops entirely.
-  * **The Impact:** Achieves state-of-the-art performance (**98.50% on LIBERO**) while slashing inference latency to **~5.7ms**.
+### [1. Action Decision Models for Computer Use](https://arxiv.org/abs/2612.11711v1)
+* **Authors:** Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan
+* **The 30-Second Summary:** Building reliable browser and desktop automation agents is notoriously brittle because standard step-by-step action generation frequently leads to dead ends. This paper introduces **Action Decision Models (ADMs)**, which decouple action preference evaluation from raw generation, using a lightweight scoring head trained with privileged lookahead to optimize for actual task progress.
+* **The Breakthrough Explained:** 
+  Standard "computer use" agents try to generate exact click, type, or scroll commands from scratch at every step, making it easy to drift off-task. ADMs split the process: instead of blank-slate generation, a lightweight scoring head (as small as 4M parameters) evaluates a pool of candidate actions. By training the model using a teacher with privileged lookahead (knowing whether the full sequence actually solved the task), the agent learns to prioritize actions that drive genuine **task progress** rather than just looking locally plausible. This drastically boosts success rates (e.g., >60% on OSWorld-Verified using Qwen3.5-9B) while slashing system FLOPs.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Stop forcing diffusion policies onto every robotics or control problem if latency is your bottleneck. You can easily prototype a FAR-style architecture in PyTorch by freezing a standard vision backbone (like DINOv2) and training a lightweight MLP head to predict continuous control vectors directly:
+  Implement a **Candidate-Scoring Agent Pattern** in your browser automation stack instead of relying on raw free-form text generation for every step. Generate 3–5 candidate actions from a fast base model, then pass them through a lightweight reward/scoring head trained on historical trajectories to pick the optimal path:
+  ```python
+  from pydantic import BaseModel
+  from typing import List
+
+  class ActionCandidate(BaseModel):
+      action_type: str # e.g., "click", "type", "scroll"
+      coordinates: tuple[int, int]
+      payload: str | None = None
+      raw_reasoning: str
+
+  def evaluate_and_select_action(
+      screenshot_embedding, 
+      candidates: List[ActionCandidate], 
+      scoring_head
+  ) -> ActionCandidate:
+      """
+      Decouples generation from selection: scores pre-generated candidate 
+      actions using a lightweight reward head to ensure global task progress.
+      """
+      scored_actions = []
+      for candidate in candidates:
+          # Lightweight forward pass predicting probability of successful task completion
+          score = scoring_head.predict_success_probability(screenshot_embedding, candidate)
+          scored_actions.append((score, candidate))
+      
+      # Select the candidate maximizing long-term task progression
+      scored_actions.sort(key=lambda x: x[0], reverse=True)
+      return scored_actions[0][1]
+  ```
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11711v1)
+
+---
+
+### [2. Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](https://arxiv.org/abs/2612.11698v1)
+* **Authors:** Chih-Hao Lin, Jin Huang, Haoxiang Li, Shenlong Wang
+* **The 30-Second Summary:** Localized image and video editing via diffusion transformers typically forces full-frame token reprocessing, causing content drift and wasting compute. This paper introduces **Revelio**, which predicts a sparse edit map to run the diffusion model *only* on modified tokens while copying unedited background tokens directly from the input.
+* **The Breakthrough Explained:** 
+  In modern generative media pipelines, making a simple localized edit (e.g., changing a shirt color) forces the diffusion model to regenerate every single token in the image, risking accidental changes to the background and consuming immense compute. Revelio solves this by predicting a **sparse edit map** right at the start. It isolates the exact tokens that need modification, processes *only* those tokens through the diffusion transformer, and clones the remaining background tokens straight from the source image. This yields a **2.8× to 3.9× reduction in transformer compute** with zero content drift and native support for multi-turn editing.
+* **🛠️ How You Can Apply This (Developer Takeaway):** 
+  Structure your generative media pipeline with a **Mask-Gated Diffusion Dispatcher** to skip redundant token generation in unedited regions:
   ```python
   import torch
-  import torch.nn as nn
-  
-  class SimpleActionRegressor(nn.Module):
-      def __init__(self, vision_backbone, action_dim=7):
-          super().__init__()
-          self.backbone = vision_backbone
-          for param in self.backbone.parameters():
-              param.requires_grad = False  # Freeze standard visual encoder
-              
-          self.regressor = nn.Sequential(
-              nn.Linear(self.backbone.num_features, 256),
-              nn.ReLU(),
-              nn.Linear(256, action_dim) # Direct action regression (e.g., joint velocities)
-          )
-          
-      def forward(self, image):
-          with torch.no_grad():
-              features = self.backbone(image)
-          return self.regressor(features)
+
+  def sparse_diffusion_step(
+      unet_model, 
+      latents: torch.Tensor, 
+      edit_mask: torch.Tensor, 
+      timesteps: torch.Tensor
+  ) -> torch.Tensor:
+      """
+      Executes the diffusion transformer strictly on masked sparse tokens,
+      bypassing compute for unchanged background tokens.
+      """
+      # edit_mask shape: [Batch, Channels, Height, Width] (binary 0 or 1)
+      active_indices = torch.nonzero(edit_mask.squeeze(), as_tuple=False)
+      
+      # Run heavy transformer blocks only where edits are required
+      # For production, utilize sparse tensor libraries (e.g., SpConv / FlashAttention sparse variants)
+      sparse_latents = latents * edit_mask
+      processed_sparse_latents = unet_model(sparse_latents, timesteps)
+      
+      # Retain original input tokens for all unedited regions (mask == 0)
+      output_latents = (processed_sparse_latents * edit_mask) + (latents * (1 - edit_mask))
+      return output_latents
   ```
-* **PDF Link:** [https://arxiv.org/pdf/2612.07966v1.pdf](https://arxiv.org/pdf/2612.07966v1.pdf)
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11698v1)
 
 ---
 
-### [Shoal: Hundreds of docked ligands per second on a single GPU](https://arxiv.org/abs/2612.07966v1) *(Note: arXiv:2612.07960v1)*
-* **Authors:** AkshatKumar Nigam, Jeffry Setiadi, Christoph Gorgulla
-* **The 30-Second Summary:** 
-  Ultralarge virtual screening in drug discovery has traditionally been throttled by the heavy hardware costs and memory footprints of molecular docking simulations. Shoal resolves this by optimizing GPU thread cooperation and memory reuse, achieving massive speedups on commodity hardware.
-* **The Breakthrough Explained:**
-  * **The Problem:** Molecular docking requires intensive computation that typically forces researchers to rely on massive, expensive compute clusters to screen billions of compounds.
-  * **The Mechanism:** Shoal implements low-level systems-level GPU optimizations. It utilizes cooperating GPU threads, reusable receptor interaction maps (avoiding redundant recalculations of target proteins), and tight, small active ligand batches to maximize arithmetic intensity.
-  * **The Impact:** Reaches up to **463 docked ligands per second on a single NVIDIA RTX 4090**—delivering a **5.3x to 10.1x throughput boost** over existing baselines like Uni-Dock fast.
+### [3. Code Any Shape: Feedforward 3D Program Generation from a Single Image](https://arxiv.org/abs/2612.11712v1)
+* **Authors:** Zehan Zheng, Wei Cao, Chenlong Wang, Xingrui Wang
+* **The 30-Second Summary:** Unstructured 3D assets are difficult to edit programmatically, while existing code-based 3D generation methods rely on slow, expensive iterative agent loops. This paper introduces **Code-Any-Shape**, a vision-language model leveraging a unified geometry language (`GeoFunc`) to generate image-aligned 3D programs in a single forward pass.
+* **The Breakthrough Explained:** 
+  Software engineers and spatial computing builders need clean, parametric 3D assets rather than raw, unstructured meshes or point clouds. Previous code-based 3D generation tools forced a trade-off: either slow, iterative render-and-compare agent loops or hyper-narrow domain restrictions. Code-Any-Shape bypasses agent loops entirely by establishing a unified geometry language (`GeoFunc`) and training a massive vision-language model to output production-ready, highly editable 3D code in a **single forward pass**. It matches iterative agent accuracy at roughly **200× lower inference cost**.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  When designing heavy inference or simulation pipelines in domains like biotech or physical systems, treat compute caching and memory locality as first-class citizens. Instead of sending isolated micro-tasks to your accelerators, design batch-cooperative memory layouts that keep static context (like receptor interaction grids) resident in fast shared memory or L2 cache across iterations.
-* **PDF Link:** [https://arxiv.org/pdf/2612.07960v1.pdf](https://arxiv.org/pdf/2612.07960v1.pdf)
-
----
-
-### [StereoViT: Stereo Vision Transformer for Robust Robot Manipulation](https://arxiv.org/abs/2612.07985v1)
-* **Authors:** Dingxi Zhang, Alexey Gavryushin, Bernt Schiele, Marc Pollefeys
-* **The 30-Second Summary:** 
-  Traditional stereo vision algorithms rely on rigid, expensive mathematical cost volumes that don't integrate well with downstream robot policies. StereoViT replaces these legacy methods with a depth-pretrained Vision Transformer encoder and decoder that predicts disparity in a single feed-forward pass, providing drop-in robust features for manipulation agents.
-* **The Breakthrough Explained:**
-  * **The Problem:** Standard depth pipelines are slow, brittle, and decoupled from robot control policies, often breaking down completely under real-world domain shifts like varying lighting or background clutter.
-  * **The Mechanism:** StereoViT maps stereo image pairs through a pure Vision Transformer architecture to predict pixel disparity directly. The resulting stereo feature representations are frozen and passed directly into downstream action policies.
-  * **The Impact:** Matches or outperforms complex, multi-stage perception-action pipelines while offering exceptional resilience to real-world domain randomization and environmental noise.
-* **🛠️ How You Can Apply This (Developer Takeaway):** 
-  If your agent relies on multi-camera setups (stereo or RGB-D), avoid hand-engineered geometric feature pipelines that fail in edge cases. Instead, use a shared, pretrained vision transformer backbone to extract dense spatial tokens, and feed those tokens directly into your action-selection modules as a drop-in replacement for raw pixels:
+  Integrate a **Single-Pass Parametric Asset Bridge** in your e-commerce or spatial computing pipelines, replacing slow multi-step LLM reasoning loops with direct vision-to-code generation:
   ```python
-  # Architectural Pattern for Stereo Policy Integration
-  class StereoPolicyWrapper(nn.Module):
-      def __init__(self, stereovit_backbone, policy_network):
-          super().__init__()
-          self.perception = stereovit_backbone # Pretrained, frozen StereoViT
-          self.policy = policy_network         # e.g., Diffusion Policy or MLP
-          
-      def forward(self, left_img, right_img):
-          # Extract robust 3D-aware features in a single forward pass
-          spatial_features = self.perception(left_img, right_img)
-          # Pass frozen geometric tokens directly to the control policy
-          actions = self.policy(spatial_features)
-          return actions
+  from pydantic import BaseModel
+
+  class Parametric3DAsset(BaseModel):
+      asset_id: str
+      geofunc_code: str
+      compiling_status: str
+
+  def generate_editable_3d_code(image_bytes: bytes, vlm_client) -> Parametric3DAsset:
+      """
+      Performs a single-pass feedforward inference converting a flat 2D product 
+      image into a programmable GeoFunc script (bypassing slow agent render-loops).
+      """
+      prompt = "Convert this product image into an optimized GeoFunc 3D parametric script."
+      
+      response = vlm_client.chat.completions.create(
+          model="code-any-shape-v1",
+          messages=[
+              {"role": "user", "content": [
+                  {"type": "image_url", "image_url": {"url": image_bytes}},
+                  {"type": "text", "text": prompt}
+              ]}
+          ]
+      )
+      
+      generated_code = response.choices[0].message.content
+      return Parametric3DAsset(
+          asset_id="asset_9982",
+          geofunc_code=generated_code,
+          compiling_status="ready_for_cad"
+      )
   ```
-* **PDF Link:** [https://arxiv.org/pdf/2612.07985v1.pdf](https://arxiv.org/pdf/2612.07985v1.pdf)
+* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11712v1)
 
 ---
 
 ### 💡 Builder Trend of the Day
-Across robotics action loops, molecular docking, and 3D computer vision, today's breakthrough papers reveal a unified engineering shift: **The death of over-engineered iterative pipelines in favor of high-throughput, feed-forward simplicity.** Whether it's replacing slow diffusion loops with direct feature-to-action regression (FAR), rewriting GPU memory access patterns for batch molecular docking (Shoal), or trading rigid cost-volume math for a pure Vision Transformer (StereoViT), the winning pattern for production AI is clear. Builders are moving away from fragile, multi-stage heuristics and moving toward streamlined, hardware-aware architectures that run fast, cost less, and generalize effortlessly in the real world.
+Across all three papers, a clear architectural philosophy emerges: **Moving away from brute-force, unbounded generation and toward constrained, structurally guided prediction.** Whether it is replacing blind step-by-step action generation with task-progress scoring heads (ADMs), eliminating global image reprocessing with sparse token edit maps (Revelio), or swapping slow iterative 3D agent loops for single-pass parametric code generation (Code-Any-Shape), the frontier of applied AI engineering is about **surgical precision**. Builders are scaling systems not by throwing more raw compute at generative models, but by engineering smarter execution boundaries that slash latency and costs by orders of magnitude.
