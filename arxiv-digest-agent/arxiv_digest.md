@@ -1,125 +1,99 @@
-# 🧠 Daily AI Research Digest (2026-12-08)
+# 🧠 Daily AI Research Digest (2026-12-09)
 
 ---
 
-### [1. Action Decision Models for Computer Use](https://arxiv.org/abs/2612.11711v1)
-* **Authors:** Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan
-* **The 30-Second Summary:** Building reliable browser and desktop automation agents is notoriously brittle because standard step-by-step action generation frequently leads to dead ends. This paper introduces **Action Decision Models (ADMs)**, which decouple action preference evaluation from raw generation, using a lightweight scoring head trained with privileged lookahead to optimize for actual task progress.
-* **The Breakthrough Explained:** 
-  Standard "computer use" agents try to generate exact click, type, or scroll commands from scratch at every step, making it easy to drift off-task. ADMs split the process: instead of blank-slate generation, a lightweight scoring head (as small as 4M parameters) evaluates a pool of candidate actions. By training the model using a teacher with privileged lookahead (knowing whether the full sequence actually solved the task), the agent learns to prioritize actions that drive genuine **task progress** rather than just looking locally plausible. This drastically boosts success rates (e.g., >60% on OSWorld-Verified using Qwen3.5-9B) while slashing system FLOPs.
+### [1. AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent](https://arxiv.org/abs/2612.13684v1)
+* **Authors:** Amphion Team et al.
+* **The 30-Second Summary:** 
+  AmphionLive breaks away from sluggish, walkie-talkie style "turn-taking" voice agents by introducing an open-source, full-duplex conversational suite with 1.7B, 4B, and 9B parameter models. Its "Thinker-Talker" architecture evaluates dialogue every 80 ms, enabling natural human-like interruptions (*barge-ins*) and seamless pipeline pivots.
+* **The Breakthrough Explained:**
+  Traditional voice setups process audio sequentially: listen completely $\rightarrow$ run inference $\rightarrow$ speak response. This creates high latency and breaks completely when a user tries to interrupt. AmphionLive decouples the cognitive reasoning ("Thinker") from the real-time audio generation ("Talker"). The system continuously samples the input stream every 80 milliseconds. If the user changes their topic or speaks over the agent, the Thinker instantly overrides the Talker. Furthermore, it ships with ready-to-use harnesses for developer environments like Claude Code and Codex CLI.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Implement a **Candidate-Scoring Agent Pattern** in your browser automation stack instead of relying on raw free-form text generation for every step. Generate 3–5 candidate actions from a fast base model, then pass them through a lightweight reward/scoring head trained on historical trajectories to pick the optimal path:
+  You can structure your real-time WebRTC or WebSocket voice agent backends using a decoupled consumer-producer pattern with an interrupt channel:
+
   ```python
-  from pydantic import BaseModel
-  from typing import List
+  import asyncio
+  
+  async def thinker_loop(audio_stream, interrupt_event, state_queue):
+      """Continuously evaluates audio input every 80ms for semantic changes."""
+      while True:
+          chunk = await audio_stream.read_chunk()
+          # 80ms sampling check
+          if detect_user_intent_shift(chunk):
+              interrupt_event.set() # Instantly signal the talker to halt
+          await asyncio.sleep(0.08)
 
-  class ActionCandidate(BaseModel):
-      action_type: str # e.g., "click", "type", "scroll"
-      coordinates: tuple[int, int]
-      payload: str | None = None
-      raw_reasoning: str
-
-  def evaluate_and_select_action(
-      screenshot_embedding, 
-      candidates: List[ActionCandidate], 
-      scoring_head
-  ) -> ActionCandidate:
-      """
-      Decouples generation from selection: scores pre-generated candidate 
-      actions using a lightweight reward head to ensure global task progress.
-      """
-      scored_actions = []
-      for candidate in candidates:
-          # Lightweight forward pass predicting probability of successful task completion
-          score = scoring_head.predict_success_probability(screenshot_embedding, candidate)
-          scored_actions.append((score, candidate))
-      
-      # Select the candidate maximizing long-term task progression
-      scored_actions.sort(key=lambda x: x[0], reverse=True)
-      return scored_actions[0][1]
+  async def talker_loop(tts_engine, interrupt_event, output_stream):
+      """Streams audio output, reacting immediately to interruption signals."""
+      while True:
+          if interrupt_event.is_set():
+              await tts_engine.flush_buffer()
+              interrupt_event.clear()
+          
+          text_token = await get_next_thought_token()
+          audio_chunk = await tts_engine.synthesize(text_token)
+          await output_stream.write(audio_chunk)
   ```
-* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11711v1)
+* **PDF Link:** [https://arxiv.org/pdf/2612.13684v1](https://arxiv.org/pdf/2612.13684v1)
 
 ---
 
-### [2. Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](https://arxiv.org/abs/2612.11698v1)
-* **Authors:** Chih-Hao Lin, Jin Huang, Haoxiang Li, Shenlong Wang
-* **The 30-Second Summary:** Localized image and video editing via diffusion transformers typically forces full-frame token reprocessing, causing content drift and wasting compute. This paper introduces **Revelio**, which predicts a sparse edit map to run the diffusion model *only* on modified tokens while copying unedited background tokens directly from the input.
-* **The Breakthrough Explained:** 
-  In modern generative media pipelines, making a simple localized edit (e.g., changing a shirt color) forces the diffusion model to regenerate every single token in the image, risking accidental changes to the background and consuming immense compute. Revelio solves this by predicting a **sparse edit map** right at the start. It isolates the exact tokens that need modification, processes *only* those tokens through the diffusion transformer, and clones the remaining background tokens straight from the source image. This yields a **2.8× to 3.9× reduction in transformer compute** with zero content drift and native support for multi-turn editing.
+### [2. OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](https://arxiv.org/abs/2612.13675v1)
+* **Authors:** Agent RL Research Group et al.
+* **The 30-Second Summary:** 
+  Training multi-step AI agents via Reinforcement Learning is data-hungry because models waste capacity predicting redundant conversational text or raw observations. OSCP solves this by extracting and chronologically ordering task-relevant state changes from successful paths to serve as an auxiliary cross-entropy loss during training.
+* **The Breakthrough Explained:**
+  When fine-tuning local reasoning models (like Llama or Qwen variants) for complex environments (e.g., tool use, browser navigation, coding tasks), standard RL demands massive rollout numbers. OSCP acts as a structural roadmap: it looks at historical successes, strips out verbose conversational noise, and creates a clean sequence of milestones (e.g., `State_0 -> State_1 -> State_2`). It adds this as an auxiliary autoregressive target during training. Because it's purely a training-time regularization trick, **it introduces zero latency at inference time** and requires no external world model.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Structure your generative media pipeline with a **Mask-Gated Diffusion Dispatcher** to skip redundant token generation in unedited regions:
-  ```python
-  import torch
+  When fine-tuning your next tool-use agent via GRPO or PPO, augment your training dataset loader to append a structured state-change JSON block alongside your standard action prompts to regularize policy updates:
 
-  def sparse_diffusion_step(
-      unet_model, 
-      latents: torch.Tensor, 
-      edit_mask: torch.Tensor, 
-      timesteps: torch.Tensor
-  ) -> torch.Tensor:
-      """
-      Executes the diffusion transformer strictly on masked sparse tokens,
-      bypassing compute for unchanged background tokens.
-      """
-      # edit_mask shape: [Batch, Channels, Height, Width] (binary 0 or 1)
-      active_indices = torch.nonzero(edit_mask.squeeze(), as_tuple=False)
-      
-      # Run heavy transformer blocks only where edits are required
-      # For production, utilize sparse tensor libraries (e.g., SpConv / FlashAttention sparse variants)
-      sparse_latents = latents * edit_mask
-      processed_sparse_latents = unet_model(sparse_latents, timesteps)
-      
-      # Retain original input tokens for all unedited regions (mask == 0)
-      output_latents = (processed_sparse_latents * edit_mask) + (latents * (1 - edit_mask))
-      return output_latents
+  ```python
+  # Conceptual Training Data Structure with OSCP Auxiliary Target
+  training_example = {
+      "prompt": "User: Find cheapest flight to NYC and book hotel.",
+      "trajectory": [...], # standard raw logs
+      "oscp_milestones": [
+          {"step": 1, "action": "search_flights", "state_change": "flight_results_loaded"},
+          {"step": 2, "action": "select_flight", "state_change": "cart_contains_flight"},
+          {"step": 3, "action": "search_hotels", "state_change": "hotel_results_loaded"}
+      ]
+  }
+  # Pass 'oscp_milestones' into your loss function as a multi-task cross-entropy objective.
   ```
-* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11698v1)
+* **PDF Link:** [https://arxiv.org/pdf/2612.13675v1](https://arxiv.org/pdf/2612.13675v1)
 
 ---
 
-### [3. Code Any Shape: Feedforward 3D Program Generation from a Single Image](https://arxiv.org/abs/2612.11712v1)
-* **Authors:** Zehan Zheng, Wei Cao, Chenlong Wang, Xingrui Wang
-* **The 30-Second Summary:** Unstructured 3D assets are difficult to edit programmatically, while existing code-based 3D generation methods rely on slow, expensive iterative agent loops. This paper introduces **Code-Any-Shape**, a vision-language model leveraging a unified geometry language (`GeoFunc`) to generate image-aligned 3D programs in a single forward pass.
-* **The Breakthrough Explained:** 
-  Software engineers and spatial computing builders need clean, parametric 3D assets rather than raw, unstructured meshes or point clouds. Previous code-based 3D generation tools forced a trade-off: either slow, iterative render-and-compare agent loops or hyper-narrow domain restrictions. Code-Any-Shape bypasses agent loops entirely by establishing a unified geometry language (`GeoFunc`) and training a massive vision-language model to output production-ready, highly editable 3D code in a **single forward pass**. It matches iterative agent accuracy at roughly **200× lower inference cost**.
+### [3. Streaming Speech Generation over CXL Shared Memory](https://arxiv.org/abs/2612.13683v1)
+* **Authors:** Systems Hardware-Software Co-Design Lab et al.
+* **The 30-Second Summary:** 
+  Disaggregated multimodal architectures (where text reasoning servers and audio generation servers live on separate hosts) are heavily bottle-necked by network transport layers. OmniCXL eliminates this by utilizing Compute Express Link (CXL) shared memory pools, dropping end-to-end latency by 42.8% and boosting throughput significantly.
+* **The Breakthrough Explained:**
+  In real-time multimodal pipelines (like `vLLM-Omni`), streaming heavy audio tensors across standard network fabrics (e.g., RDMA/Mooncake) introduces severe queuing and serialization overheads. OmniCXL bypasses traditional networking entirely by mapping hardware-level CXL shared memory between the disaggregated nodes. Using a specialized buffer-matching algorithm, the reasoning node writes text tokens and intermediate representations directly into the memory region that the audio synthesis node reads from, completely avoiding cross-host atomic read-modify-write locks.
 * **🛠️ How You Can Apply This (Developer Takeaway):** 
-  Integrate a **Single-Pass Parametric Asset Bridge** in your e-commerce or spatial computing pipelines, replacing slow multi-step LLM reasoning loops with direct vision-to-code generation:
+  If you are designing low-latency, multi-node inference clusters on modern server hardware (like PCIe Gen5/CXL-enabled chassis), abstract your inter-process tensor queues away from TCP/IP or standard IPC sockets toward memory-mapped file descriptors (`mmap`) or explicit CXL pool regions to emulate zero-copy pipelines:
+
   ```python
-  from pydantic import BaseModel
+  import mmap
+  import os
 
-  class Parametric3DAsset(BaseModel):
-      asset_id: str
-      geofunc_code: str
-      compiling_status: str
-
-  def generate_editable_3d_code(image_bytes: bytes, vlm_client) -> Parametric3DAsset:
-      """
-      Performs a single-pass feedforward inference converting a flat 2D product 
-      image into a programmable GeoFunc script (bypassing slow agent render-loops).
-      """
-      prompt = "Convert this product image into an optimized GeoFunc 3D parametric script."
-      
-      response = vlm_client.chat.completions.create(
-          model="code-any-shape-v1",
-          messages=[
-              {"role": "user", "content": [
-                  {"type": "image_url", "image_url": {"url": image_bytes}},
-                  {"type": "text", "text": prompt}
-              ]}
-          ]
-      )
-      
-      generated_code = response.choices[0].message.content
-      return Parametric3DAsset(
-          asset_id="asset_9982",
-          geofunc_code=generated_code,
-          compiling_status="ready_for_cad"
-      )
+  # Conceptual Zero-Copy Shared Memory Ring Buffer for Multimodal Pipelines
+  class CXLSimulatedRingBuffer:
+      def __init__(self, size_bytes: int):
+          self.fd = os.open("/dev/shm/omnicxl_pool", os.O_CREAT | os.O_RDWR)
+          os.ftruncate(self.fd, size_bytes)
+          self.buf = mmap.mmap(self.fd, size_bytes)
+          
+      def write_audio_chunk(self, chunk: bytes, offset: int):
+          # Direct memory write eliminating socket serialization overhead
+          self.buf[offset:offset + len(chunk)] = chunk
+          
+      def read_audio_chunk(self, offset: int, length: int) -> bytes:
+          return self.buf[offset:offset + length]
   ```
-* **PDF Link:** [Direct PDF Link](https://arxiv.org/pdf/2612.11712v1)
+* **PDF Link:** [https://arxiv.org/pdf/2612.13683v1](https://arxiv.org/pdf/2612.13683v1)
 
 ---
 
 ### 💡 Builder Trend of the Day
-Across all three papers, a clear architectural philosophy emerges: **Moving away from brute-force, unbounded generation and toward constrained, structurally guided prediction.** Whether it is replacing blind step-by-step action generation with task-progress scoring heads (ADMs), eliminating global image reprocessing with sparse token edit maps (Revelio), or swapping slow iterative 3D agent loops for single-pass parametric code generation (Code-Any-Shape), the frontier of applied AI engineering is about **surgical precision**. Builders are scaling systems not by throwing more raw compute at generative models, but by engineering smarter execution boundaries that slash latency and costs by orders of magnitude.
+Today's papers reveal a definitive shift toward **low-latency, hardware-aware autonomy**. Whether it's AmphionLive bringing natural 80 ms full-duplex conversations out of proprietary silos, OSCP making agent training hyper-efficient without inference penalties, or OmniCXL ripping networking bottlenecks out of multimodal server nodes via hardware memory sharing—the frontier of AI engineering is no longer just about scaling parameter sizes. It is about **co-designing models, algorithms, and infrastructure to operate at the speed of human interaction.**
