@@ -1,69 +1,46 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-08)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-09)
 
 ---
 
-### [A limit passed in the model settings never reaches the model: query2doc, HyDE and the other enhancers run with no limit](https://github.com/dolev31/lasagna/issues/120) — `dolev31/lasagna` (⭐ 38)
-- **Profile Value:** Enhances your portfolio by showcasing advanced backend debugging and parameter propagation skills within a specialized RAG compositionality testing framework.
-- **The Challenge:** Model configuration settings (such as limits or `max_tokens`) specified by users do not propagate down to underlying LLM provider APIs in enhancers like HyDE, query2doc, CRAG grading, and agentic refinement.
+### 1. [reflopai/reflop#109 — Eager steps are bound by recording on the client](https://github.com/reflopai/reflop/issues/109) (20 stars)
+- **Profile Value:** Demonstrates advanced systems engineering, low-level performance profiling, and mastery of PyTorch internals (`__torch_dispatch__`) for distributed remote execution.
+- **The Challenge:** Tensor operations and eager execution steps suffer from synchronous client-side recording and serialization overheads during remote dispatch, creating severe performance and latency bottlenecks.
 - **Technical Plan:**
-  1. Trace data flow from `resolve_model_settings` to LLM instantiation wrappers.
-  2. Locate model builder methods (e.g., `_build_chat_model`) within the affected enhancer modules (`hyde.py`, `query2doc.py`, etc.).
-  3. Update initialization signatures to explicitly unpack and forward model settings and limits.
-  4. Write a reproducible failing `pytest` test case to verify the fix and run the test suite.
+  1. Profile the dispatch path to locate where eager operations intercept PyTorch calls inside `__torch_dispatch__`.
+  2. Decouple synchronous recording by moving non-blocking tasks into a deferred recording buffer or background worker queue.
+  3. Optimize meta-inference and IR caching to prevent redundant execution tracing on repeated static shapes.
+  4. Refactor client-server payload handlers to reference remote execution data via light handles or async futures.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi @dolev31! I would love to tackle this issue. 
-
-  I've reviewed the codebase and identified that while `resolve_model_settings` collects configurations, the underlying enhancers (like HyDE and query2doc) currently omit forwarding these parameters during chat model instantiation. 
-
-  **Planned Approach:**
-  1. Trace and update the `_build_chat_model` / instantiation flow across the affected enhancers to properly unpack settings dictionaries and keyword arguments.
-  2. Write a regression test in `tests/test_enhancers.py` to ensure generation limits and parameters correctly reach the model client.
-  3. Validate everything with `pytest`.
-
-  Could you please assign this issue to me?
-  ```
+```markdown
+Hi maintainers! I'd love to tackle this performance bottleneck. My plan is to profile the dispatch path, decouple synchronous client-side tape recording into a deferred background buffer/queue, and optimize meta-caching to cut down execution overhead. Could you please assign this issue to me?
+```
 
 ---
 
-### [[ENH] Performance improvements to onboard algorithms](https://github.com/sktime/sktime/issues/11375) — `sktime/sktime` (⭐ 10,117)
-- **Profile Value:** Adds a high-impact performance optimization badge from a globally recognized 10k+ star machine learning repository to your professional profile.
-- **The Challenge:** Selected time-series estimators contain algorithmic or implementation bottlenecks (such as unvectorized loops or redundant pandas index lookups) that degrade runtime performance and increase memory usage.
+### 2. [learningequality/kolibri#15995 — Read each job once in the tasks API and return 404 for a missing job](https://github.com/learningequality/kolibri#15995) (1,200 stars)
+- **Profile Value:** Proves your ability to write clean, production-grade Django backend code, handle concurrency and race conditions correctly, and implement robust API error handling.
+- **The Challenge:** The background task API suffers from redundant database queries and unhandled `DoesNotExist` exceptions, resulting in internal 500 errors instead of clean 404 responses when missing or deleted jobs are accessed/mutated.
 - **Technical Plan:**
-  1. Select an onboard estimator and establish a baseline performance benchmark using profiling tools (`cProfile`, `timeit`, or `pytest-benchmark`).
-  2. Identify computational bottlenecks (e.g., nested loops over DataFrames).
-  3. Optimize implementation by leveraging vectorized NumPy/SciPy operations or pre-allocating arrays.
-  4. Run existing test suites and verify performance gains without regression in numerical accuracy.
+  1. Audit the `list`, `retrieve`, `create`, `restart`, and `cancel` actions in the tasks API ViewSet.
+  2. Implement a unified helper/mixin method (e.g., `get_job_or_404`) that queries the task queue precisely once per request lifecycle.
+  3. Wrap job retrieval in try-except blocks to catch task-not-found errors and cleanly raise Django REST Framework's `Http404`.
+  4. Write comprehensive API test cases covering missing job requests across retrieval and mutation endpoints.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hello maintainers! I'd love to contribute to `sktime` by working on performance optimizations for one of the onboard algorithms.
-
-  **Planned Approach:**
-  1. Profile a target estimator to isolate current bottlenecks (e.g., redundant indexing or unvectorized loops).
-  2. Refactor the hotspot logic using vectorized NumPy operations and efficient memory allocations.
-  3. Run comprehensive before/after benchmarks and ensure all existing unit tests in `sktime/.../tests/` pass successfully.
-
-  Please let me know if there's a specific estimator you'd prefer I focus on, and feel free to assign this issue to me!
-  ```
+```markdown
+Hello! I'd like to pick up this issue. I plan to introduce a single-read helper for task lookups across the API ViewSets and ensure missing jobs gracefully raise 404 responses instead of triggering 500 errors. Would you mind assigning this to me?
+```
 
 ---
 
-### [Add `DELETE /contracts/:id`](https://github.com/cyfer-codes/stellarlens/issues/7) — `cyfer-codes/stellarlens` (⭐ 3)
-- **Profile Value:** Demonstrates robust enterprise-grade backend CRUD design, proper HTTP status code management, and relational database integrity handling in NestJS/TypeScript.
-- **The Challenge:** The API lacks an endpoint to delete a smart contract record by its ID, requiring both a new controller route and supporting service-layer deletion logic with proper `204`/`404` error handling.
+### 3. [mateopinto56-go/media-qa#9 — `audio-loudness measure --json` prints invalid JSON for a silent file](https://github.com/mateopinto56-go/media-qa#9) (0 stars)
+- **Profile Value:** Showcases meticulous attention to edge-case handling, strict RFC specification adherence, and robust CLI output formatting.
+- **The Challenge:** FFmpeg outputs non-standard non-finite float values like `-Infinity` for silent files, which Python's standard `json.dumps()` serializes directly into invalid JSON tokens crashing downstream parsers.
 - **Technical Plan:**
-  1. Implement a `@Delete(':id')` route with `@HttpCode(HttpStatus.NO_CONTENT)` in `contracts.controller.ts`.
-  2. Add a `remove(id: string)` method in `contracts.service.ts` to check existence and throw `NotFoundException` if missing before executing deletion.
-  3. Handle relational integrity and cascade constraints appropriately.
-  4. Write unit and integration test cases covering successful deletions and 404 error scenarios.
+  1. Locate the JSON serialization handler in the loudness measurement command implementation.
+  2. Implement a sanitizer utility function to recursively check data structures for non-finite floats (`-inf`, `inf`, `nan`).
+  3. Map non-finite values to valid JSON equivalents (such as `None`/`null`) prior to serializing with `json.dumps()`.
+  4. Add unit test coverage verifying that silent audio analysis results serialize into fully RFC-compliant JSON.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi @cyfer-codes! I would love to pick up this feature implementation.
-
-  **Planned Approach:**
-  1. Add the `@Delete(':id')` endpoint with proper HTTP status decorators (`204 No Content`) in `contracts.controller.ts`.
-  2. Implement the corresponding `remove(id)` business logic in `contracts.service.ts`, ensuring proper `NotFoundException` handling and clean database record removal.
-  3. Add unit/integration tests to verify both success and error response cases.
-
-  Could you please assign this issue to me?
-  ```
+```markdown
+Hi! This looks like a great self-contained bug fix. I can implement a sanitizer for non-finite float values during serialization to ensure `audio-loudness measure --json` outputs fully RFC-compliant JSON even for silent files. Could you assign this issue to me?
+```
