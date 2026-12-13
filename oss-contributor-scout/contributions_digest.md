@@ -1,49 +1,60 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-12)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-13)
 
 ---
 
-### [Fix `AuthService` `STELLAR_NETWORK` case mismatch silently falling back to `Networks.TESTNET`](https://github.com/legend-esc/carbonchain/issues/1520) (⭐ 19)
-
-- **Profile Value:** Demonstrates backend maturity and precision handling cryptographic/blockchain network configurations in a production-grade climate-tech web3 platform.
-- **The Challenge:** `STELLAR_NETWORK` configuration inputs suffer from case-sensitivity variations (e.g. `"testnet"` vs `"TESTNET"`), causing unhandled values to silently fall back to `Networks.TESTNET` instead of normalizing or throwing explicit configuration errors.
+### 1. [Filter the trace page by kind of event](https://github.com/FarukValjevac/Harness-Lab/issues/147) • ⭐ *Not specified*
+- **Profile Value:** Showcasing a merged PR that builds intuitive developer tooling for inspecting LLM agent traces demonstrates high-demand frontend and debugging UX skills to prospective employers.
+- **The Challenge:** The generated HTML trace page currently renders all agent events (model calls, tool calls, reviews) in a continuous log without any filtering controls.
 - **Technical Plan:**
-  1. Inspect `api/src/config/env-validation.ts`, `auth.service.ts`, and `stellar.service.ts`.
-  2. Implement a robust string normalization helper converting inputs via `val?.trim().toUpperCase()`.
-  3. Replace silent fallbacks with explicit mapping to `Networks.PUBLIC` / `Networks.TESTNET` and throw an error for unrecognized strings.
-  4. Add comprehensive unit tests verifying valid and invalid network strings.
+  1. Inspect how trace event objects are serialized and ensure each container has a `data-kind` attribute.
+  2. Inject a clean UI filter toolbar at the top of the generated HTML template.
+  3. Implement lightweight vanilla JavaScript to toggle element visibility based on selected filter buttons.
+  4. Style the active and hover states using inline CSS.
+  5. Run `uv run pytest tests/test_trace.py` and add a new test asserting the presence of filter elements and data attributes.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers! I would love to tackle this issue. I plan to add proper case normalization for `STELLAR_NETWORK` across the environment validation and Stellar services, replace the silent fallback with explicit error throwing on invalid network strings, and add unit test coverage. Could you please assign this issue to me?
-  ```
+```markdown
+Hi maintainers! I'd love to tackle this issue. 
+
+My planned approach is to inject a lightweight filter toolbar into the HTML trace generator template and add vanilla JavaScript to dynamically show/hide `.event-card` elements based on their `data-kind` attribute. I'll also add a unit test in `tests/test_trace.py` to ensure the correct filter buttons and data attributes are rendered.
+
+Please assign this to me when you get a chance!
+```
 
 ---
 
-### [Add `class-validator` DTOs and return HTTP 400 (not 500) on `/auth/refresh`, `/auth/introspect`, and `/auth/unlock`](https://github.com/legend-esc/carbonchain/issues/1519) (⭐ 19)
-
-- **Profile Value:** Showcases advanced NestJS enterprise architecture skills, robust API validation design, and correct HTTP status code handling (`400 Bad Request` vs `500`).
-- **The Challenge:** Endpoints `/auth/refresh`, `/auth/introspect`, and `/auth/unlock` lack `class-validator` DTOs, causing malformed payloads to crash deeper in service logic and return unhandled `500 Internal Server Errors`.
+### 2. [French: missing space before the colon in titles](https://github.com/opalehq/S.O.K/issues/241) • ⭐ *Not specified*
+- **Profile Value:** Contributing internationalization fixes demonstrates meticulous attention to detail and a commitment to polished, professional user experiences across global markets.
+- **The Challenge:** French localization strings and UI templates display colons without the required preceding non-breaking space (e.g., `Titre: Sous-titre` instead of `Titre : Sous-titre`), violating typographical standards.
 - **Technical Plan:**
-  1. Create explicit DTO classes (`RefreshAuthDto`, `IntrospectAuthDto`, `UnlockAuthDto`) in `api/src/auth/dto/`.
-  2. Decorate the corresponding endpoints in `api/src/auth/auth.controller.ts` with these DTOs.
-  3. Verify global validation pipe configuration in `main.ts` with `whitelist: true` and `transform: true`.
-  4. Add E2E tests verifying that invalid payloads correctly return `400 Bad Request`.
+  1. Locate French localization files (`.json`, `.yaml`) or template strings containing colons.
+  2. Audit all relevant keys and values where titles or metadata use colons.
+  3. Update strings to incorporate proper French spacing (` :`).
+  4. Inspect any Python/JS string formatting helpers that dynamically append colons and fix them accordingly.
+  5. Run test suites and verify changes via `git diff`.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi there! I'd like to pick up this issue. I will implement the missing `class-validator` DTOs for the auth refresh, introspect, and unlock endpoints, ensure proper global validation pipe handling to return HTTP 400 on bad requests, and add corresponding E2E tests. Please assign this to me when you have a moment!
-  ```
+```markdown
+Hello! I would love to pick this up and clean up the French typographical spacing.
+
+My plan is to audit the French localization and template files, locate strings where colons lack the correct preceding space, and update them to follow proper French typographic standards. I'll also verify everything passes the project's test suite.
+
+Could you please assign this issue to me? Thanks!
+```
 
 ---
 
-### [[Bug]: Extra padding to the left in consent page](https://github.com/devopness/devopness/issues/3940) (⭐ 587)
-
-- **Profile Value:** Contributes a polished UI/UX bug fix directly to an active, high-star infrastructure and AI DevOps platform used by real developers during onboarding.
-- **The Challenge:** The consent prompt page during onboarding features an unintended extra left padding or margin misalignment, throwing off standard visual card centering.
+### 3. [[operations] The alert canary's self-heal comment block still teaches the falsified "409/404 count as done" reading](https://github.com/kubestellar/docs/issues/7957) • ⭐ *Not specified*
+- **Profile Value:** Contributing to CNCF-adjacent infrastructure projects and cleaning up CI/CD pipeline documentation highlights strong engineering rigor and operational awareness.
+- **The Challenge:** The GitHub Actions workflow file (`.github/workflows/alert-canary.yml`) contains an outdated comment block that inaccurately claims HTTP status codes `409` and `404` count as "done", contradicting recent bug-fix logic.
 - **Technical Plan:**
-  1. Reproduce the UI flaw locally by navigating to the consent page during onboarding.
-  2. Use browser DevTools to isolate the container wrapping the consent card and identify offending margin/padding utility classes or flex alignment rules.
-  3. Clean up the template or CSS rules in the Vue component to properly center the card and preserve responsive breakpoints.
-  4. Run component/E2E test suites to check for visual or layout regressions.
+  1. Review `.github/workflows/alert-canary.yml` to understand how `409` and `404` status codes are handled in the actual step logic.
+  2. Rewrite the stale comment block to accurately document the current error-handling or retry behavior.
+  3. Check for any supporting markdown docs referencing this canary behavior and update them for consistency.
+  4. Validate YAML syntax and submit the PR with a clear reference to issue `#7957`.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi team! I'd love to resolve this UI layout bug. I'll inspect the consent view component to fix the asymmetrical left padding, verify responsiveness across viewports, and run the test suite. Could you please assign this issue to me?
-  ```
+```markdown
+Hi team, I'd like to help resolve this documentation discrepancy.
+
+I plan to inspect `.github/workflows/alert-canary.yml`, update the outdated self-heal comment block to accurately reflect how `409`/`404` status codes are evaluated, and ensure any related markdown docs are aligned. 
+
+Please assign this issue to me and I'll get a PR up shortly!
+```
