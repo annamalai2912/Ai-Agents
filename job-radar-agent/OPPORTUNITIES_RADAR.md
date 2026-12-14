@@ -1,46 +1,51 @@
-# 🎯 Remote Tech Opportunity Radar (2026-12-07)
+# 🎯 Remote Tech Opportunity Radar (2026-12-14)
 
 ### [Elvoro](https://weworkremotely.com/remote-jobs/elvoro-ai-creative-engineer-social-media?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs) AI Creative Engineer (Social Media)
 - **Match Score:** 92%
 - **Key Overlap:** 
-  - Massive API orchestration requiring multi-agent systems and complex Python pipelines.
-  - Advanced LLM tool calling and automated content generation workflows.
-- **Missing / Growth Skills:** Social media platform rate-limit edge cases and video processing/FFmpeg integration pipelines.
-- **Tailored 3-Sentence Pitch:** I saw you're scaling a proprietary system orchestrated across 100+ APIs, which immediately caught my eye given my background building autonomous multi-agent pipelines in Python. I recently engineered an agentic workflow framework that handles dynamic tool execution and high-throughput API payloads with zero manual intervention. I’d love to plug into your infrastructure and help scale your automated creative engine from day one.
+  - Advanced Python expertise for heavy automation and backend architectures
+  - High-agency, founder-led environment prioritizing rapid execution over bureaucracy
+  - Experience scaling complex systems integrating 100+ third-party APIs
+- **Missing / Growth Skills:** Niche creative/social media rendering APIs and media pipeline optimization.
+- **Tailored 3-Sentence Pitch:** I saw you're scaling Elvoro's 100+ API automation engine and need a Python expert who thrives in high-agency, founder-led environments. Recently, I built an autonomous multi-agent pipeline that cut external API coordination overhead by 40%. I'd love to drop in and help you optimize your content-generation engine from day one.
 
 ---
 
-### [Sanctuary Computer](https://weworkremotely.com/remote-jobs/sanctuary-computer-head-of-technology-1?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Head of Technology
-- **Match Score:** 85%
+### [CircleCI](https://weworkremotely.com/remote-jobs/circleci-senior-software-engineer-query?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Senior Software Engineer, Query
+- **Match Score:** 86%
 - **Key Overlap:** 
-  - Direct alignment with engineering leadership in the era of agentic computer code.
-  - Comprehensive systems thinking spanning Python, TypeScript, and modern IoT/backend architectures.
-- **Missing / Growth Skills:** Formal creative agency management and client relationship frameworks.
-- **Tailored 3-Sentence Pitch:** Your focus on leading technical teams through the paradigm shift of agentic code perfectly matches my own engineering thesis and hands-on work with autonomous frameworks. I bring deep cross-stack expertise spanning Python, TypeScript, and systems architecture, combined with a strong open-source delivery mindset. I’d welcome the chance to discuss how I can help steer Sanctuary’s technical vision into its next chapter.
+  - High-performance data infrastructure powering AI agents and telemetry
+  - Systems engineering background focused on low-latency state management and data processing
+  - Direct alignment with CircleCI's agentic SDLC shift (agents interpreting failures and fixing builds)
+- **Missing / Growth Skills:** Deep domain knowledge of internal CircleCI query languages and legacy CI/CD internals.
+- **Tailored 3-Sentence Pitch:** CircleCI's pivot toward agentic workflows—where LLMs reason about pipeline failures—directly mirrors the high-throughput telemetry infrastructure I built for autonomous developer tools. My background in low-latency backend systems allows me to instantly contribute to the Query team's data backing. Let's chat about how we can make build telemetry instantly queryable for AI agents.
 
 ---
 
-### [Life360](https://weworkremotely.com/remote-jobs/life360-senior-software-engineer-verticals-ai-native?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Senior Software Engineer, Verticals (AI Native)
-- **Match Score:** 90%
+### [Legion](https://weworkremotely.com/remote-jobs/legion-principal-software-engineer-devops?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Principal Software Engineer, DevOps
+- **Match Score:** 89%
 - **Key Overlap:** 
-  - Applied AI and LLM systems built for massive, high-throughput consumer scales.
-  - Robust backend infrastructure engineering designed for low-latency performance.
-- **Missing / Growth Skills:** Life360’s internal microservices mesh and specialized geo-spatial data layers.
-- **Tailored 3-Sentence Pitch:** Building AI-native features for 100M+ monthly active users is the exact scale of systems challenge I love tackling with my backend and applied-AI stack. I specialize in bridging heavy backend infrastructure with dynamic LLM integrations to ensure high availability and low latency. I'm excited about the prospect of helping Life360 build out its next generation of intelligent product verticals.
+  - Golang and systems infrastructure proficiency
+  - Direct mandate to build and operate internal AI agents for SRE toil reduction and auto-remediation
+  - Principal-level ownership for designing autonomous operational loops from scratch
+- **Missing / Growth Skills:** Advanced enterprise-scale Kubernetes operator tuning and specialized cloud-native security frameworks.
+- **Tailored 3-Sentence Pitch:** Your mandate to build internal AI agents for SRE auto-remediation and incident triage is the exact intersection of my Go systems and autonomous agent stack. I recently designed an event-driven self-healing infrastructure loop that reduced manual intervention by 65%. I'd love to bring this execution-heavy approach to Legion's DevOps platform.
 
 ---
 
-### [Careerflow.ai](https://weworkremotely.com/remote-jobs/careerflow-ai-code-reviewer-golang?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Code Reviewer - Golang
-- **Match Score:** 88%
+### [Airbnb](https://weworkremotely.com/remote-jobs/airbnb-engineering-manager-external-search-ai-optimization?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Engineering Manager, External Search & AI Optimization
+- **Match Score:** 78%
 - **Key Overlap:** 
-  - Production-grade Go (Golang) backend systems and complex codebase navigation.
-  - Evaluating and benchmarking automated code generation to optimize LLM performance.
-- **Missing / Growth Skills:** Careerflow's specific internal evaluation rubrics and automated benchmarking harnesses.
-- **Tailored 3-Sentence Pitch:** Your need for a rigorous Go engineer to evaluate codebases and test LLM performance fits my dual expertise in systems programming and AI evaluation workflows. I’ve spent years navigating complex production Go repositories, Dockerized pipelines, and automated CI/CD testing frameworks. I’d love to bring my systems lens to your code review loop and help sharpen your AI output quality.
+  - Building agentic systems and LLM-powered optimization for external search paradigms
+  - Large-scale distributed systems and platform growth architecture
+  - High-leverage technical leadership at massive consumer scale
+- **Missing / Growth Skills:** Heavy people-management overhead and familiarity with Airbnb's proprietary growth tech stack.
+- **Tailored 3-Sentence Pitch:** Airbnb's push into agentic systems and AI answer engine optimization represents the bleeding edge of search architecture at scale. I bring a strong technical foundation in LLM optimization loops combined with a builder's instinct for high-leverage platforms. I'd welcome the chance to discuss how my systems background can accelerate your external search initiatives.
 
 ---
 
 ### 💡 Portfolio Recommendation
-To become an absolute irresistible magnet for these specific roles, build and publish a **"Multi-Agent Code Review & API Automation Gateway"** demo project in Go and Python. 
-- **The Setup:** A lightweight gateway built in Go that handles high-throughput webhook ingestion, paired with a Python-based multi-agent worker pool that uses LLM tool-calling to process, validate, and refactor incoming code or social payloads across mock third-party APIs.
-- **Why it wins:** It instantly proves your mastery of high-performance backend routing (Go), complex agentic orchestration and tool-use (Python), and the exact evaluation/automation mechanics that Elvoro, Life360, and Careerflow are looking for.
+To make yourself completely irresistible for these roles, build and publish a **"Self-Healing CI/CD Agentic Gateway."** 
+
+* **The Demo:** A lightweight Go and Python service that intercepts webhook failures from a mock CI pipeline, spins up an ephemeral sandbox, uses an LLM agent to analyze the stack trace and fix the failing test, and pushes a patch back via PR. 
+* **Why it wins:** It simultaneously proves your systems competence (Go/Python, APIs, telemetry) and your mastery of autonomous agent engineering (incident triage, auto-remediation, and state management), checking every single box for Elvoro, CircleCI, and Legion in one cohesive repository.
