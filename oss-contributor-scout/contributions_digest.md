@@ -1,60 +1,64 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-13)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-14)
 
 ---
 
-### 1. [Filter the trace page by kind of event](https://github.com/FarukValjevac/Harness-Lab/issues/147) • ⭐ *Not specified*
-- **Profile Value:** Showcasing a merged PR that builds intuitive developer tooling for inspecting LLM agent traces demonstrates high-demand frontend and debugging UX skills to prospective employers.
-- **The Challenge:** The generated HTML trace page currently renders all agent events (model calls, tool calls, reviews) in a continuous log without any filtering controls.
+### [fix(updater): show user-friendly error messages for update failures](https://github.com/gnoril/gnoril/issues/15) — `gnoril/gnoril` *(0 stars)*
+- **Profile Value:** Demonstrates strong frontend/desktop software reliability and UX polish by handling cryptic Electron auto-updater edge cases gracefully.
+- **The Challenge:** Electron's auto-updater surfaces raw technical errors and network traces directly to end users upon failure; we need a robust error-formatting helper function (`formatUpdaterError`) that maps codes/statuses to clean, actionable messages.
 - **Technical Plan:**
-  1. Inspect how trace event objects are serialized and ensure each container has a `data-kind` attribute.
-  2. Inject a clean UI filter toolbar at the top of the generated HTML template.
-  3. Implement lightweight vanilla JavaScript to toggle element visibility based on selected filter buttons.
-  4. Style the active and hover states using inline CSS.
-  5. Run `uv run pytest tests/test_trace.py` and add a new test asserting the presence of filter elements and data attributes.
+  1. Create a dedicated helper function `formatUpdaterError(err)` to parse error codes (`ENOTFOUND`, `ETIMEDOUT`, 404, signature validation failures).
+  2. Update `src/main/updater.ts` to log raw debug traces to the console while passing sanitized, user-friendly strings to the renderer process via IPC.
+  3. Write comprehensive unit tests in `src/main/updater.test.ts` covering network timeouts, missing metadata files, and unexpected fallbacks.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hi maintainers! I'd love to tackle this issue. 
+  ```markdown
+  Hi maintainers! I would love to tackle this issue to improve the desktop updater's UX. 
 
-My planned approach is to inject a lightweight filter toolbar into the HTML trace generator template and add vanilla JavaScript to dynamically show/hide `.event-card` elements based on their `data-kind` attribute. I'll also add a unit test in `tests/test_trace.py` to ensure the correct filter buttons and data attributes are rendered.
+  My planned approach:
+  1. Implement a `formatUpdaterError(err)` utility in `src/main/updater.ts` (or a dedicated helper module) that maps network error codes (`ENOTFOUND`, `ETIMEDOUT`), HTTP 404s, and signature failures to clean, user-friendly strings while keeping raw error logging for debugging.
+  2. Wire up the formatted error to the IPC channel during `autoUpdater.on('error', ...)` events.
+  3. Add unit test suites covering the various error states.
 
-Please assign this to me when you get a chance!
-```
+  Please assign this issue to me so I can open a PR shortly!
+  ```
 
 ---
 
-### 2. [French: missing space before the colon in titles](https://github.com/opalehq/S.O.K/issues/241) • ⭐ *Not specified*
-- **Profile Value:** Contributing internationalization fixes demonstrates meticulous attention to detail and a commitment to polished, professional user experiences across global markets.
-- **The Challenge:** French localization strings and UI templates display colons without the required preceding non-breaking space (e.g., `Titre: Sous-titre` instead of `Titre : Sous-titre`), violating typographical standards.
+### [[Security][Backend] Prevent path traversal and expand secret scrubbing in AssistantTools.read_source_file](https://github.com/Myparadox-creator/REGRAVA/issues/14) — `Myparadox-creator/REGRAVA` *(0 stars)*
+- **Profile Value:** Highlights critical backend security engineering and static analysis hardening through robust path confinement (`pathlib`) and expanded regex pattern matching.
+- **The Challenge:** The `read_source_file` service is vulnerable to path traversal attacks (`../../etc/passwd`), and the current secret-scrubbing mechanism fails to catch unquoted `.env` entries, database URIs, and modern cloud API keys (e.g., Gemini, AWS).
 - **Technical Plan:**
-  1. Locate French localization files (`.json`, `.yaml`) or template strings containing colons.
-  2. Audit all relevant keys and values where titles or metadata use colons.
-  3. Update strings to incorporate proper French spacing (` :`).
-  4. Inspect any Python/JS string formatting helpers that dynamically append colons and fix them accordingly.
-  5. Run test suites and verify changes via `git diff`.
+  1. Refactor `backend/app/services/assistant_tools.py` using `Path(repo_root).resolve()` and `.is_relative_to(...)` to strictly prevent path traversal.
+  2. Expand regex scrubbing patterns to catch Google Gemini keys, AWS credentials, unquoted `.env` files, and database connection strings, redacting them securely.
+  3. Add robust security unit tests using `pytest` to verify both path confinement and secret redaction.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hello! I would love to pick this up and clean up the French typographical spacing.
+  ```markdown
+  Hi maintainers! I'd like to help secure the backend by fixing this path traversal vulnerability and upgrading the secret-scrubbing engine.
 
-My plan is to audit the French localization and template files, locate strings where colons lack the correct preceding space, and update them to follow proper French typographic standards. I'll also verify everything passes the project's test suite.
+  My planned approach:
+  1. Refactor `read_source_file` in `backend/app/services/assistant_tools.py` using `pathlib` with strict `.is_relative_to()` base directory checks.
+  2. Enhance regex redaction patterns to cover Google Gemini keys, AWS credentials, unquoted `.env` variables, and database URIs.
+  3. Add thorough unit tests in `backend/tests/test_assistant_tools.py` to validate path traversal protection and comprehensive secret scrubbing.
 
-Could you please assign this issue to me? Thanks!
-```
+  Could you please assign this to me?
+  ```
 
 ---
 
-### 3. [[operations] The alert canary's self-heal comment block still teaches the falsified "409/404 count as done" reading](https://github.com/kubestellar/docs/issues/7957) • ⭐ *Not specified*
-- **Profile Value:** Contributing to CNCF-adjacent infrastructure projects and cleaning up CI/CD pipeline documentation highlights strong engineering rigor and operational awareness.
-- **The Challenge:** The GitHub Actions workflow file (`.github/workflows/alert-canary.yml`) contains an outdated comment block that inaccurately claims HTTP status codes `409` and `404` count as "done", contradicting recent bug-fix logic.
+### [Prefill the engine diagnostics field on crash-report bug links](https://github.com/Verticopolis/web/issues/1202) — `Verticopolis/web` *(20 stars)*
+- **Profile Value:** Showcases full-stack client-side problem solving, robust URL query parameter encoding, and thorough testing practices.
+- **The Challenge:** Crash-report links generated when the game client crashes currently omit engine diagnostics, requiring users to manually copy-paste logs. We need to prefill the bug report URL's `diagnostics` textarea via query parameters while respecting URL length budgets.
 - **Technical Plan:**
-  1. Review `.github/workflows/alert-canary.yml` to understand how `409` and `404` status codes are handled in the actual step logic.
-  2. Rewrite the stale comment block to accurately document the current error-handling or retry behavior.
-  3. Check for any supporting markdown docs referencing this canary behavior and update them for consistency.
-  4. Validate YAML syntax and submit the PR with a clear reference to issue `#7957`.
+  1. Update `src/game/crashReport.ts` to attach engine diagnostics and error details via `URLSearchParams`.
+  2. Implement a safe length limit (e.g., 2,000 characters) with graceful truncation and a `[Truncated...]` notice to prevent HTTP 414 / browser URL length issues.
+  3. Add Vitest/Jest unit tests in `src/game/crashReport.test.ts` to verify correct query parameter encoding and truncation behavior.
 - **Ready-to-Post Claim Comment:**
-```markdown
-Hi team, I'd like to help resolve this documentation discrepancy.
+  ```markdown
+  Hi maintainers! I would love to pick up this issue to streamline the bug reporting workflow.
 
-I plan to inspect `.github/workflows/alert-canary.yml`, update the outdated self-heal comment block to accurately reflect how `409`/`404` status codes are evaluated, and ensure any related markdown docs are aligned. 
+  My planned approach:
+  1. Update `generateCrashReportUrl` in `src/game/crashReport.ts` to append engine diagnostics and error details using `URLSearchParams`.
+  2. Implement safe string truncation (capping at ~2,000 characters with a clear truncation note) to respect browser URL length limits.
+  3. Add comprehensive unit tests in `src/game/crashReport.test.ts` to test parameter encoding and edge cases with large diagnostics strings.
 
-Please assign this issue to me and I'll get a PR up shortly!
-```
+  Please assign this issue to me so I can get started!
+  ```
