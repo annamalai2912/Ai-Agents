@@ -1,66 +1,64 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-15)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-16)
 
-- ### [walidboulanouar/freefall #161: Speak `say` replies in the Windows and Linux clients](https://github.com/walidboulanouar/freefall/issues/161) (5,303 stars)
-- **Profile Value:** Contributing cross-platform systems logic and native audio integrations in Rust to a prominent, 5k+ star AI agent framework dramatically elevates your systems-level credibility.
-- **The Challenge:** The `freefall` client needs native text-to-speech (TTS) integration on Windows and Linux to audibly voice agent replies, complete with CLI toggles, mock CI testing, and interruption handling.
-- **Technical Plan:** 
-  1. Define a platform-agnostic `TtsEngine` trait seam in a new `clients/core/src/tts.rs` module.
-  2. Implement mock and no-op TTS structs for CI environments.
-  3. Implement platform-specific backends (`espeak-ng`/`speech-dispatcher` subprocess handling for Linux, and SAPI/Windows bindings for Windows).
-  4. Add CLI arguments (`--tts system|off`) via `clients/core/src/cli.rs`.
-  5. Wire interruption handling into the event loop (e.g., stopping playback on double-Esc or new agent replies).
-- **Ready-to-Post Claim Comment:**
+---
+
+### 1. [Console sink: option for UTC timestamps](https://github.com/sebesjoberg/logkit/issues/12) (Repo Stars: 0)
+
+* **Profile Value:** Demonstrates your ability to cleanly extend public APIs with user-requested configuration features while strictly preserving backward compatibility and maintaining rigorous test coverage.
+* **The Challenge:** The console sink currently renders timestamps exclusively in local time (`HH:MM:SS.mmm`), and needs an option (`timestamps: "utc"`) to print them in Coordinated Universal Time instead.
+* **Technical Plan:**
+  1. Extend the console sink options interface (`ConsoleSinkOptions`) to include an optional `timestamps: "local" | "utc"` property.
+  2. Locate the internal timestamp formatting helper and conditionally branch between local date methods (`getHours()`, etc.) and UTC date methods (`getUTCHours()`, etc.) with proper zero-padding.
+  3. Pass the configured timestamp preference down from the console sink factory.
+  4. Update `README.md` to document the new configuration option with usage examples.
+  5. Add node and DOM environment unit tests verifying correct UTC rendering against fixed `Date` inputs.
+* **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @walidboulanouar, I would love to tackle this issue! 
+  Hi @sebesjoberg! I'd love to tackle this feature. 
 
-  My proposed approach:
-  1. Define a clean `TtsEngine` trait seam in `clients/core/src/tts.rs` with robust mock/no-op implementations for clean CI builds.
-  2. Implement native OS backends (`espeak-ng`/`speech-dispatcher` process handling for Linux and SAPI wrappers for Windows).
-  3. Introduce the `--tts system|off` CLI flag and wire up interruption logic (stopping speech on double-Esc or new replies) in the event loop.
+  My plan is to extend `ConsoleSinkOptions` with a `timestamps?: "local" | "utc"` configuration option, update the timestamp formatting utility to respect this preference using UTC date methods when requested, and add comprehensive unit tests in both `tests/console-sink.node.test.ts` and `tests/console-sink.dom.test.ts`. 
 
-  Please assign this issue to me, and I'll have a draft PR ready shortly!
+  Could you please assign this issue to me? Thanks!
   ```
 
 ---
 
-- ### [OpenBeta/openbeta-graphql #144: Server should return HTTP 40x when jwt token expired](https://github.com/OpenBeta/openbeta-graphql/issues/144) (61 stars)
-- **Profile Value:** Solving production-grade authentication bugs in an established real-world GraphQL API proves your proficiency in secure backend middleware design and TypeScript error handling.
-- **The Challenge:** Expired JWT tokens currently trigger an unhandled exception during context creation, bubbling up as a messy HTTP 500 instead of a clean HTTP 401/403 unauthorized response.
-- **Technical Plan:**
-  1. Locate JWT verification logic in `src/auth/middleware.ts` or the request context builder.
-  2. Wrap verification calls in a `try/catch` block targeting token expiration and signature exceptions (`TokenExpiredError`, `JsonWebTokenError`).
-  3. Throw a standardized `GraphQLError` with explicit extensions for `code: 'UNAUTHENTICATED'` and `http: { status: 401 }`.
-  4. Write an integration test validating that queries with expired tokens receive the proper unauthenticated error payload.
-- **Ready-to-Post Claim Comment:**
+### 2. [A batching sink's own dispose() discards its queue](https://github.com/sebesjoberg/logkit/issues/11) (Repo Stars: 0)
+
+* **Profile Value:** Showcases advanced lifecycle management and asynchronous resource handling skills, proving you can fix subtle state bugs where buffered data would otherwise be prematurely dropped.
+* **The Challenge:** Calling `.dispose()` directly on a batching sink currently drops any pending items remaining in its internal queue instead of gracefully flushing them out first.
+* **Technical Plan:**
+  1. Inspect the batching sink implementation and base sink interfaces to review the current synchronous teardown logic inside `dispose()`.
+  2. Refactor `dispose()` to trigger a final flush of all buffered queue items before clearing internal references and stopping timers.
+  3. Ensure proper Promise handling and error catching if the final flush operation encounters issues during teardown.
+  4. Update TSDocs to clearly document the new graceful disposal behavior.
+  5. Add a dedicated unit test verifying that queued items reach the underlying transport/handler when `dispose()` is called.
+* **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi maintainers, I'd like to pick up this issue. 
+  Hi @sebesjoberg! I would like to take this on. 
 
-  My planned approach:
-  1. Inspect `src/auth/middleware.ts` to locate where JWT validation occurs.
-  2. Catch token expiration exceptions and throw a structured `GraphQLError` carrying `extensions: { code: 'UNAUTHENTICATED', http: { status: 401 } }` rather than letting context creation crash with 500.
-  3. Add an integration test verifying correct behavior under expired token payloads.
+  I plan to refactor the batching sink's `dispose()` method so that it cleanly flushes any pending items in the queue prior to tearing down internal state and timers, updating TSDocs accordingly and adding a regression test to verify no buffered logs are dropped.
 
-  Could you please assign this issue to me?
+  Could you please assign this to me? Thanks!
   ```
 
 ---
 
-- ### [hannahro15/classical-music-themed-escape-room #294: Add a starter component to each of the eight new room folders](https://github.com/hannahro15/classical-music-themed-escape-room/issues/294) (2 stars)
-- **Profile Value:** Demonstrating clean component architecture, adherence to modular CSS styling conventions, and disciplined file structuring strengthens your React frontend portfolio.
-- **The Challenge:** Eight newly created escape room directories lack baseline React components (`.jsx`) and style modules (`.module.css`), breaking consistency and blocking puzzle development.
-- **Technical Plan:**
-  1. Inspect existing room components and CSS modules to match project conventions.
-  2. Create a reusable functional React component template and corresponding `.module.css` file.
-  3. Replicate and tailor the starter component across all eight new room folders using correct PascalCase naming.
-  4. Run build and lint scripts, and add a basic render test ensuring all new rooms mount cleanly.
-- **Ready-to-Post Claim Comment:**
+### 3. [Calibrate interaction-check thresholds from collected human runs](https://github.com/blowhorn-ai/tells/issues/124) (Repo Stars: 15)
+
+* **Profile Value:** Highlights your capability to work with security telemetry, data analysis, and heuristic threshold tuning to drastically reduce false positives in a production bot-detection system.
+* **The Challenge:** The bot-detection engine's interaction-check thresholds need calibration against real human run datasets to ensure genuine users aren't incorrectly flagged while automated scripts remain blocked.
+* **Technical Plan:**
+  1. Review collected human run telemetry datasets to analyze statistical distributions (means, standard deviations, and percentiles) for interaction metrics.
+  2. Compute stability-guarded threshold constants with robust safety margins based on benign user variance.
+  3. Update the configuration/threshold constants in the heuristic evaluation modules.
+  4. Verify changes against historical evaluation datasets to ensure a zero false-positive rate for human runs.
+  5. Add or update regression tests incorporating benchmark human and bot interaction vectors.
+* **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @hannahro15, I would love to help out by adding the starter components and style modules to the eight new room folders!
+  Hi maintainers! I'd love to contribute and help calibrate the interaction-check thresholds. 
 
-  My plan:
-  1. Review existing room architecture to ensure exact alignment with your naming and CSS module conventions.
-  2. Create clean, reusable starter `.jsx` and `.module.css` templates across all eight target directories.
-  3. Verify everything passes local linters, build scripts, and basic render tests.
+  My plan is to analyze the collected human run telemetry, derive robust safety-guarded thresholds from the data distributions, update the heuristic configuration constants, and verify the changes against our test suites to ensure zero false positives.
 
-  Please assign this to me when you get a chance!
+  Could you please assign this issue to me? Thank you!
   ```
