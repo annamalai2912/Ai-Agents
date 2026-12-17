@@ -1,64 +1,44 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-16)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-17)
 
----
-
-### 1. [Console sink: option for UTC timestamps](https://github.com/sebesjoberg/logkit/issues/12) (Repo Stars: 0)
-
-* **Profile Value:** Demonstrates your ability to cleanly extend public APIs with user-requested configuration features while strictly preserving backward compatibility and maintaining rigorous test coverage.
-* **The Challenge:** The console sink currently renders timestamps exclusively in local time (`HH:MM:SS.mmm`), and needs an option (`timestamps: "utc"`) to print them in Coordinated Universal Time instead.
-* **Technical Plan:**
-  1. Extend the console sink options interface (`ConsoleSinkOptions`) to include an optional `timestamps: "local" | "utc"` property.
-  2. Locate the internal timestamp formatting helper and conditionally branch between local date methods (`getHours()`, etc.) and UTC date methods (`getUTCHours()`, etc.) with proper zero-padding.
-  3. Pass the configured timestamp preference down from the console sink factory.
-  4. Update `README.md` to document the new configuration option with usage examples.
-  5. Add node and DOM environment unit tests verifying correct UTC rendering against fixed `Date` inputs.
-* **Ready-to-Post Claim Comment:**
+- ### [kubestellar/console #25977 — [outreach] Document the Resource Usage card (Nodes suite) in docs/components/ (good first issue)](https://github.com/kubestellar/console/issues/25977) (⭐ 157)
+- **Profile Value:** Demonstrates your ability to contribute clear, structured technical documentation to an enterprise-grade CNCF / Kubernetes multi-cluster management ecosystem.
+- **The Challenge:** The codebase contains a "Resource Usage" card component within the Nodes suite, but it lacks corresponding documentation under `docs/components/` following the project's required template.
+- **Technical Plan:**
+  1. Review `docs/components/TEMPLATE.md` to identify required headers and structure.
+  2. Inspect the Resource Usage card source code and widget registrations to identify exact data sources, polling intervals, and dashboard render locations.
+  3. Draft the new component documentation file following existing conventions.
+  4. Validate links and run any repository documentation/markdown linters.
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @sebesjoberg! I'd love to tackle this feature. 
-
-  My plan is to extend `ConsoleSinkOptions` with a `timestamps?: "local" | "utc"` configuration option, update the timestamp formatting utility to respect this preference using UTC date methods when requested, and add comprehensive unit tests in both `tests/console-sink.node.test.ts` and `tests/console-sink.dom.test.ts`. 
-
-  Could you please assign this issue to me? Thanks!
+  Hi maintainers! I’d love to tackle this documentation task. My plan is to review `docs/components/TEMPLATE.md`, inspect the Resource Usage card implementation to accurately document its data sources and dashboard render locations, and author the new markdown guide accordingly. Please assign this to me when you get a chance!
   ```
 
 ---
 
-### 2. [A batching sink's own dispose() discards its queue](https://github.com/sebesjoberg/logkit/issues/11) (Repo Stars: 0)
-
-* **Profile Value:** Showcases advanced lifecycle management and asynchronous resource handling skills, proving you can fix subtle state bugs where buffered data would otherwise be prematurely dropped.
-* **The Challenge:** Calling `.dispose()` directly on a batching sink currently drops any pending items remaining in its internal queue instead of gracefully flushing them out first.
-* **Technical Plan:**
-  1. Inspect the batching sink implementation and base sink interfaces to review the current synchronous teardown logic inside `dispose()`.
-  2. Refactor `dispose()` to trigger a final flush of all buffered queue items before clearing internal references and stopping timers.
-  3. Ensure proper Promise handling and error catching if the final flush operation encounters issues during teardown.
-  4. Update TSDocs to clearly document the new graceful disposal behavior.
-  5. Add a dedicated unit test verifying that queued items reach the underlying transport/handler when `dispose()` is called.
-* **Ready-to-Post Claim Comment:**
+- ### [WeighInNG/WeighIn #543 — test: add unit tests for parseJsonRpcResponse, sanitizeEndpoint, and redactEndpointSecrets in test/endpoint.test.ts](https://github.com/WeighInNG/WeighIn/issues/543) (⭐ 3)
+- **Profile Value:** Showcases rigorous engineering standards and defensive coding skills by implementing comprehensive test suites for critical security parsing and JSON-RPC validation layers.
+- **The Challenge:** Core utility functions (`parseJsonRpcResponse`, `sanitizeEndpoint`, and `redactEndpointSecrets`) lack robust unit test coverage in `test/endpoint.test.ts`, leaving edge cases like URL-encoded credentials and invalid JSON-RPC versions vulnerable to regression.
+- **Technical Plan:**
+  1. Analyze target source utilities and their expected behavior for valid inputs, malformed structures, and security edge cases.
+  2. Draft comprehensive unit test suites in `test/endpoint.test.ts` covering JSON-RPC 2.0 version validation, ID matching, credential stripping in `sanitizeEndpoint`, and query parameter scrubbing in `redactEndpointSecrets`.
+  3. Run local test suite execution via Vitest.
+  4. Perform type-checking and linting to ensure 100% compliance.
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @sebesjoberg! I would like to take this on. 
-
-  I plan to refactor the batching sink's `dispose()` method so that it cleanly flushes any pending items in the queue prior to tearing down internal state and timers, updating TSDocs accordingly and adding a regression test to verify no buffered logs are dropped.
-
-  Could you please assign this to me? Thanks!
+  Hello! I would like to contribute by adding comprehensive unit tests for these core endpoint utilities. I plan to write thorough Vitest cases covering JSON-RPC validation edge cases, URL credential sanitization, and secret redaction. Could you please assign this issue to me?
   ```
 
 ---
 
-### 3. [Calibrate interaction-check thresholds from collected human runs](https://github.com/blowhorn-ai/tells/issues/124) (Repo Stars: 15)
-
-* **Profile Value:** Highlights your capability to work with security telemetry, data analysis, and heuristic threshold tuning to drastically reduce false positives in a production bot-detection system.
-* **The Challenge:** The bot-detection engine's interaction-check thresholds need calibration against real human run datasets to ensure genuine users aren't incorrectly flagged while automated scripts remain blocked.
-* **Technical Plan:**
-  1. Review collected human run telemetry datasets to analyze statistical distributions (means, standard deviations, and percentiles) for interaction metrics.
-  2. Compute stability-guarded threshold constants with robust safety margins based on benign user variance.
-  3. Update the configuration/threshold constants in the heuristic evaluation modules.
-  4. Verify changes against historical evaluation datasets to ensure a zero false-positive rate for human runs.
-  5. Add or update regression tests incorporating benchmark human and bot interaction vectors.
-* **Ready-to-Post Claim Comment:**
+- ### [Flamki/stellarmind #169 — Render the status-page price list from API pricing metadata](https://github.com/Flamki/stellarmind/issues/169) (⭐ 6)
+- **Profile Value:** Highlights full-stack development capability by refactoring hardcoded frontend literals to dynamically consume and render live backend API metadata (`x402.pricing`) with robust fallback handling.
+- **The Challenge:** The status page currently uses hardcoded literal prices instead of pulling pricing metadata dynamically from the backend, risking pricing drift when rates change.
+- **Technical Plan:**
+  1. Inspect `src/server.js` to verify how pricing metadata (`x402.pricing`) is exposed via status or configuration endpoints.
+  2. Update `public/assets/js/pages.js` to fetch the dynamic pricing payload on load and replace hardcoded HTML elements with a dynamic rendering loop.
+  3. Implement defensive fallback and error-handling logic for missing or malformed pricing payloads.
+  4. Test locally using manual integration checks and behavioral test cases (happy path vs. missing metadata).
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi maintainers! I'd love to contribute and help calibrate the interaction-check thresholds. 
-
-  My plan is to analyze the collected human run telemetry, derive robust safety-guarded thresholds from the data distributions, update the heuristic configuration constants, and verify the changes against our test suites to ensure zero false positives.
-
-  Could you please assign this issue to me? Thank you!
+  Hi! I'd love to pick this up. I plan to update the frontend script to dynamically fetch and render the price list from `x402.pricing` metadata, while adding clean error handling for fallback states. Please assign this issue to me!
   ```
