@@ -1,44 +1,70 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-17)
-
-- ### [kubestellar/console #25977 — [outreach] Document the Resource Usage card (Nodes suite) in docs/components/ (good first issue)](https://github.com/kubestellar/console/issues/25977) (⭐ 157)
-- **Profile Value:** Demonstrates your ability to contribute clear, structured technical documentation to an enterprise-grade CNCF / Kubernetes multi-cluster management ecosystem.
-- **The Challenge:** The codebase contains a "Resource Usage" card component within the Nodes suite, but it lacks corresponding documentation under `docs/components/` following the project's required template.
-- **Technical Plan:**
-  1. Review `docs/components/TEMPLATE.md` to identify required headers and structure.
-  2. Inspect the Resource Usage card source code and widget registrations to identify exact data sources, polling intervals, and dashboard render locations.
-  3. Draft the new component documentation file following existing conventions.
-  4. Validate links and run any repository documentation/markdown linters.
-- **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers! I’d love to tackle this documentation task. My plan is to review `docs/components/TEMPLATE.md`, inspect the Resource Usage card implementation to accurately document its data sources and dashboard render locations, and author the new markdown guide accordingly. Please assign this to me when you get a chance!
-  ```
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-18)
 
 ---
 
-- ### [WeighInNG/WeighIn #543 — test: add unit tests for parseJsonRpcResponse, sanitizeEndpoint, and redactEndpointSecrets in test/endpoint.test.ts](https://github.com/WeighInNG/WeighIn/issues/543) (⭐ 3)
-- **Profile Value:** Showcases rigorous engineering standards and defensive coding skills by implementing comprehensive test suites for critical security parsing and JSON-RPC validation layers.
-- **The Challenge:** Core utility functions (`parseJsonRpcResponse`, `sanitizeEndpoint`, and `redactEndpointSecrets`) lack robust unit test coverage in `test/endpoint.test.ts`, leaving edge cases like URL-encoded credentials and invalid JSON-RPC versions vulnerable to regression.
-- **Technical Plan:**
-  1. Analyze target source utilities and their expected behavior for valid inputs, malformed structures, and security edge cases.
-  2. Draft comprehensive unit test suites in `test/endpoint.test.ts` covering JSON-RPC 2.0 version validation, ID matching, credential stripping in `sanitizeEndpoint`, and query parameter scrubbing in `redactEndpointSecrets`.
-  3. Run local test suite execution via Vitest.
-  4. Perform type-checking and linting to ensure 100% compliance.
-- **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hello! I would like to contribute by adding comprehensive unit tests for these core endpoint utilities. I plan to write thorough Vitest cases covering JSON-RPC validation edge cases, URL credential sanitization, and secret redaction. Could you please assign this issue to me?
-  ```
+### 1. [`tisankanj/slop-check` — Issue #217](https://github.com/tisankanj/slop-check/issues/217) (★ 4)
+* **Profile Value:** Showcases your ability to craft clean, developer-focused code linting utilities and handle edge-case parsing logic for AI-assisted coding workflows.
+* **The Challenge:** The `slop-check-ignore` comment parser currently drops any secondary rule ID if it is separated by a space rather than a comma.
+* **Technical Plan:**
+  1. Inspect `src/check.js` to locate comment parsing and rule extraction routines (`ignoredRulesFor`).
+  2. Update the tokenization/splitting logic from strict comma parsing to a robust regex or fallback split that handles both commas and whitespace (e.g., `.split(/[,\s]+/)`).
+  3. Trim whitespace and filter out empty tokens while preserving backward compatibility for comma-delimited rules.
+  4. Add a dedicated test case in `test/rules-line.test.js` and execute `npm test`.
+
+* **Ready-to-Post Claim Comment:**
+```markdown
+Hi @tisankanj! I'd love to pick this up and fix the space-separated rule parsing bug. 
+
+My plan:
+1. Update rule tokenization in `src/check.js` to support both commas and whitespace delimiters via `.split(/[,\s]+/)`.
+2. Ensure clean trimming and backward compatibility for existing comma-separated ignore lists.
+3. Add a test case in `test/rules-line.test.js` verifying space-separated rule comments.
+
+Could you please assign this issue to me? Thanks!
+```
 
 ---
 
-- ### [Flamki/stellarmind #169 — Render the status-page price list from API pricing metadata](https://github.com/Flamki/stellarmind/issues/169) (⭐ 6)
-- **Profile Value:** Highlights full-stack development capability by refactoring hardcoded frontend literals to dynamically consume and render live backend API metadata (`x402.pricing`) with robust fallback handling.
-- **The Challenge:** The status page currently uses hardcoded literal prices instead of pulling pricing metadata dynamically from the backend, risking pricing drift when rates change.
-- **Technical Plan:**
-  1. Inspect `src/server.js` to verify how pricing metadata (`x402.pricing`) is exposed via status or configuration endpoints.
-  2. Update `public/assets/js/pages.js` to fetch the dynamic pricing payload on load and replace hardcoded HTML elements with a dynamic rendering loop.
-  3. Implement defensive fallback and error-handling logic for missing or malformed pricing payloads.
-  4. Test locally using manual integration checks and behavioral test cases (happy path vs. missing metadata).
-- **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi! I'd love to pick this up. I plan to update the frontend script to dynamically fetch and render the price list from `x402.pricing` metadata, while adding clean error handling for fallback states. Please assign this issue to me!
-  ```
+### 2. [`astral-loom/astral-loom-kit` — Issue #96](https://github.com/astral-loom/astral-loom-kit/issues/96) (★ 7)
+* **Profile Value:** Highlights strong backend and TypeScript engineering skills by solving real-world distributed systems challenges like clock drift and network synchronization in fintech toolkits.
+* **The Challenge:** Stellar transaction timebounds currently risk rejection from client clock drift because they rely on local system time (`Date.now()`) instead of Horizon network ledger timestamps.
+* **Technical Plan:**
+  1. Create `src/transactions/timebounds.ts` implementing `computeSafeTimebounds(server: Server, ttlSeconds = 300)`.
+  2. Query the latest Horizon ledger via `server.ledgers().order('desc').limit(1).call()`, extracting and converting `closed_at` to Unix epoch seconds.
+  3. Calculate safe timebounds (`maxTime = ledgerClosedAtEpoch + ttlSeconds`), wrapping calls with `mapStellarError()`.
+  4. Export the new helper publicly in `src/index.ts`, write comprehensive unit tests in `test/transactions/timebounds.test.ts`, and run `npm test && npm run build`.
+
+* **Ready-to-Post Claim Comment:**
+```markdown
+Hello! I would love to contribute by implementing `computeSafeTimebounds`. 
+
+My plan:
+1. Implement `computeSafeTimebounds` in `src/transactions/timebounds.ts` to query the latest Horizon ledger (`closed_at`) and calculate network-synchronized timebounds.
+2. Wrap network calls with proper error mapping (`mapStellarError`).
+3. Expose the helper in `src/index.ts` and add unit tests mocking Horizon server ledger responses.
+
+Please assign this issue to me when you have a moment. Thank you!
+```
+
+---
+
+### 3. [`vib3withsimran/AI-Context-Companion` — Issue #71](https://github.com/vib3withsimran/AI-Context-Companion/issues/71) (★ 10)
+* **Profile Value:** Demonstrates production-grade engineering maturity through a strong focus on data migration, backward compatibility, and robust test-driven development for browser extensions.
+* **The Challenge:** The extension needs robust test suites verifying that browser storage successfully recovers and gracefully migrates missing (first-time install) or outdated usage storage schemas.
+* **Technical Plan:**
+  1. Inspect usage storage initialization and schema checking logic in `src/storage/`.
+  2. Create `tests/usage-storage.test.ts` utilizing WXT storage testing mocks.
+  3. Write test cases covering Scenario A (missing storage schema returns safe defaults) and Scenario B (outdated legacy v1/v2 schema structures successfully migrate to the current version without throwing).
+  4. Run the test suite via `npm test` to verify all checks pass successfully.
+
+* **Ready-to-Post Claim Comment:**
+```markdown
+Hi @vib3withsimran! I'd love to help improve extension robustness by writing these storage schema recovery tests.
+
+My plan:
+1. Create `tests/usage-storage.test.ts` using the WXT storage mocking utilities.
+2. Add test cases for missing storage schemas (ensuring clean fallback to initial default states on first install).
+3. Add test cases for outdated v1/v2 schemas ensuring seamless automatic migration to the latest version.
+
+Could you please assign this issue to me? Thanks!
+```
