@@ -1,70 +1,56 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-18)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-19)
+
+- ### [hslee16/Archy #800 - fix(graph): persistently unreadable `.py` file handling](https://github.com/hslee16/Archy/issues/800) (12 stars)
+- **Profile Value:** Demonstrates your ability to build robust error recovery, handle complex AST static analysis edge cases, and maintain observability in developer tooling and MCP servers.
+- **The Challenge:** Unreadable Python files (e.g., permissions `000`) are currently dropped or cause silent failures during graph indexing, tricking downstream analysis and MCP tools.
+- **Technical Plan:**
+  1. Catch `PermissionError` and `OSError` at the file reader boundary in `src/archy/index.py`.
+  2. Register unreadable files as stub/faulty nodes with metadata (`readable=False`) instead of letting exceptions crash indexing.
+  3. Update graph traversal in `src/archy/graph.py` and CLI/MCP formatters to safely accommodate unreadable nodes.
+  4. Emit structured warnings via `logging` and add comprehensive regression tests in `tests/test_unreadable.py`.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi @hslee16! I would love to tackle this issue. 
+
+  My planned approach is to wrap the file reading and indexing logic in `src/archy/index.py` with a graceful `try...except (PermissionError, OSError)` block. Instead of failing silently or crashing, we can record unreadable files as distinct stub nodes with a `readable=False` flag, ensure graph traversal and MCP servers handle them safely, and emit a clear warning log. I'll also add a robust regression test suite covering permission errors. 
+
+  Could you please assign this issue to me? Thanks!
+  ```
 
 ---
 
-### 1. [`tisankanj/slop-check` — Issue #217](https://github.com/tisankanj/slop-check/issues/217) (★ 4)
-* **Profile Value:** Showcases your ability to craft clean, developer-focused code linting utilities and handle edge-case parsing logic for AI-assisted coding workflows.
-* **The Challenge:** The `slop-check-ignore` comment parser currently drops any secondary rule ID if it is separated by a space rather than a comma.
-* **Technical Plan:**
-  1. Inspect `src/check.js` to locate comment parsing and rule extraction routines (`ignoredRulesFor`).
-  2. Update the tokenization/splitting logic from strict comma parsing to a robust regex or fallback split that handles both commas and whitespace (e.g., `.split(/[,\s]+/)`).
-  3. Trim whitespace and filter out empty tokens while preserving backward compatibility for comma-delimited rules.
-  4. Add a dedicated test case in `test/rules-line.test.js` and execute `npm test`.
+- ### [rcgiri-physics/physverify #223 - Check the time grid a standalone integrator returns](https://github.com/rcgiri-physics/physverify/issues/223) (17 stars)
+- **Profile Value:** Showcases precision engineering, rigorous numerical validation skills, and the ability to write clean, mathematically sound scientific computing utilities.
+- **The Challenge:** Standalone numerical integrators return time arrays that can suffer from numerical drift, non-monotonic steps, or out-of-bounds errors, lacking a centralized validation utility.
+- **Technical Plan:**
+  1. Implement `physverify.check_time_grid(t_grid, t_start=None, t_end=None, tol=1e-12)` in a core utility module.
+  2. Add strict numerical assertions for monotonicity ($t_{i+1} > t_i$), boundary constraints, NaN/infinite values, and negative/zero time steps.
+  3. Raise descriptive, informative exceptions with exact indices when validation fails.
+  4. Expose the function in `physverify/__init__.py` and add complete unit tests covering PASS/FAIL states in `tests/test_time_grid.py`.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hello @rcgiri-physics! I'd like to work on implementing `physverify.check_time_grid`.
 
-* **Ready-to-Post Claim Comment:**
-```markdown
-Hi @tisankanj! I'd love to pick this up and fix the space-separated rule parsing bug. 
+  My plan is to create a robust validation utility that checks returned time grids for strict monotonicity, boundary adherence (`t_start`, `t_end`), invalid numerical values (NaN/Inf), and step consistency within a tolerance. I will expose it cleanly in the package root and add a comprehensive test suite in `tests/test_time_grid.py` covering all edge cases.
 
-My plan:
-1. Update rule tokenization in `src/check.js` to support both commas and whitespace delimiters via `.split(/[,\s]+/)`.
-2. Ensure clean trimming and backward compatibility for existing comma-separated ignore lists.
-3. Add a test case in `test/rules-line.test.js` verifying space-separated rule comments.
-
-Could you please assign this issue to me? Thanks!
-```
+  Would you be open to assigning this issue to me? Thank you!
+  ```
 
 ---
 
-### 2. [`astral-loom/astral-loom-kit` — Issue #96](https://github.com/astral-loom/astral-loom-kit/issues/96) (★ 7)
-* **Profile Value:** Highlights strong backend and TypeScript engineering skills by solving real-world distributed systems challenges like clock drift and network synchronization in fintech toolkits.
-* **The Challenge:** Stellar transaction timebounds currently risk rejection from client clock drift because they rely on local system time (`Date.now()`) instead of Horizon network ledger timestamps.
-* **Technical Plan:**
-  1. Create `src/transactions/timebounds.ts` implementing `computeSafeTimebounds(server: Server, ttlSeconds = 300)`.
-  2. Query the latest Horizon ledger via `server.ledgers().order('desc').limit(1).call()`, extracting and converting `closed_at` to Unix epoch seconds.
-  3. Calculate safe timebounds (`maxTime = ledgerClosedAtEpoch + ttlSeconds`), wrapping calls with `mapStellarError()`.
-  4. Export the new helper publicly in `src/index.ts`, write comprehensive unit tests in `test/transactions/timebounds.test.ts`, and run `npm test && npm run build`.
+- ### [jo-duchan/tapflow #979 - Accessibility gaps found while writing component specs](https://github.com/jo-duchan/tapflow/issues/979) (2,508 stars)
+- **Profile Value:** Highlights your attention to detail, adherence to modern web accessibility (a11y) standards, and proficiency in navigating large TypeScript/React component codebases.
+- **The Challenge:** Core UI components (Upload dialogs, select triggers, drop zones) contain accessibility gaps such as missing `htmlFor` attributes, unlabelled interactive `div` drop zones, and missing combobox ARIA roles.
+- **Technical Plan:**
+  1. Inspect and fix form label associations (`htmlFor`/`id`) across upload and dialog forms.
+  2. Enhance custom dropzone `div` elements by adding `role="button"`, `tabIndex={0}`, keyboard event handlers (`Enter`/`Space`), and proper `aria-label` attributes.
+  3. Audit select and combobox triggers for correct `aria-haspopup`, `aria-expanded`, and accessible names.
+  4. Update component specs and add automated accessibility assertions in corresponding `.spec.tsx` test files.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi @jo-duchan! I would love to help resolve these accessibility gaps in the UI components.
 
-* **Ready-to-Post Claim Comment:**
-```markdown
-Hello! I would love to contribute by implementing `computeSafeTimebounds`. 
+  My proposed approach is to systematically fix form label associations, upgrade our drag-and-drop file zones with proper ARIA roles, `tabIndex={0}`, and keyboard event listeners, and ensure all combobox/select triggers have correct accessible names. I will also update the component spec test files to verify these a11y improvements.
 
-My plan:
-1. Implement `computeSafeTimebounds` in `src/transactions/timebounds.ts` to query the latest Horizon ledger (`closed_at`) and calculate network-synchronized timebounds.
-2. Wrap network calls with proper error mapping (`mapStellarError`).
-3. Expose the helper in `src/index.ts` and add unit tests mocking Horizon server ledger responses.
-
-Please assign this issue to me when you have a moment. Thank you!
-```
-
----
-
-### 3. [`vib3withsimran/AI-Context-Companion` — Issue #71](https://github.com/vib3withsimran/AI-Context-Companion/issues/71) (★ 10)
-* **Profile Value:** Demonstrates production-grade engineering maturity through a strong focus on data migration, backward compatibility, and robust test-driven development for browser extensions.
-* **The Challenge:** The extension needs robust test suites verifying that browser storage successfully recovers and gracefully migrates missing (first-time install) or outdated usage storage schemas.
-* **Technical Plan:**
-  1. Inspect usage storage initialization and schema checking logic in `src/storage/`.
-  2. Create `tests/usage-storage.test.ts` utilizing WXT storage testing mocks.
-  3. Write test cases covering Scenario A (missing storage schema returns safe defaults) and Scenario B (outdated legacy v1/v2 schema structures successfully migrate to the current version without throwing).
-  4. Run the test suite via `npm test` to verify all checks pass successfully.
-
-* **Ready-to-Post Claim Comment:**
-```markdown
-Hi @vib3withsimran! I'd love to help improve extension robustness by writing these storage schema recovery tests.
-
-My plan:
-1. Create `tests/usage-storage.test.ts` using the WXT storage mocking utilities.
-2. Add test cases for missing storage schemas (ensuring clean fallback to initial default states on first install).
-3. Add test cases for outdated v1/v2 schemas ensuring seamless automatic migration to the latest version.
-
-Could you please assign this issue to me? Thanks!
-```
+  Could you please assign this issue to me? Thanks!
+  ```
