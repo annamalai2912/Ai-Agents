@@ -1,56 +1,59 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-19)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-20)
 
-- ### [hslee16/Archy #800 - fix(graph): persistently unreadable `.py` file handling](https://github.com/hslee16/Archy/issues/800) (12 stars)
-- **Profile Value:** Demonstrates your ability to build robust error recovery, handle complex AST static analysis edge cases, and maintain observability in developer tooling and MCP servers.
-- **The Challenge:** Unreadable Python files (e.g., permissions `000`) are currently dropped or cause silent failures during graph indexing, tricking downstream analysis and MCP tools.
+---
+
+### 1. [URL Validation Bug Fix](https://github.com/aniru-dh21/snap-validate/issues/155) — Repo Stars: ⭐️ 2
+- **Profile Value:** Contributing to a zero-dependency security and validation library proves your command over strict edge-case handling, robust parsing logic, and defensive programming against vulnerabilities like ReDoS.
+- **The Challenge:** The `hasValidHost` validation function in `src/validators/url.js` incorrectly permits hostnames with empty or consecutive labels (such as `a..b.com` or `example.com..`) because it lacks a check for zero-length tokenized host segments.
 - **Technical Plan:**
-  1. Catch `PermissionError` and `OSError` at the file reader boundary in `src/archy/index.py`.
-  2. Register unreadable files as stub/faulty nodes with metadata (`readable=False`) instead of letting exceptions crash indexing.
-  3. Update graph traversal in `src/archy/graph.py` and CLI/MCP formatters to safely accommodate unreadable nodes.
-  4. Emit structured warnings via `logging` and add comprehensive regression tests in `tests/test_unreadable.py`.
+  1. Inspect `src/validators/url.js` to locate the `hasValidHost` helper function and its hostname splitting logic.
+  2. Implement an empty-label check across the tokenized segments (ensuring no segment has a `.length` of `0`).
+  3. Ensure standard valid inputs (such as subdomains and valid TLDs) continue to pass successfully without introducing heavy regular expressions.
+  4. Add comprehensive unit test cases in `tests/validators/url.test.js` covering edge cases like consecutive dots (`..`) and leading/trailing dots.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @hslee16! I would love to tackle this issue. 
+  Hi maintainers! I’d love to tackle this URL validation bug. 
 
-  My planned approach is to wrap the file reading and indexing logic in `src/archy/index.py` with a graceful `try...except (PermissionError, OSError)` block. Instead of failing silently or crashing, we can record unreadable files as distinct stub nodes with a `readable=False` flag, ensure graph traversal and MCP servers handle them safely, and emit a clear warning log. I'll also add a robust regression test suite covering permission errors. 
+  My planned approach is to inspect `src/validators/url.js`, update `hasValidHost` to check for empty or zero-length host labels resulting from dot-splitting, and add targeted test cases in `tests/validators/url.test.js` to prevent regressions for patterns like `a..b.com` and `example.com..`. 
 
-  Could you please assign this issue to me? Thanks!
+  Could you please assign this issue to me?
   ```
 
 ---
 
-- ### [rcgiri-physics/physverify #223 - Check the time grid a standalone integrator returns](https://github.com/rcgiri-physics/physverify/issues/223) (17 stars)
-- **Profile Value:** Showcases precision engineering, rigorous numerical validation skills, and the ability to write clean, mathematically sound scientific computing utilities.
-- **The Challenge:** Standalone numerical integrators return time arrays that can suffer from numerical drift, non-monotonic steps, or out-of-bounds errors, lacking a centralized validation utility.
+### 2. [C++ Algorithm & Library Checker Verification](https://github.com/Dash10107/dsa-cheatsheet/issues/292) — Repo Stars: ⭐️ 40
+- **Profile Value:** Implementing production-grade C++20 algorithm verifications against official competitive programming judges (Library Checker) showcases elite systems-level correctness, algorithmic rigor, and optimization discipline for your backend or algorithms portfolio.
+- **The Challenge:** We need to verify our 2D Convex Hull template (Andrew's Monotone Chain) by creating an automated test harness that maps precisely to the official *Library Checker* judge problem (`static_convex_hull`), ensuring proper handling of collinear points, duplicates, and minimal sets.
 - **Technical Plan:**
-  1. Implement `physverify.check_time_grid(t_grid, t_start=None, t_end=None, tol=1e-12)` in a core utility module.
-  2. Add strict numerical assertions for monotonicity ($t_{i+1} > t_i$), boundary constraints, NaN/infinite values, and negative/zero time steps.
-  3. Raise descriptive, informative exceptions with exact indices when validation fails.
-  4. Expose the function in `physverify/__init__.py` and add complete unit tests covering PASS/FAIL states in `tests/test_time_grid.py`.
+  1. Locate the 2D Convex Hull C++20 template source file under the geometry module directory.
+  2. Create a dedicated test runner file (e.g., `cpp/tests/static_convex_hull_test.cpp`) structured to consume the official Library Checker `static_convex_hull` input/output format.
+  3. Wire up standard input/output parsing to execute the algorithm template and format the resulting hull vertices canonically.
+  4. Integrate the test harness with local sample test cases (`.in` / `.ans`) and verify correctness using diff utilities.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hello @rcgiri-physics! I'd like to work on implementing `physverify.check_time_grid`.
+  Hello! I would like to contribute by implementing the verification test for the 2D Convex Hull against Library Checker (`static_convex_hull`).
 
-  My plan is to create a robust validation utility that checks returned time grids for strict monotonicity, boundary adherence (`t_start`, `t_end`), invalid numerical values (NaN/Inf), and step consistency within a tolerance. I will expose it cleanly in the package root and add a comprehensive test suite in `tests/test_time_grid.py` covering all edge cases.
+  My plan is to create a test harness in `cpp/tests/` matching the official Yosupo Judge spec, validate our C++20 Convex Hull template against sample I/O data, and ensure all edge cases like collinearity and duplicate points are correctly handled. 
 
-  Would you be open to assigning this issue to me? Thank you!
+  Please assign this issue to me when you have a moment!
   ```
 
 ---
 
-- ### [jo-duchan/tapflow #979 - Accessibility gaps found while writing component specs](https://github.com/jo-duchan/tapflow/issues/979) (2,508 stars)
-- **Profile Value:** Highlights your attention to detail, adherence to modern web accessibility (a11y) standards, and proficiency in navigating large TypeScript/React component codebases.
-- **The Challenge:** Core UI components (Upload dialogs, select triggers, drop zones) contain accessibility gaps such as missing `htmlFor` attributes, unlabelled interactive `div` drop zones, and missing combobox ARIA roles.
+### 3. [Soroban State Explorer Feature Enhancement](https://github.com/Vynix-Labs/Soroban-state-lens/issues/905) — Repo Stars: ⭐️ 2
+- **Profile Value:** Building features for Web3 developer tooling and state visualizers highlights your proficiency with modern React/TypeScript frontends, clean UI/UX state management, and decentralized application ecosystems.
+- **The Challenge:** Users tracking smart contract variables need an in-memory watchlist search filter to quickly locate saved pins by typing either their user-friendly label or raw ledger key case-insensitively.
 - **Technical Plan:**
-  1. Inspect and fix form label associations (`htmlFor`/`id`) across upload and dialog forms.
-  2. Enhance custom dropzone `div` elements by adding `role="button"`, `tabIndex={0}`, keyboard event handlers (`Enter`/`Space`), and proper `aria-label` attributes.
-  3. Audit select and combobox triggers for correct `aria-haspopup`, `aria-expanded`, and accessible names.
-  4. Update component specs and add automated accessibility assertions in corresponding `.spec.tsx` test files.
+  1. Open `src/components/watchlist.tsx` to review the existing saved pins list state and rendering logic.
+  2. Introduce local React state for the search input query.
+  3. Implement case-insensitive filtering on the pins array so items match if the query is a substring of either `pin.label` OR `pin.key`.
+  4. Add a clean search input UI component with responsive styling and handle empty search results gracefully.
+  5. Add component unit tests using React Testing Library to verify filtering behavior.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @jo-duchan! I would love to help resolve these accessibility gaps in the UI components.
+  Hi team! I'd love to implement the search filter feature for saved pins.
 
-  My proposed approach is to systematically fix form label associations, upgrade our drag-and-drop file zones with proper ARIA roles, `tabIndex={0}`, and keyboard event listeners, and ensure all combobox/select triggers have correct accessible names. I will also update the component spec test files to verify these a11y improvements.
+  My proposed approach is to add a search input state in `src/components/watchlist.tsx`, apply a case-insensitive substring filter across both pin labels and raw keys, update the UI with an appropriate empty state, and add corresponding tests. 
 
-  Could you please assign this issue to me? Thanks!
+  Could you please assign this issue to me?
   ```
