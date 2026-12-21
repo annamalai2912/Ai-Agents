@@ -1,59 +1,56 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-20)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-21)
 
----
-
-### 1. [URL Validation Bug Fix](https://github.com/aniru-dh21/snap-validate/issues/155) — Repo Stars: ⭐️ 2
-- **Profile Value:** Contributing to a zero-dependency security and validation library proves your command over strict edge-case handling, robust parsing logic, and defensive programming against vulnerabilities like ReDoS.
-- **The Challenge:** The `hasValidHost` validation function in `src/validators/url.js` incorrectly permits hostnames with empty or consecutive labels (such as `a..b.com` or `example.com..`) because it lacks a check for zero-length tokenized host segments.
+- ### [esploro-group/regllm #8: The eCFR adapter silently drops tables (`GPOTABLE`)](https://github.com/esploro-group/regllm/issues/8) (★ 0)
+- **Profile Value:** Contributing parsers and data cleaning logic to a domain-specific AI tool bridging complex government regulations and LLM fine-tuning pipelines demonstrates solid backend data engineering and text-processing skills.
+- **The Challenge:** The eCFR XML parser currently strips or ignores table elements (`<GPOTABLE>` and `<table>`), causing critical regulatory data to be silently dropped before reaching downstream models.
 - **Technical Plan:**
-  1. Inspect `src/validators/url.js` to locate the `hasValidHost` helper function and its hostname splitting logic.
-  2. Implement an empty-label check across the tokenized segments (ensuring no segment has a `.length` of `0`).
-  3. Ensure standard valid inputs (such as subdomains and valid TLDs) continue to pass successfully without introducing heavy regular expressions.
-  4. Add comprehensive unit test cases in `tests/validators/url.test.js` covering edge cases like consecutive dots (`..`) and leading/trailing dots.
+  1. Inspect raw eCFR XML fixtures to understand table structure (`<GPOTABLE>`, `<tgroup>`, `<row>`, `<entry>`).
+  2. Implement a dedicated table formatting helper function in `regllm/sources/ecfr.py` to convert tables into clean Markdown/text layouts.
+  3. Update the main recursive XML traversal loop to delegate table elements to the new formatter instead of skipping them.
+  4. Create an XML test fixture with a sample table and write a pytest unit test to verify retention.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi maintainers! I’d love to tackle this URL validation bug. 
+  Hi maintainers! I'd love to tackle this issue. 
 
-  My planned approach is to inspect `src/validators/url.js`, update `hasValidHost` to check for empty or zero-length host labels resulting from dot-splitting, and add targeted test cases in `tests/validators/url.test.js` to prevent regressions for patterns like `a..b.com` and `example.com..`. 
+  My plan is to implement a robust table formatting helper in `regllm/sources/ecfr.py` that parses `<GPOTABLE>` and generic table tags into clean Markdown/text representation, updating the element traversal loop so table content is no longer dropped. I will also add a corresponding XML test fixture and unit test to ensure parser correctness. 
 
-  Could you please assign this issue to me?
+  Please assign this issue to me when you have a moment. Thanks!
   ```
 
 ---
 
-### 2. [C++ Algorithm & Library Checker Verification](https://github.com/Dash10107/dsa-cheatsheet/issues/292) — Repo Stars: ⭐️ 40
-- **Profile Value:** Implementing production-grade C++20 algorithm verifications against official competitive programming judges (Library Checker) showcases elite systems-level correctness, algorithmic rigor, and optimization discipline for your backend or algorithms portfolio.
-- **The Challenge:** We need to verify our 2D Convex Hull template (Andrew's Monotone Chain) by creating an automated test harness that maps precisely to the official *Library Checker* judge problem (`static_convex_hull`), ensuring proper handling of collinear points, duplicates, and minimal sets.
+- ### [ahmedabbas52233-a11y/Secure-Cave #3: Remove modulo bias from the password and passphrase generators](https://github.com/ahmedabbas52233-a11y/Secure-Cave/issues/3) (★ 3)
+- **Profile Value:** Contributing security-critical bug fixes to a zero-knowledge, encrypted password manager highlights a strong understanding of cryptographic hygiene, secure coding standards, and algorithmic precision.
+- **The Challenge:** Using the modulo operator directly on values drawn from a CSPRNG (`crypto.getRandomValues() % pool.length`) introduces modulo bias, giving lower indices a marginally higher probability of selection.
 - **Technical Plan:**
-  1. Locate the 2D Convex Hull C++20 template source file under the geometry module directory.
-  2. Create a dedicated test runner file (e.g., `cpp/tests/static_convex_hull_test.cpp`) structured to consume the official Library Checker `static_convex_hull` input/output format.
-  3. Wire up standard input/output parsing to execute the algorithm template and format the resulting hull vertices canonically.
-  4. Integrate the test harness with local sample test cases (`.in` / `.ans`) and verify correctness using diff utilities.
+  1. Locate all random character and passphrase word selection logic across the codebase.
+  2. Implement a secure rejection sampling helper function (`getSecureRandomIndex(max)`) utilizing `crypto.getRandomValues()` with a calculated upper limit.
+  3. Replace biased modulo operations in password and passphrase generation loops with calls to the new helper.
+  4. Write a Jest unit test verifying statistical uniformity across large iterations.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hello! I would like to contribute by implementing the verification test for the 2D Convex Hull against Library Checker (`static_convex_hull`).
+  Hello! I would like to resolve this issue by removing modulo bias from the generators.
 
-  My plan is to create a test harness in `cpp/tests/` matching the official Yosupo Judge spec, validate our C++20 Convex Hull template against sample I/O data, and ensure all edge cases like collinearity and duplicate points are correctly handled. 
+  I plan to implement a secure rejection sampling helper using `crypto.getRandomValues()` and a calculated upper limit, replacing all direct modulo operations in the password/passphrase generation loops. I will also add a Jest test suite checking statistical distribution uniformity to prevent regressions.
 
-  Please assign this issue to me when you have a moment!
+  Could you please assign this issue to me? Thank you!
   ```
 
 ---
 
-### 3. [Soroban State Explorer Feature Enhancement](https://github.com/Vynix-Labs/Soroban-state-lens/issues/905) — Repo Stars: ⭐️ 2
-- **Profile Value:** Building features for Web3 developer tooling and state visualizers highlights your proficiency with modern React/TypeScript frontends, clean UI/UX state management, and decentralized application ecosystems.
-- **The Challenge:** Users tracking smart contract variables need an in-memory watchlist search filter to quickly locate saved pins by typing either their user-friendly label or raw ledger key case-insensitively.
+- ### [SnigdhaMandal/SettleX #403: Expandable cards, tabs and menus do not tell screen readers their state](https://github.com/SnigdhaMandal/SettleX/issues/403) (★ 0)
+- **Profile Value:** Enhancing accessibility (a11y) standards in a full-stack Web3 application proves professional UI discipline, attention to detail, and thorough compliance with WAI-ARIA guidelines.
+- **The Challenge:** Interactive components (expandable cards, tabs, and menus) lack essential WAI-ARIA attributes (`aria-expanded`, `aria-selected`, `aria-controls`), preventing screen readers from announcing their states accurately.
 - **Technical Plan:**
-  1. Open `src/components/watchlist.tsx` to review the existing saved pins list state and rendering logic.
-  2. Introduce local React state for the search input query.
-  3. Implement case-insensitive filtering on the pins array so items match if the query is a substring of either `pin.label` OR `pin.key`.
-  4. Add a clean search input UI component with responsive styling and handle empty search results gracefully.
-  5. Add component unit tests using React Testing Library to verify filtering behavior.
+  1. Identify target UI components (cards, tabs, and menus) managing open/closed or active states.
+  2. Inject appropriate WAI-ARIA attributes (`aria-expanded`, `aria-controls`, `role="tab"`, `role="tabpanel"`, etc.) bound to component state.
+  3. Ensure robust keyboard navigation and event handling (e.g., proper ARIA state toggles).
+  4. Write component tests using React Testing Library to assert state and ARIA attribute changes.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi team! I'd love to implement the search filter feature for saved pins.
+  Hi @SnigdhaMandal, I'd like to pick up this task and improve accessibility across the UI components.
 
-  My proposed approach is to add a search input state in `src/components/watchlist.tsx`, apply a case-insensitive substring filter across both pin labels and raw keys, update the UI with an appropriate empty state, and add corresponding tests. 
+  I plan to update our expandable cards, tabs, and menus to properly manage WAI-ARIA attributes (`aria-expanded`, `aria-selected`, `aria-controls`, and correct roles) based on component state, and add corresponding testing assertions to prevent regressions.
 
-  Could you please assign this issue to me?
+  Please assign this issue to me when you're ready. Thanks!
   ```
