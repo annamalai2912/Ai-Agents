@@ -1,72 +1,45 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-23)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-24)
 
----
-
-### 1. Add a test file for the `stripe-webhook-unverified` check
-* **Repo & Issue:** [`erdellll/preflight` #198](https://github.com/erdellll/preflight/issues/198) ⭐ 4 stars
-* **Profile Value:** Demonstrates strong attention to detail in security engineering and unit testing, proving you know how to validate and prevent regressions in pre-launch web security checks.
-* **The Challenge:** The codebase includes a security rule to catch unverified Stripe webhooks in Node.js applications, but lacks its corresponding test suite file (`tests/rules/stripe-webhook-unverified.test.js`).
-* **Technical Plan:**
-  1. Inspect `src/rules/stripe-webhook-unverified.js` to understand the exact AST patterns and heuristics the rule flags.
-  2. Review existing rule tests in `tests/rules/` to follow the project's testing framework conventions.
-  3. Draft failing (vulnerable) test cases containing Express routes that parse request bodies without raw body middleware or signature checks.
-  4. Draft passing (secure) test cases containing proper `stripe.webhooks.constructEvent` validation flows.
-  5. Create `tests/rules/stripe-webhook-unverified.test.js` and run the local test runner to verify everything passes.
-* **Ready-to-Post Claim Comment:**
+- ### [Feature]: Flag when the agent runs a script it wrote earlier in the session (#824)](https://github.com/Siddhant-K-code/agent-trace/issues/824) (⭐ 308)
+- **Profile Value:** Demonstrates deep alignment with cutting-edge AI security, auditability, and behavioral monitoring for coding agents.
+- **The Challenge:** AI coding agents frequently write helper or cleanup scripts to disk and execute them later in the session without correlation, creating a significant audit and security blind spot.
+- **Technical Plan:**
+  1. Inspect session tracker and security rule analyzers in `agent_trace/core/tracker.py` and `agent_trace/analyzers/`.
+  2. Maintain a session-scoped registry (`written_files: Set[str]`) tracking paths created or modified via edit tools or shell redirects.
+  3. Parse shell execution tool calls (`bash x.sh`, `python x.py`, etc.) to check if the target script matches an entry in `written_files`.
+  4. Emit a security finding object of type `executed_own_script` upon a match.
+  5. Add a comprehensive regression test in `tests/test_security_rules.py` using pytest.
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @erdellll! I'd love to pick up this issue and add the missing test file for the `stripe-webhook-unverified` rule. 
-
-  My plan is to review the rule logic in `src/rules/stripe-webhook-unverified.js`, model the test cases after your existing rule tests in `tests/rules/`, and cover both negative fixtures (unverified `req.body` usage) and positive fixtures (`stripe.webhooks.constructEvent` implementations). 
-
-  Could you please assign this issue to me? Thanks!
+  Hi maintainers! I'd love to tackle this issue. I've reviewed the codebase and plan to extend session state tracking to register agent-created files and correlate them with subsequent shell execution tool calls, raising an `executed_own_script` finding. I will also include a robust regression test. Please assign this to me!
   ```
 
 ---
 
-### 2. Scanner: unlimited uploads in Python (Extend rule DUR009)
-* **Repo & Issue:** [`Chouchoula/kit-vibe-agentique` #4](https://github.com/Chouchoula/kit-vibe-agentique/issues/4) ⭐ 0 stars
-* **Profile Value:** Showcases advanced language comprehension and secure coding awareness by writing custom static analysis detection rules for popular Python web frameworks.
-* **The Challenge:** Rule `DUR009` currently flags unconstrained file uploads in Node.js, but needs to be extended to detect Flask apps missing `MAX_CONTENT_LENGTH` and FastAPI endpoints using `UploadFile` without size checks.
-* **Technical Plan:**
-  1. Locate the definition of rule `DUR009` within the scanner package structure.
-  2. Implement detection logic for Flask to identify initializations lacking `app.config['MAX_CONTENT_LENGTH']`.
-  3. Implement detection logic for FastAPI to flag route handlers accepting `UploadFile` or raw bytes without explicit size validation limits.
-  4. Add corresponding "bad" and "good" Python test fixtures for both Flask and FastAPI.
-  5. Run the scanner against the new test fixtures to verify accurate rule triggering and zero false positives.
-* **Ready-to-Post Claim Comment:**
+- ### [Bug]: WebUI drops local Markdown images when the model adds a sandbox: prefix (#7575)](https://github.com/HKUDS/nanobot/issues/7575) (⭐ 50,963)
+- **Profile Value:** Directly contributes to a massive open-source agent infrastructure repository (~51k stars), showcasing your ability to handle data normalization and WebUI rendering edge cases.
+- **The Challenge:** Models prefix absolute file paths inside Markdown image tags with `sandbox:` (e.g., `![image](sandbox:/workspace/images/plot.png)`), causing the WebUI gateway to fail when attempting to serve signed `/api/media/` URLs.
+- **Technical Plan:**
+  1. Inspect `nanobot/webui/transcript.py` (specifically lines 138-152) where Markdown image parsing and content sanitization occur.
+  2. Update the regex/string replacement logic to detect and strip the `sandbox:` scheme prefix from local Markdown image paths while preserving standard external URLs.
+  3. Ensure the stripped path maps correctly to the container/workspace volume directory expected by the media router endpoint.
+  4. Add a regression test in `tests/webui/test_transcript.py` and verify using `pytest`.
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @Chouchoula! I would like to tackle this issue and extend rule `DUR009` to support Python web frameworks.
-
-  My proposed approach:
-  1. Locate the `DUR009` rule module and review existing pattern-matching patterns.
-  2. Implement checks for Flask (`MAX_CONTENT_LENGTH` configuration check) and FastAPI (`UploadFile` body size validation check).
-  3. Add robust positive and negative test fixtures for both frameworks.
-  4. Run the local test suite to ensure clean detection.
-
-  Please assign this to me when you have a moment. Thanks!
+  Hello! This looks like a great bug to resolve. I've pinpointed the Markdown parsing logic in `nanobot/webui/transcript.py` and would like to implement a fix to strip the `sandbox:` prefix from local image links so they correctly resolve against the media route. Could you please assign this issue to me?
   ```
 
 ---
 
-### 3. Erase/recover for nRF52, nRF53 and nRF91, not only nRF54L
-* **Repo & Issue:** [`jizzzzz/swd-flasher` #3](https://github.com/jizzzzz/swd-flasher/issues/3) ⭐ 1 star
-* **Profile Value:** Highlights low-level systems programming competence, microcontrollers hardware flashing via GPIO, and embedded register-level tooling experience.
-* **The Challenge:** The `swd-flasher` tool currently handles chip erase and recovery sequences exclusively for the Nordic nRF54L series, lacking support for the register maps and AP configurations of nRF52, nRF53, and nRF91 series.
-* **Technical Plan:**
-  1. Research and map out differences in CTRL-AP base addresses and command codes across nRF52, nRF53, and nRF91 families.
-  2. Refactor the chip flasher class/module to support family-agnostic or parameterized target selection (`--family`).
-  3. Implement family-specific OpenOCD command sequences and register write logic for the new chips.
-  4. Update the `--dry-run` CLI mode to correctly print out the generated OpenOCD scripts for each chip family.
-  5. Add corresponding validation test cases inside `test_swd_flasher.py`.
-* **Ready-to-Post Claim Comment:**
+- ### [BUG]: Delete rule doesn't remove all occurrences of a response header with same name (#402)](https://github.com/FirefoxBar/HeaderEditor/issues/402) (⭐ 1,353)
+- **Profile Value:** Highlights your proficiency with browser extension architectures (WebExtensions) and complex network request/response header manipulation logic.
+- **The Challenge:** When an HTTP response contains multiple headers sharing the same name (such as duplicate `Set-Cookie` lines), a "Delete" rule currently drops only the first occurrence due to fragile iteration or single-match filtering.
+- **Technical Plan:**
+  1. Locate the header rule evaluation and modification logic under `src/background/` or the request interception modules.
+  2. Replace single-match removal strategies with a robust case-insensitive filter over the response header array: `headers = headers.filter(h => h.name.toLowerCase() !== targetHeaderName.toLowerCase())`.
+  3. Verify that untouched headers remain unaffected and runtime errors are avoided for missing headers.
+  4. Add a dedicated unit test in the test suite covering duplicate headers and verify using `npm test`.
+- **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @jizzzzz! I'm interested in implementing chip erase and recovery support for the nRF52, nRF53, and nRF91 series.
-
-  My planned approach:
-  1. Structure a family parameter in the CLI (`--family`) to handle distinct Nordic CTRL-AP register maps and AP indices.
-  2. Implement the specific OpenOCD command sequences for nRF52, nRF53, and nRF91.
-  3. Extend `--dry-run` support to output and verify the correct script commands for each family.
-  4. Add unit test coverage in `test_swd_flasher.py`.
-
-  I'd love it if you could assign this issue to me. Thank you!
+  Hi maintainers! I'd like to work on this bug. I plan to update the header modification engine to use robust array filtering rather than single-match removal, ensuring all duplicate response headers matching the target name are correctly cleaned up. I'll also add a unit test for this case. Please assign this to me!
   ```
