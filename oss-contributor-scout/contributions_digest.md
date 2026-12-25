@@ -1,45 +1,57 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-24)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-25)
 
-- ### [Feature]: Flag when the agent runs a script it wrote earlier in the session (#824)](https://github.com/Siddhant-K-code/agent-trace/issues/824) (⭐ 308)
-- **Profile Value:** Demonstrates deep alignment with cutting-edge AI security, auditability, and behavioral monitoring for coding agents.
-- **The Challenge:** AI coding agents frequently write helper or cleanup scripts to disk and execute them later in the session without correlation, creating a significant audit and security blind spot.
+- ### [pytest JUnit reports have no file attribute, so no maintenance cost is booked](https://github.com/surkuar/testledger/issues/65) &bull; ⭐ 5
+- **Profile Value:** Demonstrates advanced backend and tooling competence by fixing data-parsing and repository ingestion logic that directly impacts technical debt calculations.
+- **The Challenge:** JUnit XML test report parser fails to extract the `file` attribute from `<testcase>` nodes, preventing maintenance costs from being properly booked against git history.
 - **Technical Plan:**
-  1. Inspect session tracker and security rule analyzers in `agent_trace/core/tracker.py` and `agent_trace/analyzers/`.
-  2. Maintain a session-scoped registry (`written_files: Set[str]`) tracking paths created or modified via edit tools or shell redirects.
-  3. Parse shell execution tool calls (`bash x.sh`, `python x.py`, etc.) to check if the target script matches an entry in `written_files`.
-  4. Emit a security finding object of type `executed_own_script` upon a match.
-  5. Add a comprehensive regression test in `tests/test_security_rules.py` using pytest.
+  1. Inspect the reference file-extraction pattern in `src/testledger/ingest/nunit.py`.
+  2. Update `src/testledger/ingest/junit.py` to extract `file` or `filepath` attributes from `<testcase>` XML elements.
+  3. Implement fallback handling to default safely to `None` if attributes are missing.
+  4. Add unit test fixtures and verification tests in `tests/ingest/test_junit.py`.
+  5. Update documentation and `CHANGELOG.md`.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi maintainers! I'd love to tackle this issue. I've reviewed the codebase and plan to extend session state tracking to register agent-created files and correlate them with subsequent shell execution tool calls, raising an `executed_own_script` finding. I will also include a robust regression test. Please assign this to me!
+  Hi maintainers! I'd love to tackle this issue. 
+
+  My planned approach is to inspect the NUnit parser pattern in `src/testledger/ingest/nunit.py` and implement equivalent attribute extraction (`file`/`filepath`) inside `src/testledger/ingest/junit.py`. I will also add safe fallbacks for missing attributes, create a test fixture with sample JUnit XML containing file attributes, and verify via pytest.
+
+  Could you please assign this issue to me? Thanks!
   ```
 
 ---
 
-- ### [Bug]: WebUI drops local Markdown images when the model adds a sandbox: prefix (#7575)](https://github.com/HKUDS/nanobot/issues/7575) (⭐ 50,963)
-- **Profile Value:** Directly contributes to a massive open-source agent infrastructure repository (~51k stars), showcasing your ability to handle data normalization and WebUI rendering edge cases.
-- **The Challenge:** Models prefix absolute file paths inside Markdown image tags with `sandbox:` (e.g., `![image](sandbox:/workspace/images/plot.png)`), causing the WebUI gateway to fail when attempting to serve signed `/api/media/` URLs.
+- ### [False alarm: curl-pipe-shell reports a download that no shell gets](https://github.com/draarivpatel-ui/sentinel-lint/issues/129) &bull; ⭐ 4
+- **Profile Value:** Showcases solid understanding of Abstract Syntax Trees (ASTs), regex parsing, and security tooling by eliminating false positives in a static analysis linter.
+- **The Challenge:** The `container/curl-pipe-shell` static analysis rule flags entire multi-command `RUN` lines globally instead of scoping checks to individual command pipelines, causing false positives when `wget` or `curl` pipes into verifying utilities like `gpg` prior to a separate shell execution.
 - **Technical Plan:**
-  1. Inspect `nanobot/webui/transcript.py` (specifically lines 138-152) where Markdown image parsing and content sanitization occur.
-  2. Update the regex/string replacement logic to detect and strip the `sandbox:` scheme prefix from local Markdown image paths while preserving standard external URLs.
-  3. Ensure the stripped path maps correctly to the container/workspace volume directory expected by the media router endpoint.
-  4. Add a regression test in `tests/webui/test_transcript.py` and verify using `pytest`.
+  1. Locate the `curl-pipe-shell` rule implementation inside the rules directory.
+  2. Refine the parsing logic to split `RUN` instructions into individual pipeline segments (by `&&`, `;`, or newlines) rather than running global keyword matching.
+  3. Ensure pipe-to-shell patterns (`| sh`, `| bash`) are only flagged when the download tool and shell interpreter belong to the same active pipeline chain.
+  4. Add positive and negative test cases (including the user's specific Dockerfile example) and run the test suite.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hello! This looks like a great bug to resolve. I've pinpointed the Markdown parsing logic in `nanobot/webui/transcript.py` and would like to implement a fix to strip the `sandbox:` prefix from local image links so they correctly resolve against the media route. Could you please assign this issue to me?
+  Hello! I would like to resolve this false-positive issue.
+
+  My plan is to update the `curl-pipe-shell` rule logic to split multi-command `RUN` instructions into individual pipeline segments (handling `&&`, `;`, and newlines correctly). This will ensure we only flag downloads that pipe directly into a shell interpreter within the exact same pipeline chain, preventing false alarms when piping into tools like `gpg`. I'll add test cases to lock in the behavior.
+
+  Please assign this issue to me when you have a moment!
   ```
 
 ---
 
-- ### [BUG]: Delete rule doesn't remove all occurrences of a response header with same name (#402)](https://github.com/FirefoxBar/HeaderEditor/issues/402) (⭐ 1,353)
-- **Profile Value:** Highlights your proficiency with browser extension architectures (WebExtensions) and complex network request/response header manipulation logic.
-- **The Challenge:** When an HTTP response contains multiple headers sharing the same name (such as duplicate `Set-Cookie` lines), a "Delete" rule currently drops only the first occurrence due to fragile iteration or single-match filtering.
+- ### [Enforce 1–50 mint limit in prices() before making a failing POST request](https://github.com/blixtrade/memecoin-price/issues/4) &bull; ⭐ 0
+- **Profile Value:** Highlights clean test-driven development (TDD) habits and defensive programming practices in a lightweight API integration package.
+- **The Challenge:** The `prices()` function attempts an HTTP POST request even when invalid mint arrays or arrays exceeding the 50-mint batch limit are passed, causing unnecessary network overhead.
 - **Technical Plan:**
-  1. Locate the header rule evaluation and modification logic under `src/background/` or the request interception modules.
-  2. Replace single-match removal strategies with a robust case-insensitive filter over the response header array: `headers = headers.filter(h => h.name.toLowerCase() !== targetHeaderName.toLowerCase())`.
-  3. Verify that untouched headers remain unaffected and runtime errors are avoided for missing headers.
-  4. Add a dedicated unit test in the test suite covering duplicate headers and verify using `npm test`.
+  1. Inspect `MemecoinApiError` in `src/errors.js` to ensure proper parameter support for status codes and messages.
+  2. Implement an immediate input validation check at the start of `prices()` (`!Array.isArray(mints) || mints.length === 0 || mints.length > 50`).
+  3. Throw a `MemecoinApiError(400, 'bad_mints')` synchronously before any `fetch()` calls are initiated.
+  4. Write offline unit tests using mocks/spies to verify validation throws correctly and that `fetch` is never invoked on failure.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi maintainers! I'd like to work on this bug. I plan to update the header modification engine to use robust array filtering rather than single-match removal, ensuring all duplicate response headers matching the target name are correctly cleaned up. I'll also add a unit test for this case. Please assign this to me!
+  Hi maintainers, I'd like to pick up this task.
+
+  I plan to add a synchronous input validation guard at the top of the `prices()` function to verify that the `mints` argument is a valid array containing between 1 and 50 items. If invalid, it will throw a `MemecoinApiError(400, 'bad_mints')` prior to making any `fetch()` network requests. I will also add unit tests to verify behavior and ensure `fetch` isn't called on failure.
+
+  Could you please assign this issue to me? Thank you!
   ```
