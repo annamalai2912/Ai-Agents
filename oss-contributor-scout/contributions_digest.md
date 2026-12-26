@@ -1,57 +1,76 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-25)
-
-- ### [pytest JUnit reports have no file attribute, so no maintenance cost is booked](https://github.com/surkuar/testledger/issues/65) &bull; ⭐ 5
-- **Profile Value:** Demonstrates advanced backend and tooling competence by fixing data-parsing and repository ingestion logic that directly impacts technical debt calculations.
-- **The Challenge:** JUnit XML test report parser fails to extract the `file` attribute from `<testcase>` nodes, preventing maintenance costs from being properly booked against git history.
-- **Technical Plan:**
-  1. Inspect the reference file-extraction pattern in `src/testledger/ingest/nunit.py`.
-  2. Update `src/testledger/ingest/junit.py` to extract `file` or `filepath` attributes from `<testcase>` XML elements.
-  3. Implement fallback handling to default safely to `None` if attributes are missing.
-  4. Add unit test fixtures and verification tests in `tests/ingest/test_junit.py`.
-  5. Update documentation and `CHANGELOG.md`.
-- **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers! I'd love to tackle this issue. 
-
-  My planned approach is to inspect the NUnit parser pattern in `src/testledger/ingest/nunit.py` and implement equivalent attribute extraction (`file`/`filepath`) inside `src/testledger/ingest/junit.py`. I will also add safe fallbacks for missing attributes, create a test fixture with sample JUnit XML containing file attributes, and verify via pytest.
-
-  Could you please assign this issue to me? Thanks!
-  ```
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-26)
 
 ---
 
-- ### [False alarm: curl-pipe-shell reports a download that no shell gets](https://github.com/draarivpatel-ui/sentinel-lint/issues/129) &bull; ⭐ 4
-- **Profile Value:** Showcases solid understanding of Abstract Syntax Trees (ASTs), regex parsing, and security tooling by eliminating false positives in a static analysis linter.
-- **The Challenge:** The `container/curl-pipe-shell` static analysis rule flags entire multi-command `RUN` lines globally instead of scoping checks to individual command pipelines, causing false positives when `wget` or `curl` pipes into verifying utilities like `gpg` prior to a separate shell execution.
+### Issue 1: `RakTikoo/tonight` — Add a `--horizon-deg` option for sites with an obstructed horizon
+* **URL:** [https://github.com/RakTikoo/tonight/issues/3](https://github.com/RakTikoo/tonight/issues/3)
+* **Repo Stars:** 0
+
+- **Profile Value:** Demonstrating the ability to extend core domain logic and CLI validation in a Python astronomical tool showcases clean architectural design and robust error handling.
+- **The Challenge:** The utility currently assumes a standard flat horizon ($0^\circ$). Sites with natural or architectural obstructions need a custom minimum altitude threshold configurable via a new `--horizon-deg` CLI flag, complete with input range validation ($-90^\circ$ to $+90^\circ$, exiting with code 2 on invalid entries), test updates, and documentation changes.
 - **Technical Plan:**
-  1. Locate the `curl-pipe-shell` rule implementation inside the rules directory.
-  2. Refine the parsing logic to split `RUN` instructions into individual pipeline segments (by `&&`, `;`, or newlines) rather than running global keyword matching.
-  3. Ensure pipe-to-shell patterns (`| sh`, `| bash`) are only flagged when the download tool and shell interpreter belong to the same active pipeline chain.
-  4. Add positive and negative test cases (including the user's specific Dockerfile example) and run the test suite.
+  1. Update `tonight/cli.py` to parse `--horizon-deg` as a float and validate range bounds, exiting with code 2 on failure.
+  2. Modify `tonight/core.py` calculation signatures to accept and apply the custom `horizon_deg` constraint.
+  3. Update `README.md` and any agent skill configuration files with documentation for the new flag.
+  4. Implement unit tests in `tests/` covering input validation and target filtering.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hello! I would like to resolve this false-positive issue.
+```markdown
+Hi @RakTikoo! I'd love to tackle this issue. 
 
-  My plan is to update the `curl-pipe-shell` rule logic to split multi-command `RUN` instructions into individual pipeline segments (handling `&&`, `;`, and newlines correctly). This will ensure we only flag downloads that pipe directly into a shell interpreter within the exact same pipeline chain, preventing false alarms when piping into tools like `gpg`. I'll add test cases to lock in the behavior.
+My plan is to:
+1. Add the `--horizon-deg` argument in `tonight/cli.py` with validation ensuring values fall within `[-90.0, 90.0]`, exiting with code `2` on invalid input.
+2. Update the target filtering logic in `tonight/core.py` to accept and enforce the custom horizon altitude threshold.
+3. Update `README.md` and tests to cover the new option.
 
-  Please assign this issue to me when you have a moment!
-  ```
+Could you please assign this issue to me?
+```
 
 ---
 
-- ### [Enforce 1–50 mint limit in prices() before making a failing POST request](https://github.com/blixtrade/memecoin-price/issues/4) &bull; ⭐ 0
-- **Profile Value:** Highlights clean test-driven development (TDD) habits and defensive programming practices in a lightweight API integration package.
-- **The Challenge:** The `prices()` function attempts an HTTP POST request even when invalid mint arrays or arrays exceeding the 50-mint batch limit are passed, causing unnecessary network overhead.
+### Issue 2: `Raj-Purohith-Arjun/askback` — A reset or protocol error is reported as 'unreachable'
+* **URL:** [https://github.com/Raj-Purohith-Arjun/askback/issues/15](https://github.com/Raj-Purohith-Arjun/askback/issues/15)
+* **Repo Stars:** 1
+
+- **Profile Value:** Fixing network-level error categorization in a conversational agent testing framework highlights professional backend engineering and rigorous debugging skills.
+- **The Challenge:** Connection resets and protocol errors are currently lumped into a generic `'unreachable'` connection failure, obscuring the root cause during flaky agent test runs. We need to distinguish true network unreachability from socket resets or protocol breaks.
 - **Technical Plan:**
-  1. Inspect `MemecoinApiError` in `src/errors.js` to ensure proper parameter support for status codes and messages.
-  2. Implement an immediate input validation check at the start of `prices()` (`!Array.isArray(mints) || mints.length === 0 || mints.length > 50`).
-  3. Throw a `MemecoinApiError(400, 'bad_mints')` synchronously before any `fetch()` calls are initiated.
-  4. Write offline unit tests using mocks/spies to verify validation throws correctly and that `fetch` is never invoked on failure.
+  1. Inspect network transport and exception-handling modules where HTTP/socket exceptions are caught.
+  2. Differentiate connection refusals/DNS failures from connection resets (`ECONNRESET`) and mid-stream stream drops.
+  3. Map reset/protocol errors to a distinct status or error hint without breaking downstream consumers or `scripts/verdict_moves.py`.
+  4. Add a mock server test case simulating mid-reply socket closures to verify the correct status reporting.
 - **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers, I'd like to pick up this task.
+```markdown
+Hi @Raj-Purohith-Arjun! I am interested in fixing this error classification issue.
 
-  I plan to add a synchronous input validation guard at the top of the `prices()` function to verify that the `mints` argument is a valid array containing between 1 and 50 items. If invalid, it will throw a `MemecoinApiError(400, 'bad_mints')` prior to making any `fetch()` network requests. I will also add unit tests to verify behavior and ensure `fetch` isn't called on failure.
+My proposed approach:
+1. Locate where network and connection exceptions are handled in the transport layer.
+2. Refine the exception parsing to separate true unreachability (e.g., connection refused, DNS failure) from socket resets and protocol breaks (`ECONNRESET`, broken pipes).
+3. Update error hints/verdicts accordingly and add a mock server regression test to verify correct status reporting.
 
-  Could you please assign this issue to me? Thank you!
-  ```
+Please assign this issue to me when you have a moment!
+```
+
+---
+
+### Issue 3: `version-fox/vfox-golang` — `vfox link --detect golang` runs shell code found in directory names
+* **URL:** [https://github.com/version-fox/vfox-golang/issues/31](https://github.com/version-fox/vfox-golang/issues/31)
+* **Repo Stars:** 6
+
+- **Profile Value:** Patching a security vulnerability (command injection) in an ecosystem plugin demonstrates sharp security awareness and safe handling of untrusted inputs.
+- **The Challenge:** The detection hook (`hooks/detect.lua`) interpolates directory paths into commands executed via `io.popen` wrapped in double quotes, allowing command injection via malicious directory names containing shell metacharacters.
+- **Technical Plan:**
+  1. Audit `hooks/detect.lua` for all occurrences of `io.popen` or shell command string formatting involving paths.
+  2. Refactor directory traversal to use native Lua I/O or safe file-system iteration APIs instead of passing raw path strings into shell commands.
+  3. Implement strict path sanitization if string handling is necessary.
+  4. Add a test case with shell substitution canaries to verify the hook safely handles untrusted directory names.
+- **Ready-to-Post Claim Comment:**
+```markdown
+Hi @version-fox/maintainers! I'd like to help resolve this command injection vulnerability.
+
+My planned fix:
+1. Audit `hooks/detect.lua` to identify unsafe shell interpolation via `io.popen`.
+2. Refactor the detection logic to rely on native Lua file-system traversal APIs rather than passing raw directory paths into shell commands.
+3. Add a test case verifying that directories containing shell metacharacters are safely handled without executing embedded commands.
+
+Could you please assign this issue to me?
+```
