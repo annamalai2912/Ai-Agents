@@ -1,76 +1,55 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-26)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-27)
 
 ---
 
-### Issue 1: `RakTikoo/tonight` — Add a `--horizon-deg` option for sites with an obstructed horizon
-* **URL:** [https://github.com/RakTikoo/tonight/issues/3](https://github.com/RakTikoo/tonight/issues/3)
-* **Repo Stars:** 0
+### ### [pigontech/inkvoice #139: The invoice list forgets its page and filters](https://github.com/pigontech/inkvoice/issues/139) (164 stars)
 
-- **Profile Value:** Demonstrating the ability to extend core domain logic and CLI validation in a Python astronomical tool showcases clean architectural design and robust error handling.
-- **The Challenge:** The utility currently assumes a standard flat horizon ($0^\circ$). Sites with natural or architectural obstructions need a custom minimum altitude threshold configurable via a new `--horizon-deg` CLI flag, complete with input range validation ($-90^\circ$ to $+90^\circ$, exiting with code 2 on invalid entries), test updates, and documentation changes.
-- **Technical Plan:**
-  1. Update `tonight/cli.py` to parse `--horizon-deg` as a float and validate range bounds, exiting with code 2 on failure.
-  2. Modify `tonight/core.py` calculation signatures to accept and apply the custom `horizon_deg` constraint.
-  3. Update `README.md` and any agent skill configuration files with documentation for the new flag.
-  4. Implement unit tests in `tests/` covering input validation and target filtering.
-- **Ready-to-Post Claim Comment:**
-```markdown
-Hi @RakTikoo! I'd love to tackle this issue. 
+* **Profile Value:** Contributing to a production-grade full-stack business application demonstrates competence in handling complex frontend state management, query parameter synchronization, and routing.
+* **The Challenge:** When users navigate away from the Invoice list page and return, the list resets its pagination index, sorting state, and search/filter parameters because it fails to synchronize with URL search parameters like adjacent modules (`Products.tsx` and `Quotes.tsx`) do.
+* **Technical Plan:**
+  1. Inspect reference implementations in `Products.tsx` and `Quotes.tsx` to understand how they use `lib/list-address.ts`.
+  2. Audit `lib/list-address.ts` to ensure all invoice filter keys (`status`, `customerId`, `page`, `limit`, `search`) are supported.
+  3. Refactor `Invoices.tsx` to replace volatile local `useState` with the URL state-sync hook.
+  4. Add comprehensive unit tests in `lib/list-address.test.ts`.
+* **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi maintainers! I'd love to help tackle this issue. I've reviewed how `Products.tsx` and `Quotes.tsx` synchronize state using `lib/list-address.ts`, and I plan to apply the same robust URL query parameter persistence pattern to `Invoices.tsx` along with unit tests. 
 
-My plan is to:
-1. Add the `--horizon-deg` argument in `tonight/cli.py` with validation ensuring values fall within `[-90.0, 90.0]`, exiting with code `2` on invalid input.
-2. Update the target filtering logic in `tonight/core.py` to accept and enforce the custom horizon altitude threshold.
-3. Update `README.md` and tests to cover the new option.
-
-Could you please assign this issue to me?
-```
+  Could you please assign this issue to me? Thanks!
+  ```
 
 ---
 
-### Issue 2: `Raj-Purohith-Arjun/askback` — A reset or protocol error is reported as 'unreachable'
-* **URL:** [https://github.com/Raj-Purohith-Arjun/askback/issues/15](https://github.com/Raj-Purohith-Arjun/askback/issues/15)
-* **Repo Stars:** 1
+### ### [nazarli-shabnam/clevis #2311: feat(api): the digest reports score movement since the last digest, not only since the previous scan](https://github.com/nazarli-shabnam/clevis/issues/2311) (144 stars)
 
-- **Profile Value:** Fixing network-level error categorization in a conversational agent testing framework highlights professional backend engineering and rigorous debugging skills.
-- **The Challenge:** Connection resets and protocol errors are currently lumped into a generic `'unreachable'` connection failure, obscuring the root cause during flaky agent test runs. We need to distinguish true network unreachability from socket resets or protocol breaks.
-- **Technical Plan:**
-  1. Inspect network transport and exception-handling modules where HTTP/socket exceptions are caught.
-  2. Differentiate connection refusals/DNS failures from connection resets (`ECONNRESET`) and mid-stream stream drops.
-  3. Map reset/protocol errors to a distinct status or error hint without breaking downstream consumers or `scripts/verdict_moves.py`.
-  4. Add a mock server test case simulating mid-reply socket closures to verify the correct status reporting.
-- **Ready-to-Post Claim Comment:**
-```markdown
-Hi @Raj-Purohith-Arjun! I am interested in fixing this error classification issue.
+* **Profile Value:** Working on backend analytics and reporting logic involves solid algorithmic thinking around time-series or periodic snapshot data within a robust FastAPI and PostgreSQL architecture.
+* **The Challenge:** Digest reports currently calculate score movements by comparing the latest scan against the immediately preceding scan rather than anchoring the baseline to the timestamp of the last generated digest report.
+* **Technical Plan:**
+  1. Locate the digest generation and score calculation functions in `api/services/digest.py`.
+  2. Update the baseline scan query to retrieve the newest comparable scan timestamped at or before the previous digest creation time (with a fallback for the initial digest).
+  3. Adjust the delta arithmetic to accurately compute net score movement over the entire cadence interval.
+  4. Add a test scenario in `api/tests/test_digest.py` and verify using `pytest`.
+* **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hello! I'd like to pick up this issue. I plan to update the digest service query logic in `api/services/digest.py` to anchor score delta comparisons against the timestamp of the last digest report rather than just the previous scan, accompanied by a new unit test in `api/tests/test_digest.py`.
 
-My proposed approach:
-1. Locate where network and connection exceptions are handled in the transport layer.
-2. Refine the exception parsing to separate true unreachability (e.g., connection refused, DNS failure) from socket resets and protocol breaks (`ECONNRESET`, broken pipes).
-3. Update error hints/verdicts accordingly and add a mock server regression test to verify correct status reporting.
-
-Please assign this issue to me when you have a moment!
-```
+  Please assign this to me when you have a moment. Thank you!
+  ```
 
 ---
 
-### Issue 3: `version-fox/vfox-golang` — `vfox link --detect golang` runs shell code found in directory names
-* **URL:** [https://github.com/version-fox/vfox-golang/issues/31](https://github.com/version-fox/vfox-golang/issues/31)
-* **Repo Stars:** 6
+### ### [sahil0x01/prefill #63: Drive: Duplicate scans can report no matches when files could not be checked](https://github.com/sahil0x01/prefill/issues/63) (6 stars)
 
-- **Profile Value:** Patching a security vulnerability (command injection) in an ecosystem plugin demonstrates sharp security awareness and safe handling of untrusted inputs.
-- **The Challenge:** The detection hook (`hooks/detect.lua`) interpolates directory paths into commands executed via `io.popen` wrapped in double quotes, allowing command injection via malicious directory names containing shell metacharacters.
-- **Technical Plan:**
-  1. Audit `hooks/detect.lua` for all occurrences of `io.popen` or shell command string formatting involving paths.
-  2. Refactor directory traversal to use native Lua I/O or safe file-system iteration APIs instead of passing raw path strings into shell commands.
-  3. Implement strict path sanitization if string handling is necessary.
-  4. Add a test case with shell substitution canaries to verify the hook safely handles untrusted directory names.
-- **Ready-to-Post Claim Comment:**
-```markdown
-Hi @version-fox/maintainers! I'd like to help resolve this command injection vulnerability.
+* **Profile Value:** Fixing edge cases where file read/digest failures silently swallow candidate matches teaches valuable lessons about error propagation, resilient async loops, and robust UI feedback loops.
+* **The Challenge:** During a duplicate file scan, encountering unreadable files or read errors can cause the scanning routine to abort or falsely report "no matches found," masking both the partial failure and successful duplicate groups.
+* **Technical Plan:**
+  1. Examine the file hashing and traversal loop in the drive scanner service.
+  2. Wrap per-file operations in `try/catch` blocks to capture uncheckable files into a dedicated error/warning collection instead of throwing/failing the entire pipeline.
+  3. Update scanner state management to track verified duplicate groups alongside uncheckable files.
+  4. Enhance `Suite.tsx` to display partial scan warnings and maintain valid duplicate rendering.
+* **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi there! I am interested in fixing this issue. I will isolate per-file read/hash failures within the scanner routine so that partial errors populate a warning state rather than masking valid duplicate groups or throwing false "no matches" results, and update the UI accordingly.
 
-My planned fix:
-1. Audit `hooks/detect.lua` to identify unsafe shell interpolation via `io.popen`.
-2. Refactor the detection logic to rely on native Lua file-system traversal APIs rather than passing raw directory paths into shell commands.
-3. Add a test case verifying that directories containing shell metacharacters are safely handled without executing embedded commands.
-
-Could you please assign this issue to me?
-```
+  Could you please assign this to me? Thanks!
+  ```
