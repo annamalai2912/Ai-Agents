@@ -1,50 +1,44 @@
-# 🎯 Remote Tech Opportunity Radar (2026-12-21)
+# 🎯 Remote Tech Opportunity Radar (2026-12-28)
 
-### [Doximity](https://weworkremotely.com/remote-jobs/doximity-senior-software-engineer-data-platform?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Senior Software Engineer, Data Platform
-- **Match Score:** 88%
-- **Key Overlap:** 
-  - Extensive background in building robust backend data infrastructure and scalable data pipelines.
-  - Proven track record of collaborating closely with machine learning and data engineering teams.
-  - Experience designing secure access controls and data isolation foundations.
-- **Missing / Growth Skills:** Familiarity with Doximity's proprietary internal data stack tooling and specific healthcare compliance protocols.
-- **Tailored 3-Sentence Pitch:** I saw Doximity is scaling its data platform foundations to support over 85% of U.S. clinicians with safe, isolated data delivery. In my recent backend work, I architected secure, high-throughput data pipelines that streamlined access control for cross-functional ML and analytics teams. I’d love to bring this infrastructure-first mindset to help your data services team scale clinical AI workflows.
-
----
-
-### [Smartsheet](https://weworkremotely.com/remote-jobs/smartsheet-sr-software-engineer-i-remote-eligible?utm_source=rss&utm_medium=feed&utm_campaign=remote-front-end-programming-jobs) Sr. Software Engineer I (Remote Eligible)
-- **Match Score:** 82%
-- **Key Overlap:** 
-  - Expertise in building scalable, enterprise-grade web applications for massive user bases.
-  - Direct alignment with Smartsheet's core initiative of uniting human teams with autonomous AI agents.
-  - Strong polyglot background capable of bridging backend workflow logic and frontend interfaces.
-- **Missing / Growth Skills:** Deep specialization in complex frontend-heavy UI state management frameworks.
-- **Tailored 3-Sentence Pitch:** Smartsheet’s mission to seamlessly blend collaborative work management with intelligent AI agents is an exciting engineering challenge. I’ve previously built full-stack distributed systems that automate manual tasks and orchestrate multi-agent workflows at scale. I'd welcome the chance to help your Portfolio Management pillar build resilient enterprise applications for over 10,000+ employee organizations.
-
----
-
-### [Oddball](https://weworkremotely.com/remote-jobs/oddball-data-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Data Engineer
+### [BeyondTrust] Sr Software Development Engineer ([View Job Posting](https://weworkremotely.com/remote-jobs/beyondtrust-sr-software-development-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs))
 - **Match Score:** 92%
 - **Key Overlap:** 
-  - Core proficiency in Python and advanced SQL for production-grade data pipelines.
-  - Hands-on cloud environment and AWS data services architecture experience.
-  - Background in building automated data quality checks, mapping, and reconciliation frameworks.
-- **Missing / Growth Skills:** Direct domain experience with legacy Medicare claims data formats and federal compliance frameworks.
-- **Tailored 3-Sentence Pitch:** Building resilient data pipelines to modernize legacy CMS infrastructure at Oddball is a mission-driven challenge I am eager to tackle. I recently designed fault-tolerant Python and cloud data pipelines complete with automated data quality checks and schema migrations. I am confident I can step in quickly to ensure secure, high-accuracy data flows between your legacy and modern platforms.
+  - Direct experience building AI/LLM agent frameworks aligning with NHI governance and agent remediation modules.
+  - Production-grade advanced Python expertise matching Python workers executing microservices and protobuf contracts.
+- **Missing / Growth Skills:** Production Temporal workflow orchestration and specialized Non-Human Identity (NHI) security compliance models.
+- **Tailored 3-Sentence Pitch:** I saw BeyondTrust is scaling NHI governance modules for AI agents and non-human identities using Python and durable workflows. In my recent work, I've built resilient distributed systems and agent frameworks that handle complex state management under high-throughput conditions. I’d love to show you how I can help accelerate your backend roadmap for secure, automated agent remediation.
 
 ---
 
-### [Celonis](https://weworkremotely.com/remote-jobs/celonis-applied-ai-value-consultant?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs) Applied AI Value Consultant
+### [Upstart] Senior Backend Software Engineer, Personal Loans ([View Job Posting](https://weworkremotely.com/remote-jobs/upstart-senior-backend-software-engineer-personal-loans?utm_source=rss&utm_medium=feed&utm_campaign=remote-back-end-programming-jobs))
 - **Match Score:** 85%
 - **Key Overlap:** 
-  - Deep expertise in AI, autonomous systems, and transforming enterprise data into actionable intelligence.
-  - Strong technical foundation in backend engineering and process data pipelines to support digital twins.
-  - Ability to translate complex technical architectures into tangible business value.
-- **Missing / Growth Skills:** Formal enterprise consulting methodology and specific Celonis Context Model tools.
-- **Tailored 3-Sentence Pitch:** Celonis is fundamentally changing how enterprises operationalize AI by giving models the process context they need to succeed. My technical background spans building autonomous AI systems and high-capacity data pipelines that turn operational blind spots into clarity. I would love to leverage my engineering expertise to help your clients maximize ROI through industrialized Enterprise AI.
+  - High-throughput backend engineering and data-intensive pipeline scaling.
+  - Experience designing robust data architectures that handle complex, multi-signal predictive models.
+- **Missing / Growth Skills:** Domain-specific fintech/lending compliance workflows and deep transactional database tuning at Upstart's specific scale.
+- **Tailored 3-Sentence Pitch:** Upstart’s requirement for high-throughput, data-intensive backend systems processing millions of ML signals sits right at the intersection of my core architecture stack. I specialize in building fault-tolerant data pipelines and low-latency microservices designed to scale under heavy computational loads. Let’s connect to discuss how I can help optimize and scale your personal loans backend infrastructure.
+
+---
+
+### [BeyondTrust] Staff Site Reliability Engineer ([View Job Posting](https://weworkremotely.com/remote-jobs/beyondtrust-staff-site-reliability-engineer?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs))
+- **Match Score:** 78%
+- **Key Overlap:** 
+  - Polyglot systems engineering with deep Docker, Kubernetes, and CI/CD pipeline automation.
+  - Alignment with an "AI-first operating model" for modern infrastructure management.
+- **Missing / Growth Skills:** Staff-level enterprise change management and large-scale zero-trust security environment tooling.
+- **Tailored 3-Sentence Pitch:** BeyondTrust's push toward an AI-first operating model for high-availability infrastructure caught my eye as a systems engineer who builds automation-heavy tooling. I bring extensive experience architecting resilient containerized environments and streamlining complex deployment pipelines. I'd welcome the chance to discuss how my high-agency approach to SRE can help harden your zero-trust infrastructure.
+
+---
+
+### [Upstart] Senior Applied Scientist ([View Job Posting](https://weworkremotely.com/remote-jobs/upstart-senior-applied-scientist?utm_source=rss&utm_medium=feed&utm_campaign=remote-full-stack-programming-jobs))
+- **Match Score:** 88%
+- **Key Overlap:** 
+  - Advanced Python development and productionizing complex machine learning architectures.
+  - Bridging raw data pipelines with automated, real-world decision-making systems.
+- **Missing / Growth Skills:** Specialized econometric/actuarial credit underwriting models and internal Upstart research tooling frameworks.
+- **Tailored 3-Sentence Pitch:** Upstart’s applied science track of turning thousands of disparate signals into automated underwriting decisions matches my background in productionizing ML systems. I specialize in bridging the gap between exploratory data science and high-performance backend execution. I'd love to chat about how my pipeline optimization work can help scale your automated risk-assessment engines.
 
 ---
 
 ### 💡 Portfolio Recommendation
-To make yourself completely irresistible for these roles, build a **"Multi-Agent Workflow & Data Governance Pipeline"** demo project. 
-
-Specifically, create a Python-based backend that ingests simulated enterprise/healthcare data via a secure AWS pipeline, processes it through data quality checks, and exposes it to a lightweight local LLM/AI agent orchestrator that automates a business workflow (like generating compliance summaries or syncing project states). Include clean access-control isolation layers and publish it with a clear architecture diagram in the README. This single project directly proves your mastery over Python pipelines, cloud infrastructure, enterprise security, and modern AI agent orchestration—hitting the exact sweet spot for Doximity, Smartsheet, Oddball, and Celonis simultaneously.
+To instantly stand out for these roles, build and publish a **Durable AI Agent Orchestration Microservice**: a lightweight Python/Go backend that uses a state orchestrator (like Temporal or Redis-backed state machines) to manage a cluster of autonomous LLM agents handling multi-step tasks (e.g., automated code security audits or IAM policy remediation). Package it with a clean protobuf/gRPC contract, Dockerized deployment scripts, and a basic Grafana/Prometheus telemetry dashboard to prove you can simultaneously handle advanced AI frameworks, resilient distributed workflows, and rigorous infrastructure observability.
