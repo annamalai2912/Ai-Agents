@@ -1,55 +1,77 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-27)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-28)
 
 ---
 
-### ### [pigontech/inkvoice #139: The invoice list forgets its page and filters](https://github.com/pigontech/inkvoice/issues/139) (164 stars)
+### 1. [TheVicky1/Pact_OS#950 — [Data] Add Generic Bi-Directional Key-Value BiMap Utility](https://github.com/TheVicky1/Pact_OS/issues/950) *(61 stars)*
 
-* **Profile Value:** Contributing to a production-grade full-stack business application demonstrates competence in handling complex frontend state management, query parameter synchronization, and routing.
-* **The Challenge:** When users navigate away from the Invoice list page and return, the list resets its pagination index, sorting state, and search/filter parameters because it fails to synchronize with URL search parameters like adjacent modules (`Products.tsx` and `Quotes.tsx`) do.
-* **Technical Plan:**
-  1. Inspect reference implementations in `Products.tsx` and `Quotes.tsx` to understand how they use `lib/list-address.ts`.
-  2. Audit `lib/list-address.ts` to ensure all invoice filter keys (`status`, `customerId`, `page`, `limit`, `search`) are supported.
-  3. Refactor `Invoices.tsx` to replace volatile local `useState` with the URL state-sync hook.
-  4. Add comprehensive unit tests in `lib/list-address.test.ts`.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi maintainers! I'd love to help tackle this issue. I've reviewed how `Products.tsx` and `Quotes.tsx` synchronize state using `lib/list-address.ts`, and I plan to apply the same robust URL query parameter persistence pattern to `Invoices.tsx` along with unit tests. 
+- **Profile Value:** Showcases advanced data structure design, strict invariant enforcement, and zero-dependency TypeScript expertise directly on your public profile.
+- **The Challenge:** Implement a generic `BiMap<K, V>` utility class that maintains two internal maps (`forward` and `inverse`) to guarantee $O(1)$ lookups in both directions while strictly enforcing a 1-to-1 bijection invariant.
+- **Technical Plan:**
+  1. Create `src/datastructures/bimap.ts` exporting the generic class `BiMap<K, V>`.
+  2. Instantiate private internal maps: `forward = new Map<K, V>()` and `inverse = new Map<V, K>()`.
+  3. Implement mutation methods (`set`, `delete`, `clear`) with strict bi-directional invariant checks and cleanup.
+  4. Implement $O(1)$ query and lookup methods (`get`, `getKey`, `hasKey`, `hasValue`, `size`).
+  5. Implement collection iterators (`keys`, `values`, `entries`, `Symbol.iterator`) for native loop compatibility.
+  6. Add a comprehensive unit test suite in `tests/bimap.test.ts`.
 
-  Could you please assign this issue to me? Thanks!
-  ```
+```markdown
+Hi maintainers! I'd love to tackle this issue and contribute the generic Bi-Directional `BiMap` utility to Pact_OS.
 
----
+My planned approach:
+1. Implement a zero-dependency `BiMap<K, V>` class in `src/datastructures/bimap.ts` utilizing dual internal maps (`forward` and `inverse`) to guarantee $O(1)$ lookups in both directions.
+2. Ensure strict 1-to-1 bijection invariant enforcement inside mutation methods (`set`, `delete`, `clear`).
+3. Support native iteration protocols (`Symbol.iterator`, `entries`, `keys`, `values`).
+4. Add robust unit test coverage in `tests/bimap.test.ts` covering CRUD operations, invariants, and edge cases.
 
-### ### [nazarli-shabnam/clevis #2311: feat(api): the digest reports score movement since the last digest, not only since the previous scan](https://github.com/nazarli-shabnam/clevis/issues/2311) (144 stars)
-
-* **Profile Value:** Working on backend analytics and reporting logic involves solid algorithmic thinking around time-series or periodic snapshot data within a robust FastAPI and PostgreSQL architecture.
-* **The Challenge:** Digest reports currently calculate score movements by comparing the latest scan against the immediately preceding scan rather than anchoring the baseline to the timestamp of the last generated digest report.
-* **Technical Plan:**
-  1. Locate the digest generation and score calculation functions in `api/services/digest.py`.
-  2. Update the baseline scan query to retrieve the newest comparable scan timestamped at or before the previous digest creation time (with a fallback for the initial digest).
-  3. Adjust the delta arithmetic to accurately compute net score movement over the entire cadence interval.
-  4. Add a test scenario in `api/tests/test_digest.py` and verify using `pytest`.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hello! I'd like to pick up this issue. I plan to update the digest service query logic in `api/services/digest.py` to anchor score delta comparisons against the timestamp of the last digest report rather than just the previous scan, accompanied by a new unit test in `api/tests/test_digest.py`.
-
-  Please assign this to me when you have a moment. Thank you!
-  ```
+Please assign this issue to me so I can open a pull request!
+```
 
 ---
 
-### ### [sahil0x01/prefill #63: Drive: Duplicate scans can report no matches when files could not be checked](https://github.com/sahil0x01/prefill/issues/63) (6 stars)
+### 2. [TheVicky1/Pact_OS#949 — [Text] Add Deterministic Markdown Table Generator & Column Aligner](https://github.com/TheVicky1/Pact_OS/issues/949) *(61 stars)*
 
-* **Profile Value:** Fixing edge cases where file read/digest failures silently swallow candidate matches teaches valuable lessons about error propagation, resilient async loops, and robust UI feedback loops.
-* **The Challenge:** During a duplicate file scan, encountering unreadable files or read errors can cause the scanning routine to abort or falsely report "no matches found," masking both the partial failure and successful duplicate groups.
-* **Technical Plan:**
-  1. Examine the file hashing and traversal loop in the drive scanner service.
-  2. Wrap per-file operations in `try/catch` blocks to capture uncheckable files into a dedicated error/warning collection instead of throwing/failing the entire pipeline.
-  3. Update scanner state management to track verified duplicate groups alongside uncheckable files.
-  4. Enhance `Suite.tsx` to display partial scan warnings and maintain valid duplicate rendering.
-* **Ready-to-Post Claim Comment:**
-  ```markdown
-  Hi there! I am interested in fixing this issue. I will isolate per-file read/hash failures within the scanner routine so that partial errors populate a warning state rather than masking valid duplicate groups or throwing false "no matches" results, and update the UI accordingly.
+- **Profile Value:** Demonstrates bulletproof text processing, rigorous edge-case sanitization, and robust error handling in a clean, production-grade utility module.
+- **The Challenge:** Build a pure, zero-dependency Markdown table formatting utility that handles column alignment (`left`, `center`, `right`), escapes special characters like pipes (`\|`), computes accurate column padding, and throws precise `TypeError` and `RangeError` exceptions on invalid inputs.
+- **Technical Plan:**
+  1. Define configuration interfaces and alignment types (`'left' | 'center' | 'right'`) in a new utility module.
+  2. Implement input validation checks throwing explicit `TypeError` and `RangeError` for malformed rows or mismatched column lengths.
+  3. Implement cell sanitization logic (stringifying cells and escaping unescaped pipe characters `\|`).
+  4. Compute maximum column widths and construct the header, delimiter, and data rows with proper alignment padding.
+  5. Add a comprehensive unit test suite in `tests/markdown-table.test.ts`.
 
-  Could you please assign this to me? Thanks!
-  ```
+```markdown
+Hi maintainers! I'd love to implement the deterministic Markdown table generator and column aligner for Pact_OS.
+
+My planned approach:
+1. Create a pure, zero-dependency text utility that accepts headers, rows, and alignment configurations.
+2. Add rigorous input validation throwing precise `TypeError` and `RangeError` exceptions for mismatched lengths or invalid types.
+3. Implement robust pipe-escaping (`\|`), column width calculation, and alignment padding (`left`, `center`, `right`).
+4. Add a complete test suite in `tests/markdown-table.test.ts` verifying all formatting edge cases.
+
+Please assign this issue to me so I can get started!
+```
+
+---
+
+### 3. [tensorpass/aiconnect#322 — WebMCP 1: register a ToolSource's tools through document.modelContext](https://github.com/tensorpass/aiconnect/issues/322) *(1,230 stars)*
+
+- **Profile Value:** Highlights cutting-edge AI tooling infrastructure development, advanced TypeScript proficiency, and hands-on integration with emerging browser APIs on a popular open-source SDK.
+- **The Challenge:** Build client-side integration logic to register a `ToolSource`'s tools dynamically via browser model context APIs (`document.modelContext` or `navigator.modelContext`), complete with schema formatting, execution handler wrapping, unregistration cleanups, and graceful environment fallbacks.
+- **Technical Plan:**
+  1. Define ambient TypeScript typings for WebMCP browser extensions (`document.modelContext` / `navigator.modelContext`).
+  2. Implement an environment detection helper ensuring safe execution in both browser and server-side environments.
+  3. Create tool source registration logic that transforms tool definitions into required JSON schemas and registers execution handlers.
+  4. Implement unregistration and cleanup handlers to prevent stale tool definitions or memory leaks.
+  5. Add a robust test suite with environment mocking in `tests/webmcp.test.ts`.
+
+```markdown
+Hi maintainers! I would love to contribute to the WebMCP epic by implementing tool registration through `document.modelContext`.
+
+My planned approach:
+1. Define ambient TypeScript typings for browser model context APIs (`document.modelContext` / `navigator.modelContext`).
+2. Implement robust environment detection and safe graceful degradation for non-browser runtimes.
+3. Build the `ToolSource` registration utility to map schemas, wrap execution handlers, and manage cleanup/unregistration.
+4. Add comprehensive unit tests with global object mocking in `tests/webmcp.test.ts`.
+
+Please assign this issue to me so I can open a pull request!
+```
