@@ -1,77 +1,44 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-28)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-29)
+
+- ### [Nested block comments in Swift and Dart end too early](https://github.com/tisankanj/slop-check/issues/618) (`tisankanj/slop-check` • 8 ⭐)
+- **Profile Value:** Demonstrates strong low-level text processing and language mechanics skills by fixing AST-like comment-parsing bugs in a modern AI code linter.
+- **The Challenge:** Languages like Swift and Dart support nested block comments, but current regex/flat scanners treat the first closing token (`*/`) as the end of the entire block, causing syntax errors.
+- **Technical Plan:**
+  1. Inspect `src/comments.js` and verify `.swift` and `.dart` are in `NESTED_COMMENT_EXTENSIONS`.
+  2. Refactor the flat comment-stripping parser into a stateful token scanner tracking a depth counter (`depth++` on `/*`, `depth--` on `*/`).
+  3. Ensure comment tokens inside string literals or line comments are ignored by the state machine.
+  4. Add multi-level nested comment test cases and run the test suite to verify correct parsing.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi @tisankanj, I'd love to tackle this issue. I plan to refactor the comment parsing logic in `src/comments.js` to use a stateful depth-tracking scanner for Swift and Dart so nested block comments (`/* ... /* ... */ ... */`) terminate correctly. I'll also add robust unit tests to prevent regressions. Could you please assign this to me?
+  ```
 
 ---
 
-### 1. [TheVicky1/Pact_OS#950 — [Data] Add Generic Bi-Directional Key-Value BiMap Utility](https://github.com/TheVicky1/Pact_OS/issues/950) *(61 stars)*
-
-- **Profile Value:** Showcases advanced data structure design, strict invariant enforcement, and zero-dependency TypeScript expertise directly on your public profile.
-- **The Challenge:** Implement a generic `BiMap<K, V>` utility class that maintains two internal maps (`forward` and `inverse`) to guarantee $O(1)$ lookups in both directions while strictly enforcing a 1-to-1 bijection invariant.
+- ### [ACP adapter only creates a checkout session; add the rest of the session lifecycle](https://github.com/HarshDubey23/SELLABLE/issues/142) (`HarshDubey23/SELLABLE` • 10 ⭐)
+- **Profile Value:** Showcases elite backend engineering expertise in building production-grade API adapters and maintaining complex stateful protocol lifecycles.
+- **The Challenge:** The Agentic Commerce Protocol (ACP) adapter only handles session creation, missing the update, complete, and cancel actions required for real-world agentic transactions.
 - **Technical Plan:**
-  1. Create `src/datastructures/bimap.ts` exporting the generic class `BiMap<K, V>`.
-  2. Instantiate private internal maps: `forward = new Map<K, V>()` and `inverse = new Map<V, K>()`.
-  3. Implement mutation methods (`set`, `delete`, `clear`) with strict bi-directional invariant checks and cleanup.
-  4. Implement $O(1)$ query and lookup methods (`get`, `getKey`, `hasKey`, `hasValue`, `size`).
-  5. Implement collection iterators (`keys`, `values`, `entries`, `Symbol.iterator`) for native loop compatibility.
-  6. Add a comprehensive unit test suite in `tests/bimap.test.ts`.
-
-```markdown
-Hi maintainers! I'd love to tackle this issue and contribute the generic Bi-Directional `BiMap` utility to Pact_OS.
-
-My planned approach:
-1. Implement a zero-dependency `BiMap<K, V>` class in `src/datastructures/bimap.ts` utilizing dual internal maps (`forward` and `inverse`) to guarantee $O(1)$ lookups in both directions.
-2. Ensure strict 1-to-1 bijection invariant enforcement inside mutation methods (`set`, `delete`, `clear`).
-3. Support native iteration protocols (`Symbol.iterator`, `entries`, `keys`, `values`).
-4. Add robust unit test coverage in `tests/bimap.test.ts` covering CRUD operations, invariants, and edge cases.
-
-Please assign this issue to me so I can open a pull request!
-```
+  1. Inspect the ACP adapter module and session schema definitions in `src/adapters/acp/` and route files.
+  2. Implement request/response schemas and adapter methods for `updateSession`, `completeSession`, and `cancelSession`.
+  3. Expose these capabilities via corresponding API endpoints with proper authentication, validation, and state transition guards.
+  4. Write integration and unit tests covering the full session lifecycle sequence and error handling.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hello @HarshDubey23, I would like to pick this up. I plan to extend the ACP adapter and routing layer to support the remaining session lifecycle actions (Update, Complete, Cancel) with proper state validation and comprehensive integration tests. Please assign this issue to me when you have a moment!
+  ```
 
 ---
 
-### 2. [TheVicky1/Pact_OS#949 — [Text] Add Deterministic Markdown Table Generator & Column Aligner](https://github.com/TheVicky1/Pact_OS/issues/949) *(61 stars)*
-
-- **Profile Value:** Demonstrates bulletproof text processing, rigorous edge-case sanitization, and robust error handling in a clean, production-grade utility module.
-- **The Challenge:** Build a pure, zero-dependency Markdown table formatting utility that handles column alignment (`left`, `center`, `right`), escapes special characters like pipes (`\|`), computes accurate column padding, and throws precise `TypeError` and `RangeError` exceptions on invalid inputs.
+- ### [Show 999,500 stars as "1m", not "1000k"](https://github.com/Renanuya/buymeatokens-oss/issues/464) (`Renanuya/buymeatokens-oss` • 17 ⭐)
+- **Profile Value:** Highlights your attention to detail in UI formatting logic and clean full-stack TypeScript utility development for developer-focused platforms.
+- **The Challenge:** Large number formatting for repository stats incorrectly rolls over numbers starting at 999,500 to `"1000k"` instead of cleanly displaying `"1m"`.
 - **Technical Plan:**
-  1. Define configuration interfaces and alignment types (`'left' | 'center' | 'right'`) in a new utility module.
-  2. Implement input validation checks throwing explicit `TypeError` and `RangeError` for malformed rows or mismatched column lengths.
-  3. Implement cell sanitization logic (stringifying cells and escaping unescaped pipe characters `\|`).
-  4. Compute maximum column widths and construct the header, delimiter, and data rows with proper alignment padding.
-  5. Add a comprehensive unit test suite in `tests/markdown-table.test.ts`.
-
-```markdown
-Hi maintainers! I'd love to implement the deterministic Markdown table generator and column aligner for Pact_OS.
-
-My planned approach:
-1. Create a pure, zero-dependency text utility that accepts headers, rows, and alignment configurations.
-2. Add rigorous input validation throwing precise `TypeError` and `RangeError` exceptions for mismatched lengths or invalid types.
-3. Implement robust pipe-escaping (`\|`), column width calculation, and alignment padding (`left`, `center`, `right`).
-4. Add a complete test suite in `tests/markdown-table.test.ts` verifying all formatting edge cases.
-
-Please assign this issue to me so I can get started!
-```
-
----
-
-### 3. [tensorpass/aiconnect#322 — WebMCP 1: register a ToolSource's tools through document.modelContext](https://github.com/tensorpass/aiconnect/issues/322) *(1,230 stars)*
-
-- **Profile Value:** Highlights cutting-edge AI tooling infrastructure development, advanced TypeScript proficiency, and hands-on integration with emerging browser APIs on a popular open-source SDK.
-- **The Challenge:** Build client-side integration logic to register a `ToolSource`'s tools dynamically via browser model context APIs (`document.modelContext` or `navigator.modelContext`), complete with schema formatting, execution handler wrapping, unregistration cleanups, and graceful environment fallbacks.
-- **Technical Plan:**
-  1. Define ambient TypeScript typings for WebMCP browser extensions (`document.modelContext` / `navigator.modelContext`).
-  2. Implement an environment detection helper ensuring safe execution in both browser and server-side environments.
-  3. Create tool source registration logic that transforms tool definitions into required JSON schemas and registers execution handlers.
-  4. Implement unregistration and cleanup handlers to prevent stale tool definitions or memory leaks.
-  5. Add a robust test suite with environment mocking in `tests/webmcp.test.ts`.
-
-```markdown
-Hi maintainers! I would love to contribute to the WebMCP epic by implementing tool registration through `document.modelContext`.
-
-My planned approach:
-1. Define ambient TypeScript typings for browser model context APIs (`document.modelContext` / `navigator.modelContext`).
-2. Implement robust environment detection and safe graceful degradation for non-browser runtimes.
-3. Build the `ToolSource` registration utility to map schemas, wrap execution handlers, and manage cleanup/unregistration.
-4. Add comprehensive unit tests with global object mocking in `tests/webmcp.test.ts`.
-
-Please assign this issue to me so I can open a pull request!
-```
+  1. Open `src/lib/format.ts` and locate the compact number/stat formatting utility function.
+  2. Adjust threshold and rounding conditions so values $\ge 999,500$ correctly format to `"1m"` instead of hitting the thousands threshold branch.
+  3. Add explicit unit tests in the test suite covering edge cases (`999499`, `999500`, `999999`).
+  4. Run the project's test suite to ensure all formatter checks pass cleanly.
+- **Ready-to-Post Claim Comment:**
+  ```markdown
+  Hi @Renanuya, I'd love to resolve this formatting bug. I will update the rounding and threshold logic in `src/lib/format.ts` so numbers crossing 999,500 display as "1m" instead of "1000k", along with adding precise unit test coverage. Could you assign this to me?
+  ```
