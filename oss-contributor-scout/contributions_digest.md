@@ -1,65 +1,50 @@
-# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-30)
+# 🚀 Open-Source Contribution Opportunities (Generated 2026-12-31)
 
-- ### [Data] Add Generic Bi-Directional Key-Value BiMap Utility in src/lib/data/bimap.ts ([TheVicky1/Pact_OS #950](https://github.com/TheVicky1/Pact_OS/issues/950)) — ⭐ 62
-- **Profile Value:** Implementing a high-performance, dependency-free data structure with strict bijection invariants showcases advanced TypeScript mastery and solid data structure fundamentals.
-- **The Challenge:** The codebase needs a bidirectional key-value map (`BiMap<K, V>`) supporting $O(1)$ lookups in both directions while safely handling overwrites and collision evictions.
+---
+
+### 1. [`zabuton-app/meguri` — Issue #1041](https://github.com/zabuton-app/meguri/issues/1041) (19 ⭐)
+
+- **Profile Value:** Contributing to a modern, local-first TypeScript/React application demonstrates strong frontend engineering fundamentals and attention to UI text rendering edge cases.
+- **The Challenge:** Workspace initials calculations currently split UTF-16 surrogate pairs when encountering multi-byte characters like emojis, causing visual mojibake.
 - **Technical Plan:**
-  - Create `src/lib/data/bimap.ts` using internal private `Map` instances (`forward` and `inverse`).
-  - Implement core methods (`set`, `get`, `getByInverse`, `delete`, `clear`, `size`) with bijection invariant enforcement.
-  - Write comprehensive unit tests in `src/lib/data/bimap.test.ts` covering insertions, updates, collisions, and deletions.
-  - Verify implementation using Node's native test runner (`node --test --import tsx`).
+  1. Inspect `src/lib/initials.ts` to locate string slicing/splitting logic.
+  2. Replace naive string parsing with JavaScript's native `Intl.Segmenter` API configured with `granularity: 'grapheme'`.
+  3. Extract initials safely so emojis remain as single atomic grapheme clusters.
+  4. Add unit tests in `src/lib/__tests__/initials.test.ts` to verify correct emoji rendering.
+  5. Run `npm test` to validate the fix.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi @TheVicky1! I'd love to tackle this issue and implement the generic `BiMap` utility.
-
-  **Proposed Approach:**
-  1. Implement `BiMap<K, V>` in `src/lib/data/bimap.ts` backed by dual internal JavaScript `Map` objects to guarantee $O(1)$ forward and reverse lookups.
-  2. Ensure strict 1-to-1 bijection invariants by cleaning up stale inverse mappings and handling key/value overwrites cleanly during `.set()`.
-  3. Add a robust test suite in `src/lib/data/bimap.test.ts` utilizing Node's native test runner and `node:assert/strict`.
-
-  Please assign this to me, and I'll have a clean PR ready shortly!
+  Hi maintainers! I'd love to tackle this issue. I plan to use `Intl.Segmenter` with `granularity: 'grapheme'` in `src/lib/initials.ts` to ensure multi-byte emojis remain intact as atomic clusters during initials generation, and add test coverage in `src/lib/__tests__/initials.test.ts`. Please assign this to me if you're open to this approach!
   ```
 
 ---
 
-- ### Enforce http:// and https:// URL Protocol Validation in GenerateLinkForm ([Mozilla-Campus-Club-of-SLIIT/links-portal #84](https://github.com/Mozilla-Campus-Club-of-SLIIT/links-portal/issues/84)) — ⭐ 3
-- **Profile Value:** Fixing input validation vulnerabilities in full-stack web applications demonstrates a proactive mindset toward security and robust user input handling.
-- **The Challenge:** Prevent insecure or invalid URL schemes (like `ftp://` or `mailto:`) from being submitted through `GenerateLinkForm.tsx`.
+### 2. [`shoaibyazdani/leo-agent` — Issue #556](https://github.com/shoaibyazdani/leo-agent/issues/556) (6 ⭐)
+
+- **Profile Value:** Working on an AI agent platform showcases familiarity with modern LLM tooling, configuration management, and robust credential rotation workflows.
+- **The Challenge:** Key rotation silently fails or corrupts the `.env` file when duplicate entries exist for the target configuration key.
 - **Technical Plan:**
-  - Inspect `src/app/components/GenerateLinkForm.tsx` to locate form submission and validation handlers.
-  - Implement a helper using the native `URL` API to strictly validate that `parsed.protocol` is either `'http:'` or `'https:'`.
-  - Display clear, inline UI error messages when validation fails while keeping the input state intact.
-  - Test edge cases (valid protocols, invalid protocols, and malformed strings) using the project's component test suite.
+  1. Locate the configuration environment file parser and modification utility.
+  2. Refactor the line-by-line file update logic to safely handle duplicate keys (updating or cleaning up duplicates while preserving comments and formatting).
+  3. Ensure file permissions and modes (e.g., `0600`) are strictly preserved during atomic writes.
+  4. Write a unit test simulating a `.env` file with duplicate keys and verify correct rotation behavior.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi! I would love to pick up this security improvement and implement strict URL protocol validation.
-
-  **Proposed Approach:**
-  1. Update `src/app/components/GenerateLinkForm.tsx` to include a robust helper using the native `URL` constructor to enforce `http:` and `https:` schemes.
-  2. Intercept form submissions containing dangerous or invalid schemes (e.g., `ftp://`, `mailto:`), surface immediate inline error feedback to the user, and clear errors upon input modification.
-  3. Add corresponding test cases to verify both successful submissions and blocked invalid schemes.
-
-  Could you please assign this issue to me?
+  Hello! I would like to work on fixing this key rotation bug. My plan is to refactor the `.env` file parser/updater logic to safely handle duplicate keys without corrupting file structure or leaving stale values, while preserving file permissions and adding a regression test. Could you please assign this issue to me?
   ```
 
 ---
 
-- ### The GPU script throws when the page gets no `bitmaprenderer` context ([Culmjs/core #63](https://github.com/Culmjs/core/issues/63)) — ⭐ 3
-- **Profile Value:** Troubleshooting low-level browser APIs and handling worker context fallbacks showcases deep frontend platform engineering competence.
-- **The Challenge:** Prevent uncaught `TypeError` exceptions when `canvas.getContext('bitmaprenderer')` returns `null` in unsupported environments.
+### 3. [`necoz-oss/is-kit` — Issue #692](https://github.com/necoz-oss/is-kit/issues/692) (372 ⭐)
+
+- **Profile Value:** Contributing to a well-starred, zero-dependency TypeScript type-guard toolkit signals high proficiency in strict static typing and core library reliability.
+- **The Challenge:** `discriminatedUnionWithFallback` needs its test suite hardened to verify that custom factory or validator exceptions are propagated unchanged rather than being swallowed or miscategorized.
 - **Technical Plan:**
-  - Locate the vulnerable canvas initialization code in `packages/core/src/scripts/gpuHost.ts` around line 340.
-  - Add a strict `null` check for the returned rendering context and implement a graceful fallback strategy (e.g., static background fallback or controlled warning).
-  - Wrap rendering loops appropriately to prevent fatal unhandled errors.
-  - Verify the fix by mocking a headless/unsupported canvas context environment in tests.
+  1. Examine `discriminatedUnionWithFallback` implementation in `src/` to review error handling and catch blocks.
+  2. Ensure standard `Error` instances and non-Error thrown values (like strings or custom objects) are explicitly rethrown without altering their identity or stack traces.
+  3. Add comprehensive test cases in the test suite covering both `Error` instances and non-Error thrown values.
+  4. Run `npm test` to confirm all tests pass successfully.
 - **Ready-to-Post Claim Comment:**
   ```markdown
-  Hi! I'd love to resolve this runtime crash by adding proper fallback handling for missing canvas contexts.
-
-  **Proposed Approach:**
-  1. Inspect `packages/core/src/scripts/gpuHost.ts` around line 340 where the `'bitmaprenderer'` context is requested.
-  2. Introduce a strict `null` guard on the context retrieval, falling back gracefully to prevent fatal `TypeError` exceptions in unsupported environments.
-  3. Write a mock-based test to verify that environments lacking the context recover gracefully or log cleanly without throwing.
-
-  Please assign this to me, and I'll get started right away!
+  Hi maintainers! I'd love to contribute by hardening the test suite for `discriminatedUnionWithFallback`. I will add tests verifying that both standard `Error` instances and non-Error thrown values from factory functions are propagated unchanged. Please assign this to me if this sounds good!
   ```
